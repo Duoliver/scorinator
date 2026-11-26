@@ -1,6 +1,6 @@
 # Task 231: the League Detail "Teams" tab
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -25,6 +25,7 @@ Give League Detail a "Teams" tab (US-14.2). It lists the teams of the league, wi
 
 - **2026-11-26:** Built test first: 12 new tests, red, then the code. A first build remounted the control on each level change, which drops the keyboard focus. `ConditionControl` got a `level` prop instead: a layout effect moves the control with `setValue`, so the focus stays.
 - **2026-11-26:** The user agreed the review, with the build choice. Commit 1, then the refactor pass.
+- **2026-11-26:** The user agreed the refactor review: Done. The notice copies went to Task 269.
 
 ## Report
 
@@ -32,4 +33,4 @@ Give League Detail a "Teams" tab (US-14.2). It lists the teams of the league, wi
 - **Test approach:** integration tests through `LeagueDetailScreen` (11): the tab order in a one-phase, a multi-phase, and a bracket league, the rows and the head, a level change, no real OVR, the count line, the modal save, a change from outside, the complete league, the Season league, and the finished Season. One component test for the `level` prop of `ConditionControl`. One existing tab-order test now expects "Teams". Not tested: the narrow card layout (CSS). The user checks it in the app.
 - **Decisions made:** the five choices of the notes, in the `PROGRESS.md` Decisions log. One build choice for the review: the `level` prop of `ConditionControl`, so a row follows a level saved in the modal and keeps the focus.
 - **What is left, what is next:** Task 232, the M3 smoke check.
-- **Refactor:** not started. It follows the review.
+- **Refactor:** no change. The diff meets the checklist: three layers, names, comments, CSS tokens, the end-side control cell, and `getErrorMessage`. One gap stays, for a later task if the user wants it: the notice style (yellow tint, inset stripe) now has three copies, in `LeagueDetailScreen`, `SeasonViewScreen`, and `LeagueTeamsTab`. A shared notice part would remove them. Lint, the format check, the type check, and the 2511 tests pass.

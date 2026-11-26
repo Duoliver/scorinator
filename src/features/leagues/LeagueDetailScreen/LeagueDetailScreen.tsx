@@ -1,5 +1,12 @@
 import type { JSX } from 'preact';
-import { Badge, Breadcrumbs, ConfirmDialog, DropdownMenu, Tabs } from '@/design-system';
+import {
+  Badge,
+  Breadcrumbs,
+  ConfirmDialog,
+  DropdownMenu,
+  Notice,
+  Tabs,
+} from '@/design-system';
 import { ROUTES } from '@/app/routes';
 import { TeamModal } from '@/features/components';
 import type LeagueDetailScreenProps from './types';
@@ -64,7 +71,7 @@ export function LeagueDetailScreen({
         </div>
       </div>
 
-      {detail.notice && <p class={styles.notice}>{detail.notice}</p>}
+      {detail.notice && <Notice>{detail.notice}</Notice>}
 
       <Tabs
         ref={detail.tabsRef}

@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { Table } from '@/design-system';
+import { Notice, Table } from '@/design-system';
 import { getRowKey, getTeamColumns } from './helpers';
 import type LeagueTeamsTabProps from './types';
 import { useLeagueTeamsTab } from './useLeagueTeamsTab';
@@ -13,7 +13,7 @@ export function LeagueTeamsTab(props: LeagueTeamsTabProps): JSX.Element {
   const { rows, actions, notice, countText } = useLeagueTeamsTab(props);
   return (
     <div class={styles.tab}>
-      {notice && <p class={styles.notice}>{notice}</p>}
+      {notice && <Notice>{notice}</Notice>}
       <div class={styles.list}>
         <Table
           label="League teams"

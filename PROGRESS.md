@@ -114,6 +114,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 266 | The drag on the bracket tree | `features/bracket` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M6. US-17.2. Depends on 261, 264. |
 | 267 | Smoke check M6 | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M6. Depends on 265, 266. |
 | 268 | `Popover`: a popup panel next to its trigger, with the placement and the close rules of `DropdownMenu` | `design-system/` | ✅ Done | 2026-11-16 | 2026-11-16 | [268](/docs/tasks/268-popover.md) | Task created by User - 2026-11-16. M3, from Task 229 (option A). `Popover`, shared `placement.ts`. 17 tests. Refactor: three comments. |
+| 269 | One shared `Notice` for the yellow notice of a lock, in place of three CSS copies | `design-system/`, `features/` | 🟦 Refactor | 2026-11-26 |  | [269](/docs/tasks/269-notice-primitive.md) | Task created by User - 2026-11-26. From the Task 231 refactor pass. `Notice` primitive, three copies gone. 1 test. The user agreed the review. Refactor: the pass. |
 
 **Status legend:** ⬜ Not started · 🟨 In progress · 🟧 Blocked (needs input, see Open Questions) · 🟩 Review · 🟦 Refactor (the pass, or its review: the Notes say which) · ✅ Done · ❌ Cancelled (the reason is in the Notes column)
 
@@ -158,6 +159,8 @@ A short record of resolved judgment calls. This stops a later session from silen
 **MVP1 and MVP2 decisions still apply.** They are in [`docs/archive/mvp1/PROGRESS.md`](/docs/archive/mvp1/PROGRESS.md), [`docs/archive/mvp1/decisions-log/`](/docs/archive/mvp1/decisions-log/), and [`docs/archive/mvp2/PROGRESS.md`](/docs/archive/mvp2/PROGRESS.md). An entry here changes an earlier decision only when it says so.
 
 **START BELOW, LAST ON TOP:**
+
+- **2026-11-26 (Task 269 — the shared notice):** The user agreed four choices. A `Notice` primitive in `design-system/`, because it holds only text and a look. `children` only, with one look and no tone prop. A `<p>` with no role, as before. The wizard Teams step notice keeps its own look. Detail: [Task 269](/docs/tasks/269-notice-primitive.md).
 
 - **2026-11-26 (Task 231 — the League Detail Teams tab):** The user agreed five choices. "Teams" is one top-level tab after the phase tabs, because the condition is for the league, not a phase. The complete league notice shows in the "Teams" tab only. The rows keep the team list order. The `ConditionControl` with its end labels, and a `TeamLabel` name that opens the team modal. Detail: [Task 231](/docs/tasks/231-league-teams-tab.md).
 

@@ -60,6 +60,8 @@ export type { DrawerProps } from './components/Drawer';
 
 export { Modal } from './components/Modal';
 export type { ModalProps, ModalSize } from './components/Modal';
+export { Notice } from './components/Notice';
+export type { NoticeProps } from './components/Notice';
 
 export { ConfirmDialog } from './components/ConfirmDialog';
 export type { ConfirmDialogProps, ConfirmTone } from './components/ConfirmDialog';

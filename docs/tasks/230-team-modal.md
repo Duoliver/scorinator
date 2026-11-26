@@ -1,6 +1,6 @@
 # Task 230: the team modal
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -29,6 +29,7 @@ Give League Detail a team modal (US-14.2). A click on a team name opens it. The 
 
 - **2026-11-26:** Review, round 1. The user asked for `justify-content: space-between` on the row of "Base", the Tier and OVR box, and the control. Claude added it to `.line` in `TeamModal.module.css`. Then the user agreed one more change: "Base" and the box sit together in a `.base` group at the start, and the control goes to the end.
 - **2026-11-26:** The user agreed the review, with the five build choices. Commit 1, then the refactor pass.
+- **2026-11-26:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -41,4 +42,4 @@ Give League Detail a team modal (US-14.2). A click on a team name opens it. The 
   4. In a finished Season, the modal shows the Season notice. The demo showed no text in the modal for that case. Point 8 says the modal says why.
   5. The Tier and OVR box of the roster moved to a shared `TierOvrBox`, and "Rests: in no league" to `RESTING_TEXT`. The modal uses both, and Task 231 can use the box. The Chart legend cursor is now a pointer.
 - **What is left, what is next:** Task 231, the League Detail "Teams" tab. A bye row in the fixtures stays plain text: it is not one of the six places.
-- **Refactor:** not started. It follows the review.
+- **Refactor:** two changes. (1) Nine new comments named their callers, such as "as League Detail does". They now say the reason: US-14.2, a team name opens the team modal. (2) `useTeamModal` now gives `isLocked` and `leagueText`, so the `TeamModal` markup holds no logic. A search for the moved roster classes (`styles.tierOvr`, `styles.tier`, `styles.ovr`) finds one match outside `TierOvrBox`: `styles.tier` in `ReviewStep.tsx`. It is the Tier text of the wizard Review list, with its own class, not the moved box, so it stays. Lint, the format check, the type check, and the 2499 tests pass.

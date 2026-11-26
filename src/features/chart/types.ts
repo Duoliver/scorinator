@@ -6,8 +6,8 @@ export default interface PositionChartProps {
   league: LeagueWrapper;
   /** The started phase to show, from 0. The current phase when not given. */
   phaseIndex?: number;
-  /** Makes a click on a legend item call it with the Blueprint UUID, as
-   * League Detail does to open the team modal (Task 230). */
+  /** Makes a click on a legend item call it with the Blueprint UUID
+   * (US-14.2: a team name opens the team modal). */
   onTeamClick?: (blueprintUuid: string) => void;
 }
 

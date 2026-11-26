@@ -20,8 +20,7 @@ export default interface FixturesViewProps {
    * Season (US-13.9). */
   readOnly?: boolean;
   /** Makes each team name of a match a button that calls it with the
-   * Blueprint UUID, as League Detail does to open the team modal (Task
-   * 230). */
+   * Blueprint UUID (US-14.2: a team name opens the team modal). */
   onTeamClick?: (blueprintUuid: string) => void;
 }
 

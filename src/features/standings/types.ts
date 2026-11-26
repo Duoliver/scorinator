@@ -11,8 +11,8 @@ export default interface StandingsViewProps {
    * Detail makes it from the plans, so this folder needs no phase text of
    * its own. */
   advanceText?: string;
-  /** Makes each team name a button that calls it with the Blueprint UUID,
-   * as League Detail does to open the team modal (Task 230). */
+  /** Makes each team name a button that calls it with the Blueprint UUID
+   * (US-14.2: a team name opens the team modal). */
   onTeamClick?: (blueprintUuid: string) => void;
 }
 

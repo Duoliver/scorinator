@@ -5,7 +5,7 @@ export default interface TeamNameProps {
   /** The league trigram, or `''`. With a trigram, the markup also holds
    * the trigram for a narrow box. The screen CSS picks one. */
   trigram?: string;
-  /** Makes the name, and the trigram, a button that calls it, as League
-   * Detail does to open the team modal (Task 230). Absent: plain text. */
+  /** Makes the name, and the trigram, a button that calls it (US-14.2: a
+   * team name opens the team modal). Absent: plain text. */
   onClick?: () => void;
 }

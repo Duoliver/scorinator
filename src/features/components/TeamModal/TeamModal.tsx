@@ -3,7 +3,6 @@ import { Button, Modal } from '@/design-system';
 import { ConditionControl } from '@/features/components/ConditionControl';
 import { TeamSwatch } from '@/features/components/TeamSwatch';
 import { TierOvrBox } from '@/features/components/TierOvrBox';
-import { formatLeagueNames } from './helpers';
 import type TeamModalProps from './types';
 import type { TeamModalCondition } from './types';
 import { useTeamModal } from './useTeamModal';
@@ -25,7 +24,7 @@ export function TeamModal({
   leagueNames,
   onClose,
 }: TeamModalProps): JSX.Element {
-  const modal = useTeamModal({ condition, onClose });
+  const modal = useTeamModal({ condition, leagueNames, onClose });
   return (
     <Modal title={team.name} size="md" hideTitle onClose={modal.handleCancel}>
       <div class={styles.body}>
@@ -47,14 +46,14 @@ export function TeamModal({
               label={`Condition of ${team.name}`}
               defaultLevel={condition.level}
               onChange={modal.handleLevelChange}
-              disabled={condition.lockReason !== undefined}
+              disabled={modal.isLocked}
             />
           )}
         </div>
         {!condition && (
           <div class={styles.leagues}>
             <span class={styles.label}>Leagues</span>
-            <p class={styles.leagueNames}>{formatLeagueNames(leagueNames ?? [])}</p>
+            <p class={styles.leagueNames}>{modal.leagueText}</p>
           </div>
         )}
         {condition?.lockReason && <p class={styles.hint}>{condition.lockReason}</p>}

@@ -29,6 +29,10 @@ export default interface TeamModalProps {
 /** What `useTeamModal` gives `TeamModal`. */
 export interface TeamModalState {
   isDirty: boolean;
+  /** True when the condition cannot change: the control is disabled. */
+  isLocked: boolean;
+  /** The leagues line of a Season team. */
+  leagueText: string;
   handleLevelChange: (level: ConditionLevel) => void;
   handleSave: () => void;
   handleCancel: () => void;

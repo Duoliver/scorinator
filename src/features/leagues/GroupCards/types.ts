@@ -26,8 +26,7 @@ export default interface GroupCardsProps {
   /** Content at the end of a team row, before its ⋮ menu, such as a
    * condition button (Task 229). */
   renderRowEnd?: (blueprintUuid: string) => JSX.Element;
-  /** Makes each team name a button that calls it with the Blueprint UUID,
-   * as League Detail does to open the team modal (Task 230). The wizard
-   * gives none. */
+  /** Makes each team name a button that calls it with the Blueprint UUID
+   * (US-14.2: a team name opens the team modal). */
   onTeamClick?: (blueprintUuid: string) => void;
 }

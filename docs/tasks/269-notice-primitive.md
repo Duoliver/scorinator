@@ -1,6 +1,6 @@
 # Task 269: one shared notice for a lock
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -22,6 +22,7 @@ Make one `Notice` part for the yellow notice of a lock: the tint, the inset stri
 
 - **2026-11-26:** Built test first: one component test, red, then the primitive. The three places use `Notice`, and their `.notice` rules are gone.
 - **2026-11-26:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-11-26:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -29,4 +30,4 @@ Make one `Notice` part for the yellow notice of a lock: the tint, the inset stri
 - **Test approach:** one component test: the text in a `<p>` with no role. The existing integration tests still find the finished Season notice and the complete league notice in their places. Not tested: the look (CSS). It is the same rule, moved.
 - **Decisions made:** the four choices of the notes, in the `PROGRESS.md` Decisions log.
 - **What is left, what is next:** the wizard Teams step notice keeps its own look (choice 4). Task 232, the M3 smoke check, is next.
-- **Refactor:** not started. It follows the review.
+- **Refactor:** no change. The diff meets the checklist: the primitive folder with its `package.json`, the barrel export, the tokens, and comments that give the reason. `DESIGN_SYSTEM.md` keeps no list of primitives, so it needs no edit. A search for the three old `.notice` rules finds none. Lint, the format check, the type check, and the 2512 tests pass.

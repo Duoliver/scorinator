@@ -114,7 +114,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 266 | The drag on the bracket tree | `features/bracket` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M6. US-17.2. Depends on 261, 264. |
 | 267 | Smoke check M6 | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M6. Depends on 265, 266. |
 | 268 | `Popover`: a popup panel next to its trigger, with the placement and the close rules of `DropdownMenu` | `design-system/` | ✅ Done | 2026-11-16 | 2026-11-16 | [268](/docs/tasks/268-popover.md) | Task created by User - 2026-11-16. M3, from Task 229 (option A). `Popover`, shared `placement.ts`. 17 tests. Refactor: three comments. |
-| 269 | One shared `Notice` for the yellow notice of a lock, in place of three CSS copies | `design-system/`, `features/` | 🟦 Refactor | 2026-11-26 |  | [269](/docs/tasks/269-notice-primitive.md) | Task created by User - 2026-11-26. From the Task 231 refactor pass. `Notice` primitive, three copies gone. 1 test. The user agreed the review. Refactor: the pass. |
+| 269 | One shared `Notice` for the yellow notice of a lock, in place of three CSS copies | `design-system/`, `features/` | ✅ Done | 2026-11-26 | 2026-11-26 | [269](/docs/tasks/269-notice-primitive.md) | Task created by User - 2026-11-26. From the Task 231 refactor pass. `Notice` primitive, three copies gone. 1 test. Refactor: no change. |
 
 **Status legend:** ⬜ Not started · 🟨 In progress · 🟧 Blocked (needs input, see Open Questions) · 🟩 Review · 🟦 Refactor (the pass, or its review: the Notes say which) · ✅ Done · ❌ Cancelled (the reason is in the Notes column)
 

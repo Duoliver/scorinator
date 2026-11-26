@@ -1,4 +1,5 @@
 import type { TeamInstance } from '@/domain';
+import type { TeamModalProps } from '@/features/components';
 
 /** One row of the Season roster: the Season team, the Location of its
  * Blueprint, and the names of the leagues that it plays in. */
@@ -13,4 +14,12 @@ export default interface TeamsTabProps {
   rows: readonly RosterRow[];
   isFinished: boolean;
   onEdit: (blueprintUuid: string) => void;
+}
+
+/** What `useTeamsTab` gives `TeamsTab`. */
+export interface TeamsTabState {
+  /** Opens the team modal of a roster team (US-14.2, Task 230). */
+  openTeamModal: (blueprintUuid: string) => void;
+  /** The team modal while it is open, with no control, else `null`. */
+  teamModal: TeamModalProps | null;
 }

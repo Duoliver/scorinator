@@ -1,5 +1,5 @@
 import { Button, type TableColumn } from '@/design-system';
-import { TeamLabel, TeamSwatch } from '@/features/components';
+import { RESTING_TEXT, TeamLabel, TeamSwatch, TierOvrBox } from '@/features/components';
 import type { RosterRow } from './types';
 import styles from './TeamsTab.module.css';
 
@@ -9,7 +9,8 @@ export const getRowKey = (row: RosterRow): string => row.team.blueprintUuid;
  * one outlined box, the Tier on black (Task 249). */
 export const getRosterColumns = (
   isFinished: boolean,
-  onEdit: (blueprintUuid: string) => void
+  onEdit: (blueprintUuid: string) => void,
+  onOpen: (blueprintUuid: string) => void
 ): TableColumn<RosterRow>[] => [
   {
     key: 'team',
@@ -17,7 +18,12 @@ export const getRosterColumns = (
     render: ({ team, location }) => (
       <div class={styles.teamCell}>
         <TeamSwatch colour={team.colour} />
-        <TeamLabel name={team.name} location={location} inline />
+        <TeamLabel
+          name={team.name}
+          location={location}
+          inline
+          onClick={() => onOpen(team.blueprintUuid)}
+        />
       </div>
     ),
   },
@@ -31,19 +37,14 @@ export const getRosterColumns = (
     key: 'tierOvr',
     header: 'Tier · OVR',
     width: '6rem',
-    render: ({ team }) => (
-      <span class={styles.tierOvr} aria-label={`Tier ${team.tier}, OVR ${team.ovr}`}>
-        <span class={styles.tier}>{team.tier}</span>
-        <span class={styles.ovr}>{team.ovr}</span>
-      </span>
-    ),
+    render: ({ team }) => <TierOvrBox tier={team.tier} ovr={team.ovr} />,
   },
   {
     key: 'leagues',
     header: 'Leagues',
     render: ({ leagueNames }) =>
       leagueNames.length === 0 ? (
-        <span class={styles.muted}>Rests: in no league</span>
+        <span class={styles.muted}>{RESTING_TEXT}</span>
       ) : (
         leagueNames.join(', ')
       ),

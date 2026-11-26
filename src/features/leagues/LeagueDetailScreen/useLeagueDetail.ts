@@ -48,6 +48,7 @@ import type {
   ZoneDrawerView,
 } from './types';
 import { PhaseFormat } from '@/engine/phases';
+import { useLeagueTeamModal } from './useLeagueTeamModal';
 
 /** The league with this UUID, ready for League Detail (Task 161). A league
  * in the manifest that is not open yet is read from its file once, with
@@ -90,6 +91,8 @@ export function useLeagueDetail(uuid: string, seasonUuid?: string): LeagueDetail
   };
 
   const tabsRef = useRef<FieldHandle<string>>(null);
+  const readOnly = season?.content.finished ?? false;
+  const { openTeamModal, teamModal } = useLeagueTeamModal(ref, league, readOnly);
   const [confirmingStart, setConfirmingStart] = useState(false);
   // The phase of the open "Edit zones" drawer, from 0 (Task 189).
   const [zonePhase, setZonePhase] = useState<number>();
@@ -114,8 +117,11 @@ export function useLeagueDetail(uuid: string, seasonUuid?: string): LeagueDetail
     const hasPhaseTabs = plans.length > 1;
     // A finished Season keeps the league as it is (US-13.9, Task 219 choice
     // 4): no start, no draw change, no zones.
-    const readOnly = season?.content.finished ?? false;
-    const access: LeagueAccess = { leagueRef: ref, readOnly };
+    const access: LeagueAccess = {
+      leagueRef: ref,
+      readOnly,
+      onTeamClick: openTeamModal,
+    };
     const start = readOnly
       ? undefined
       : findPhaseStart(league, () => setConfirmingStart(true));
@@ -183,6 +189,7 @@ export function useLeagueDetail(uuid: string, seasonUuid?: string): LeagueDetail
         notice: readOnly ? FINISHED_SEASON_NOTICE : undefined,
         startConfirm,
         zoneDrawer,
+        teamModal,
       },
     };
   }

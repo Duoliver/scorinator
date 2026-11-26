@@ -19,6 +19,10 @@ export default interface FixturesViewProps {
   /** Turns off every control that changes the league, as in a finished
    * Season (US-13.9). */
   readOnly?: boolean;
+  /** Makes each team name of a match a button that calls it with the
+   * Blueprint UUID, as League Detail does to open the team modal (Task
+   * 230). */
+  onTeamClick?: (blueprintUuid: string) => void;
 }
 
 /** What `useMatchdayNav` gives the header: the visible matchday, where it
@@ -54,6 +58,9 @@ export interface FixtureRow {
   flashing: boolean;
   /** Scorinate for an unplayed match, Re-scorinate for a played one. */
   scorinate: () => void;
+  /** The clicks of the two team names (Task 230), or `undefined`. */
+  openHome: (() => void) | undefined;
+  openAway: (() => void) | undefined;
 }
 
 /** One team with a bye on the visible matchday. A Groups phase has one

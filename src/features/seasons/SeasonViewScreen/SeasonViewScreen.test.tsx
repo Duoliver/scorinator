@@ -162,6 +162,29 @@ describe('SeasonViewScreen: the roster (US-13.4, demo point 7, Task 249)', () =>
   });
 });
 
+describe('SeasonViewScreen: the team modal of the roster (US-14.2, Task 230)', () => {
+  it('opens on a click on the team name, with no control, the leagues, and "Close"', async () => {
+    openWithSeason();
+    render(<SeasonViewScreen uuid={SEASON} />);
+    await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+
+    await userEvent.click(
+      within(rosterRows()[0]).getByRole('button', { name: 'Salt Marsh United' })
+    );
+
+    const modal = screen.getByRole('dialog', { name: 'Salt Marsh United' });
+    expect(modal).toHaveTextContent('Ashfield');
+    expect(modal).toHaveTextContent('SMU');
+    expect(within(modal).getByLabelText('Tier B, OVR 74')).toBeInTheDocument();
+    expect(within(modal).queryByRole('radiogroup')).toBeNull();
+    expect(within(modal).getByText('Coastal Premier')).toBeInTheDocument();
+
+    await userEvent.click(within(modal).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'Salt Marsh United' })).toBeNull();
+    expect(statusLine()).toBeUndefined();
+  });
+});
+
 describe('SeasonViewScreen: + Add teams (US-13.4, choice 5)', () => {
   async function openPicker(): Promise<HTMLElement> {
     openWithSeason();

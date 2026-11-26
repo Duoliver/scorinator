@@ -8,6 +8,7 @@ import type {
 import type { LeagueRef } from '@/app/state/databaseStore';
 import type { PlanZone, ZonePlan } from '@/engine/phases';
 import type { LeagueWrapper } from '@/domain';
+import type { TeamModalProps } from '@/features/components';
 
 export default interface LeagueDetailScreenProps {
   uuid: string;
@@ -18,10 +19,12 @@ export default interface LeagueDetailScreenProps {
 
 /** How the views of League Detail reach the league: its address for the
  * actions, and whether its controls are off, as in a finished Season
- * (Task 219 choices 3 and 4). */
+ * (Task 219 choices 3 and 4). `onTeamClick` opens the team modal of a
+ * team name (Task 230). */
 export interface LeagueAccess {
   leagueRef: LeagueRef;
   readOnly: boolean;
+  onTeamClick: (blueprintUuid: string) => void;
 }
 
 /** What `useLeagueDetail` gives `LeagueDetailScreen` for an open league. */
@@ -53,6 +56,8 @@ export interface LeagueDetail {
   startConfirm: PhaseStartConfirm | undefined;
   /** The "Edit zones" drawer while it is open (Task 189). */
   zoneDrawer: ZoneDrawerView | undefined;
+  /** The team modal while it is open (US-14.2, Task 230), else `null`. */
+  teamModal: TeamModalProps | null;
 }
 
 /** The "Edit zones" drawer of one phase (Task 189 choice 6). */

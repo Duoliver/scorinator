@@ -37,7 +37,12 @@ export function BracketView(props: BracketViewProps): JSX.Element {
             <h4 class={styles.round}>{column.name}</h4>
             <div class={styles.ties}>
               {column.cards.map((card) => (
-                <TieCard key={card.id} card={card} onScorinate={view.scorinateTie} />
+                <TieCard
+                  key={card.id}
+                  card={card}
+                  onScorinate={view.scorinateTie}
+                  onTeamClick={props.onTeamClick}
+                />
               ))}
             </div>
           </section>

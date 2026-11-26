@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/preact';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { mockTextWidth, resizeText, setTextWidth } from '@/test/textWidth';
 import { TeamName } from './TeamName';
@@ -70,5 +70,48 @@ describe('TeamName, the hint of a cut name (Task 180)', () => {
     expect(container.querySelector('[data-part="name"]')).toHaveTextContent(
       'Ashfield Rovers'
     );
+  });
+});
+
+describe('TeamName with onClick (Task 230)', () => {
+  beforeEach(() => mockTextWidth());
+
+  it('is plain text with no onClick', () => {
+    render(<TeamName name="Ashfield Rovers" location="Ashfield" trigram="ASH" />);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('makes the name a button that calls onClick', async () => {
+    const onClick = vi.fn();
+    render(<TeamName name="Ashfield Rovers" location="" onClick={onClick} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Ashfield Rovers' }));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the Location hint on the name button', async () => {
+    setTextWidth(80, 100);
+    render(<TeamName name="Ashfield Rovers" location="Ashfield" onClick={vi.fn()} />);
+    const button = screen.getByRole('button', { name: 'Ashfield Rovers' });
+    await userEvent.hover(button);
+    expect(hint()).toBe('Ashfield');
+    expect(button).toHaveAccessibleDescription('Ashfield');
+  });
+
+  it('makes the trigram a button too, for a narrow box', async () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <TeamName name="Ashfield Rovers" location="" trigram="ASH" onClick={onClick} />
+    );
+    const short = container.querySelector('[data-part="short"]') as HTMLElement;
+    await userEvent.click(within(short).getByRole('button', { name: 'ASH' }));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('adds no other Tab stop inside the button', () => {
+    setTextWidth(140, 100);
+    const { container } = render(
+      <TeamName name="Ashfield Rovers" location="" onClick={vi.fn()} />
+    );
+    expect(container.querySelector('[tabindex]')).toBeNull();
   });
 });

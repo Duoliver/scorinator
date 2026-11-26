@@ -4,6 +4,8 @@ import { PositionChart } from '@/features/chart';
 import { Button, Tabs, type DropdownMenuItem, type TabItem } from '@/design-system';
 import { exportLeague, exportResults, exportSlugList } from '@/app/exportActions';
 import type { LeagueWrapper } from '@/domain';
+import { isLeagueComplete } from '@/app/state/summarizeLeague';
+import { FINISHED_SEASON_NOTICE } from '@/features/components';
 import { FixturesView } from '@/features/fixtures';
 import { GroupCards } from '@/features/leagues/GroupCards';
 import { formatAdvanceText, phaseShortName } from '@/features/components/leagueSummary';
@@ -77,9 +79,11 @@ const ShuffleButton = ({ draw }: { draw: GroupsDraw }): JSX.Element => (
 const DrawEditor = ({
   league,
   draw,
+  onTeamClick,
 }: {
   league: LeagueWrapper;
   draw: GroupsDraw;
+  onTeamClick?: (blueprintUuid: string) => void;
 }): JSX.Element => (
   <div class={styles.draw}>
     <GroupCards
@@ -88,6 +92,7 @@ const DrawEditor = ({
       onMove={draw.onMove}
       onSwap={draw.onSwap}
       keepTwoPerGroup
+      onTeamClick={onTeamClick}
     />
     <p class={styles.note}>{DRAW_RULE_LINE}</p>
   </div>
@@ -140,12 +145,13 @@ const getScheduledTabs = (
     id: 'standings',
     label: 'Standings',
     content: draw ? (
-      <DrawEditor league={league} draw={draw} />
+      <DrawEditor league={league} draw={draw} onTeamClick={access?.onTeamClick} />
     ) : (
       <StandingsView
         league={league}
         phaseIndex={phaseIndex}
         advanceText={formatAdvanceText(league.content.plans, phaseIndex)}
+        onTeamClick={access?.onTeamClick}
       />
     ),
   },
@@ -165,7 +171,13 @@ const getScheduledTabs = (
   {
     id: 'chart',
     label: 'Chart',
-    content: <PositionChart league={league} phaseIndex={phaseIndex} />,
+    content: (
+      <PositionChart
+        league={league}
+        phaseIndex={phaseIndex}
+        onTeamClick={access?.onTeamClick}
+      />
+    ),
   },
 ];
 
@@ -227,3 +239,18 @@ export const getPhaseTabs = (
 
 /** The id of the tab of a phase, from 0. */
 export const phaseTabId = (phaseIndex: number): string => `phase-${phaseIndex + 1}`;
+
+/** The lock text of a complete league in the team modal (Task 223 demo). */
+export const COMPLETE_LEAGUE_CONDITION =
+  'This league is complete. The condition cannot change.';
+
+/** The text of the team modal when the condition cannot change (US-14.2,
+ * Task 223 point 8), or `undefined`. A finished Season says so first. */
+export const findConditionLock = (
+  league: LeagueWrapper,
+  readOnly: boolean
+): string | undefined => {
+  if (readOnly) return FINISHED_SEASON_NOTICE;
+  if (isLeagueComplete(league)) return COMPLETE_LEAGUE_CONDITION;
+  return undefined;
+};

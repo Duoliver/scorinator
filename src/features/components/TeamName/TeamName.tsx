@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
-import { Tooltip, useIsCut } from '@/design-system';
-import { getNameHint, renderNameHint } from './helpers';
+import { useIsCut } from '@/design-system';
+import { getNameHint, renderNameHint, renderPart } from './helpers';
 import type TeamNameProps from './types';
 import styles from './TeamName.module.css';
 
@@ -20,8 +20,16 @@ export type { TeamNameProps };
  *
  * Both hints are `notHoverable` (Task 157 review): the pointer goes
  * through a hint to the rows under it, and the hint hides at once.
+ *
+ * With `onClick`, the name and the trigram are buttons (Task 230). A hint
+ * then describes its button, so the button is the only Tab stop.
  */
-export function TeamName({ name, location, trigram = '' }: TeamNameProps): JSX.Element {
+export function TeamName({
+  name,
+  location,
+  trigram = '',
+  onClick,
+}: TeamNameProps): JSX.Element {
   const [text, setText] = useState<HTMLElement | null>(null);
   const hint = getNameHint(name, location, useIsCut(text));
   const nameText = (
@@ -32,19 +40,11 @@ export function TeamName({ name, location, trigram = '' }: TeamNameProps): JSX.E
   return (
     <span class={styles.teamName}>
       <span class={styles.full} data-part="full">
-        {hint ? (
-          <Tooltip content={hint} notHoverable>
-            {nameText}
-          </Tooltip>
-        ) : (
-          nameText
-        )}
+        {renderPart(nameText, hint, onClick)}
       </span>
       {trigram && (
         <span class={styles.short} data-part="short">
-          <Tooltip content={renderNameHint(name, location)} notHoverable>
-            {trigram}
-          </Tooltip>
+          {renderPart(trigram, renderNameHint(name, location), onClick)}
         </span>
       )}
     </span>

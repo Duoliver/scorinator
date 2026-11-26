@@ -17,10 +17,12 @@ export function StandingsView({
   league,
   phaseIndex,
   advanceText,
+  onTeamClick,
 }: StandingsViewProps): JSX.Element {
   const { isGroups, tables, zones, hasTeams, hasResults } = useStandings(
     league,
-    phaseIndex
+    phaseIndex,
+    onTeamClick
   );
 
   if (!hasTeams) {

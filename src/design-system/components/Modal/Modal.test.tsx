@@ -206,3 +206,16 @@ describe('Modal', () => {
     expect(screen.getByRole('button', { name: 'Regenerate' })).toHaveFocus();
   });
 });
+
+describe('Modal with hideTitle (Task 230)', () => {
+  it('shows no header, and keeps the title as the name of the dialog', () => {
+    render(
+      <Modal title="Ashfield Rovers" hideTitle onClose={vi.fn()}>
+        <p>Body</p>
+      </Modal>
+    );
+    expect(screen.getByRole('dialog', { name: 'Ashfield Rovers' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.getByText('Body')).toBeInTheDocument();
+  });
+});

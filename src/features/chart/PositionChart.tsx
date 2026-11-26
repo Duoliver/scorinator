@@ -74,7 +74,11 @@ const renderLine = (view: PositionChartView, line: ChartLine): JSX.Element => (
  * numbers and the line ends are HTML columns of the same row height. The
  * zones of the phase are bands behind the lines (Task 190).
  */
-export function PositionChart({ league, phaseIndex }: PositionChartProps): JSX.Element {
+export function PositionChart({
+  league,
+  phaseIndex,
+  onTeamClick,
+}: PositionChartProps): JSX.Element {
   const view = usePositionChart(league, phaseIndex);
   const places = Array.from({ length: view.placeCount }, (_, i) => i + 1);
   const plotHeight = view.placeCount * PLACE_HEIGHT;
@@ -195,6 +199,7 @@ export function PositionChart({ league, phaseIndex }: PositionChartProps): JSX.E
                   onMouseLeave={() => view.setHighlight(undefined)}
                   onFocus={() => view.setHighlight(line.team)}
                   onBlur={() => view.setHighlight(undefined)}
+                  onClick={onTeamClick && ((): void => onTeamClick(line.team))}
                 >
                   <TeamSwatch colour={line.colour} size="sm" />
                   {line.isTrigram && <span class={styles.trigram}>{line.label}</span>}

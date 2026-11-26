@@ -12,6 +12,9 @@ export default interface BracketViewProps {
   /** Turns off every control that changes the league, as in a finished
    * Season (US-13.9). */
   readOnly?: boolean;
+  /** Makes each team name a button that calls it with the Blueprint UUID,
+   * as League Detail does to open the team modal (Task 230). */
+  onTeamClick?: (blueprintUuid: string) => void;
 }
 
 /** One team row of a tie card. `scores` has one cell for each score

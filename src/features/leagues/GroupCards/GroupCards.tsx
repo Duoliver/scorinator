@@ -32,6 +32,7 @@ export function GroupCards({
   onSwap,
   keepTwoPerGroup,
   renderRowEnd,
+  onTeamClick,
 }: GroupCardsProps): JSX.Element {
   const teamOf = new Map(teams.map((team) => [team.blueprintUuid, team]));
   // A move out of a group of 2 would leave 1 team (Task 181 choice 4).
@@ -134,7 +135,11 @@ export function GroupCards({
                     </span>
                     <TeamSwatch colour={team.colour} />
                     <span class={styles.label}>
-                      <TeamLabel name={team.name} location={locationOf?.(uuid) ?? ''} />
+                      <TeamLabel
+                        name={team.name}
+                        location={locationOf?.(uuid) ?? ''}
+                        onClick={onTeamClick && ((): void => onTeamClick(uuid))}
+                      />
                     </span>
                     {renderRowEnd?.(uuid)}
                     <DropdownMenu

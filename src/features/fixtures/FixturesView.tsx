@@ -141,7 +141,11 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
             {row.groupTag && <GroupTag letter={row.groupTag} />}
             <div class={styles.home}>
               <span class={styles.teamName}>
-                <TeamName name={row.home.name} location={row.home.location} />
+                <TeamName
+                  name={row.home.name}
+                  location={row.home.location}
+                  onClick={row.openHome}
+                />
               </span>
               {row.home.trigram && (
                 <span class={styles.trigram} data-part="trigram">
@@ -176,7 +180,11 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
                 </span>
               )}
               <span class={styles.teamName}>
-                <TeamName name={row.away.name} location={row.away.location} />
+                <TeamName
+                  name={row.away.name}
+                  location={row.away.location}
+                  onClick={row.openAway}
+                />
               </span>
               <span
                 class={styles.goals}

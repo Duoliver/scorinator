@@ -18,10 +18,12 @@ import type { FormDot, Standings, StandingsTable, StandingsViewRow } from './typ
  * recompute to a change of the league or the phase.
  *
  * `phaseIndex` counts from 0. The current phase (the last started one) is
- * the default. */
+ * the default. Give a stable `onTeamClick`, such as a `useState` setter,
+ * or the memo runs on each render. */
 export function useStandings(
   league: LeagueWrapper,
-  phaseIndex = league.content.phases.length - 1
+  phaseIndex = league.content.phases.length - 1,
+  onTeamClick?: (blueprintUuid: string) => void
 ): Standings {
   const lookupTeam = useTeamLookup(league.teams);
   const phase = league.content.phases[phaseIndex];
@@ -63,6 +65,7 @@ export function useStandings(
           teamLocation: location,
           zone: zoneView.colours.get(row.team),
           form: formOf(row.team),
+          onNameClick: onTeamClick && ((): void => onTeamClick(row.team)),
         };
       }),
     }));
@@ -73,7 +76,7 @@ export function useStandings(
       tables: viewTables,
       zones: zoneView.zones.filter((zone) => used.has(zone.colour)),
     };
-  }, [league, phase, phaseIndex, lookupTeam]);
+  }, [league, phase, phaseIndex, lookupTeam, onTeamClick]);
 
   return {
     isGroups: phase?.format === PhaseFormat.GROUPS,

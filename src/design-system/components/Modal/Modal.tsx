@@ -27,6 +27,7 @@ export function Modal({
   description,
   size = 'sm',
   showClose = false,
+  hideTitle = false,
   initialFocus,
   onClose,
   children,
@@ -65,34 +66,37 @@ export function Modal({
       ref={dialogRef}
       class={styles.host}
       aria-modal="true"
-      aria-labelledby={titleId}
-      aria-describedby={description ? descriptionId : undefined}
+      aria-label={hideTitle ? title : undefined}
+      aria-labelledby={hideTitle ? undefined : titleId}
+      aria-describedby={description && !hideTitle ? descriptionId : undefined}
       onClick={handleBackdropClick}
       onCancel={handleCancel}
     >
       <div class={`${styles.panel} ${styles[size]}`} data-size={size}>
-        <div class={styles.header}>
-          <div class={styles.heading}>
-            <h2 id={titleId} class={styles.title}>
-              {title}
-            </h2>
-            {description && (
-              <p id={descriptionId} class={styles.description}>
-                {description}
-              </p>
+        {!hideTitle && (
+          <div class={styles.header}>
+            <div class={styles.heading}>
+              <h2 id={titleId} class={styles.title}>
+                {title}
+              </h2>
+              {description && (
+                <p id={descriptionId} class={styles.description}>
+                  {description}
+                </p>
+              )}
+            </div>
+            {showClose && (
+              <button
+                type="button"
+                class={styles.close}
+                aria-label="Close"
+                onClick={onClose}
+              >
+                ✕
+              </button>
             )}
           </div>
-          {showClose && (
-            <button
-              type="button"
-              class={styles.close}
-              aria-label="Close"
-              onClick={onClose}
-            >
-              ✕
-            </button>
-          )}
-        </div>
+        )}
         <div class={styles.content}>{children}</div>
       </div>
     </dialog>

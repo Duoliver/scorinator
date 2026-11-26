@@ -195,7 +195,8 @@
   color: var(--color-fg);
   font: inherit;
   font-size: var(--font-size-sm);
-  cursor: default;
+  /* A click opens the team modal in League Detail (Task 230). */
+  cursor: pointer;
 }
 
 .legendItem[data-state='active'] {

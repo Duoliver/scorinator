@@ -3,6 +3,7 @@ import { SegmentedControl } from '@/design-system';
 import type { ConditionLevel } from '@/engine/tier-ovr';
 import type ConditionControlProps from './types';
 import { CONDITION_OPTIONS } from './helpers';
+import { useConditionControl } from './useConditionControl';
 
 export type { ConditionControlProps };
 
@@ -14,12 +15,15 @@ export type { ConditionControlProps };
 export function ConditionControl({
   label,
   defaultLevel,
+  level,
   onChange,
   hideEnds = false,
   disabled = false,
 }: ConditionControlProps): JSX.Element {
+  const ref = useConditionControl(level);
   return (
     <SegmentedControl<ConditionLevel>
+      ref={ref}
       label={label}
       hideLabel
       options={[...CONDITION_OPTIONS]}

@@ -35,6 +35,7 @@ import {
   getExportItems,
   getLeagueTabs,
   getPhaseTabs,
+  getTeamsTab,
   phaseTabId,
   renderEditZonesButton,
   type GroupsDraw,
@@ -158,16 +159,19 @@ export function useLeagueDetail(uuid: string, seasonUuid?: string): LeagueDetail
         isComplete: summary.progress.kind === 'completed',
         // The `Unsaved` badge beside the title (Task 26).
         isUnsaved,
-        tabs: hasPhaseTabs
-          ? getPhaseTabs(
-              league,
-              memory,
-              start,
-              readOnly ? undefined : findGroupsDraw(ref, league),
-              editZones,
-              access
-            )
-          : getLeagueTabs(league, 0, memory, undefined, access),
+        tabs: [
+          ...(hasPhaseTabs
+            ? getPhaseTabs(
+                league,
+                memory,
+                start,
+                readOnly ? undefined : findGroupsDraw(ref, league),
+                editZones,
+                access
+              )
+            : getLeagueTabs(league, 0, memory, undefined, access)),
+          getTeamsTab(league, access),
+        ],
         tabsActions:
           hasPhaseTabs || readOnly || !onePlan || onePlan.format === PhaseFormat.BRACKET
             ? undefined

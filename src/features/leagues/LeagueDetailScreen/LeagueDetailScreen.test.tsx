@@ -71,12 +71,13 @@ describe('LeagueDetailScreen', () => {
       expect(screen.getByText('Round robin · MD 1/2')).toBeInTheDocument();
     });
 
-    it('has no phase tabs for a one-phase league (choice 2)', () => {
+    it('has no phase tabs for a one-phase league (choice 2), and "Teams" last (Task 231)', () => {
       render(<LeagueDetailScreen uuid={LEAGUE} />);
       expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
         'Standings',
         'Fixtures',
         'Chart',
+        'Teams',
       ]);
     });
 

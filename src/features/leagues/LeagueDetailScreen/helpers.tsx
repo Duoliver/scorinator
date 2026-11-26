@@ -11,6 +11,7 @@ import { GroupCards } from '@/features/leagues/GroupCards';
 import { formatAdvanceText, phaseShortName } from '@/features/components/leagueSummary';
 import { StandingsView } from '@/features/standings';
 import type { LeagueAccess } from './types';
+import { LeagueTeamsTab } from './LeagueTeamsTab';
 import styles from './LeagueDetailScreen.module.css';
 import { PhaseFormat } from '@/engine/phases';
 
@@ -254,3 +255,12 @@ export const findConditionLock = (
   if (isLeagueComplete(league)) return COMPLETE_LEAGUE_CONDITION;
   return undefined;
 };
+
+/** The "Teams" tab (US-14.2): one top-level tab after the phase tabs, or
+ * the last tab of a one-phase league. The condition is for the league,
+ * not for a phase (Task 231 choice 1). */
+export const getTeamsTab = (league: LeagueWrapper, access: LeagueAccess): TabItem => ({
+  id: 'teams',
+  label: 'Teams',
+  content: <LeagueTeamsTab league={league} access={access} />,
+});

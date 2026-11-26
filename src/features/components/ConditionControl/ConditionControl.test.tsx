@@ -62,3 +62,31 @@ describe('ConditionControl (Task 229)', () => {
     for (const el of screen.getAllByRole('radio')) expect(el).toBeDisabled();
   });
 });
+
+describe('ConditionControl with level (Task 231)', () => {
+  it('moves to a new level from outside, and keeps the focus, with no onChange', async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <ConditionControl
+        label="Condition"
+        defaultLevel={0}
+        level={0}
+        onChange={onChange}
+      />
+    );
+    await userEvent.click(radio('Level 0'));
+    rerender(
+      <ConditionControl
+        label="Condition"
+        defaultLevel={0}
+        level={2}
+        onChange={onChange}
+      />
+    );
+    expect(radio('Peak, level +2')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radiogroup')).toContainElement(
+      document.activeElement as HTMLElement
+    );
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});

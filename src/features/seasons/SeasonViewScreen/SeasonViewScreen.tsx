@@ -1,5 +1,12 @@
 import type { JSX } from 'preact';
-import { Badge, Button, ConfirmDialog, PickerDialog, Tabs } from '@/design-system';
+import {
+  Badge,
+  Button,
+  ConfirmDialog,
+  Notice,
+  PickerDialog,
+  Tabs,
+} from '@/design-system';
 import { ROUTES } from '@/app/routes';
 import {
   FINISHED_SEASON_NOTICE,
@@ -65,7 +72,7 @@ export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
         </div>
       </div>
 
-      {view.isFinished && <p class={styles.notice}>{FINISHED_SEASON_NOTICE}</p>}
+      {view.isFinished && <Notice>{FINISHED_SEASON_NOTICE}</Notice>}
 
       <section class={styles.section} aria-labelledby="season-leagues">
         <div class={styles.sectionHead}>

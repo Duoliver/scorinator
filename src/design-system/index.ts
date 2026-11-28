@@ -42,6 +42,9 @@ export { Switch } from './components/Switch';
 export type { SwitchProps } from './components/Switch';
 
 export { DropdownMenu } from './components/DropdownMenu';
+export { Popover } from './components/Popover';
+export type { PopoverProps } from './components/Popover';
+export type { PopupAlign } from './placement';
 export type {
   DropdownMenuAlign,
   DropdownMenuItem,
@@ -57,6 +60,8 @@ export type { DrawerProps } from './components/Drawer';
 
 export { Modal } from './components/Modal';
 export type { ModalProps, ModalSize } from './components/Modal';
+export { Notice } from './components/Notice';
+export type { NoticeProps } from './components/Notice';
 
 export { ConfirmDialog } from './components/ConfirmDialog';
 export type { ConfirmDialogProps, ConfirmTone } from './components/ConfirmDialog';

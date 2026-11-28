@@ -1,3 +1,4 @@
+import type { JSX } from 'preact';
 import type { TeamInstance } from '@/domain';
 
 export default interface GroupCardsProps {
@@ -22,4 +23,10 @@ export default interface GroupCardsProps {
    * fit problem. On: a team in a group of 2 cannot move, for a phase that
    * has started (Task 181 choice 4). */
   keepTwoPerGroup?: boolean;
+  /** Content at the end of a team row, before its ⋮ menu, such as a
+   * condition button (Task 229). */
+  renderRowEnd?: (blueprintUuid: string) => JSX.Element;
+  /** Makes each team name a button that calls it with the Blueprint UUID
+   * (US-14.2: a team name opens the team modal). */
+  onTeamClick?: (blueprintUuid: string) => void;
 }

@@ -1,0 +1,108 @@
+/* The team modal of the Task 223 demo (points 6 to 9). */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The team box of the user's sketch: the colour, the name and the
+ * Location, and the big trigram at the end side. */
+.teamBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: var(--border-width) solid var(--color-fg);
+  padding: var(--space-3);
+}
+
+/* Two classes: the swatch of the box is bigger than the `lg` swatch. */
+.teamBox .swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-2xl);
+  overflow-wrap: anywhere;
+}
+
+.location {
+  color: var(--color-fg-muted);
+  font-size: var(--font-size-md);
+}
+
+.trigram {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--font-size-4xl);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* "Base" and the box stay together at the start. The control goes to the
+ * end (Task 230 review, round 1). */
+.base {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.label {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.leagues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.leagueNames {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-fg-muted);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-top: var(--border-width) solid var(--color-fg);
+  padding-top: var(--space-4);
+}
+
+/* An end-side container puts its own children at the end
+ * (`coding-standards.md`), with or without the hint before it. */
+.actions {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}

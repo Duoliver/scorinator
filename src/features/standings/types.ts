@@ -11,6 +11,9 @@ export default interface StandingsViewProps {
    * Detail makes it from the plans, so this folder needs no phase text of
    * its own. */
   advanceText?: string;
+  /** Makes each team name a button that calls it with the Blueprint UUID
+   * (US-14.2: a team name opens the team modal). */
+  onTeamClick?: (blueprintUuid: string) => void;
 }
 
 /** One dot of the Form column (US-12.1): the outcome, and the texts of its
@@ -40,6 +43,8 @@ export interface StandingsViewRow extends StandingsRow<string> {
   zone: ZoneColour | undefined;
   /** The last results of the team, the oldest first. Empty in a group card. */
   form: FormDot[];
+  /** The click of the team name (Task 230), or `undefined`: plain text. */
+  onNameClick: (() => void) | undefined;
 }
 
 /** One table of a phase: the one table of a round robin, or one group

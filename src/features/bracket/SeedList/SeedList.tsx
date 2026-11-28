@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import { ConfirmDialog, Table, type TableColumn } from '@/design-system';
-import { TeamSwatch } from '@/features/components';
+import { TeamLabel, TeamSwatch } from '@/features/components';
 import type SeedListProps from './types';
 import type { SeedRow } from './types';
 import { useSeedList } from './useSeedList';
@@ -15,6 +15,7 @@ export type { SeedListProps };
  */
 export function SeedList(props: SeedListProps): JSX.Element {
   const view = useSeedList(props);
+  const { onTeamClick } = props;
   const columns: TableColumn<SeedRow>[] = [
     { key: 'seed', header: '#', width: '2.5rem', render: (row) => row.seed },
     {
@@ -23,7 +24,11 @@ export function SeedList(props: SeedListProps): JSX.Element {
       render: (row) => (
         <span class={styles.team}>
           <TeamSwatch colour={row.colour} size="sm" />
-          {row.name}
+          <TeamLabel
+            name={row.name}
+            location=""
+            onClick={onTeamClick && ((): void => onTeamClick(row.key))}
+          />
         </span>
       ),
     },

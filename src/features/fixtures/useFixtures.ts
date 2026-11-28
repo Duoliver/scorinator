@@ -28,7 +28,7 @@ import { useScoreFlash } from './useScoreFlash';
  * and overwrites the old one with no confirm. MVP1 §1: a round-robin
  * match feeds nothing downstream. */
 export function useFixtures(props: FixturesViewProps): Fixtures {
-  const { league } = props;
+  const { league, onTeamClick } = props;
   const phase = getShownPhase(league, props.phaseIndex);
   const { phases, plans } = league.content;
   const shownIndex = props.phaseIndex ?? phases.length - 1;
@@ -61,6 +61,8 @@ export function useFixtures(props: FixturesViewProps): Fixtures {
           result
             ? rescorinateFixture(ref, fixture.id)
             : scorinateFixture(ref, fixture.id),
+        openHome: onTeamClick && ((): void => onTeamClick(fixture.home)),
+        openAway: onTeamClick && ((): void => onTeamClick(fixture.away)),
       };
     });
 

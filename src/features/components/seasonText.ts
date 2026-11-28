@@ -7,6 +7,10 @@ import type { SeasonSummary, SeasonWrapper } from '@/domain';
 export const FINISHED_SEASON_NOTICE =
   'This Season is finished. It is read only. Reopen it to change it.';
 
+/** A Season team in no league of its Season, one text on each screen
+ * (Task 230). */
+export const RESTING_TEXT = 'Rests: in no league';
+
 /** The name and the year of a Season, as one label: "Liga Norte 2026". */
 export function formatSeasonLabel(row: Pick<SeasonSummary, 'name' | 'year'>): string {
   return `${row.name} ${row.year}`;

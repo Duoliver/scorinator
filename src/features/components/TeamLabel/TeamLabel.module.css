@@ -17,3 +17,26 @@
   color: var(--color-fg-muted);
   font-size: var(--font-size-sm);
 }
+
+/* A name that opens something, as the team modal (Task 230 demo point 5):
+ * the text look of the name, and an underline on hover. */
+.button {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+/* On one line, the button sits on the text baseline with the Location. */
+.inline .button {
+  align-self: baseline;
+}

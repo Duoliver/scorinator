@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/preact';
+import userEvent from '@testing-library/user-event';
 import { TeamLabel } from './TeamLabel';
 
 describe('TeamLabel (Task 120 review)', () => {
@@ -23,5 +24,20 @@ describe('TeamLabel (Task 120 review)', () => {
     render(<TeamLabel name="Ashfield Rovers" location="Ashfield" />);
     expect(screen.getByText('Ashfield Rovers')).toHaveAttribute('data-part', 'name');
     expect(screen.getByText('Ashfield')).toHaveAttribute('data-part', 'location');
+  });
+});
+
+describe('TeamLabel with onClick (Task 230)', () => {
+  it('is plain text with no onClick', () => {
+    render(<TeamLabel name="Old Town" location="Ashfield" />);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('makes the name a button that calls onClick, and keeps the Location', async () => {
+    const onClick = vi.fn();
+    render(<TeamLabel name="Old Town" location="Ashfield" onClick={onClick} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Old Town' }));
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(screen.getByText('Ashfield')).toBeInTheDocument();
   });
 });

@@ -7,6 +7,7 @@ import { useStatusLineStore } from '@/app/state/statusLineStore';
 import { useLeagueDraftStore } from '@/app/state/leagueDraftStore';
 import { DEFAULT_POINTS_CONFIG } from '@/engine/standings';
 import { useDatabaseStore } from '@/app/state/databaseStore';
+import { applyCondition, type ConditionLevel } from '@/engine/tier-ovr';
 
 /** The end-to-end smoke test `docs/tdd.md` asks for (Task 50): create
  * teams, create a league, scorinate every match, save, start a new session,
@@ -26,7 +27,10 @@ import { useDatabaseStore } from '@/app/state/databaseStore';
  * 158): Form, the zones from the wizard and from "Edit zones", the chart
  * with its zones, and the fixtures trigrams. Two more tests run the MVP3
  * M1 flow (Task 214), and the M2 flow (Task 222): Season leagues, a
- * playoff, the Resume tab, and the read-only finished Season. */
+ * playoff, the Resume tab, and the read-only finished Season. Two more
+ * tests run the MVP3 M3 flow (Task 232): the condition in the wizard, the
+ * "Teams" tab, the team modal, the slug list, the lock of a complete
+ * league, a playoff with levels, and the Season roster modal. */
 
 const disk = vi.hoisted(() => new Map<string, string>());
 const binaryDisk = vi.hoisted(() => new Map<string, Uint8Array>());
@@ -638,7 +642,11 @@ describe('smoke: M5 files, imports, and conflicts (Task 151)', () => {
     expect(disk.get(RESULTS_PATH)).toContain('Coastal Premier');
     const slugLines = disk.get(SLUGS_PATH)!.trimEnd().split('\n');
     expect(slugLines[0]).toMatch(/^# Coastal Premier — final ranking, /);
-    expect(slugLines.slice(1).sort()).toEqual(['harborview-sc', 'salt-marsh-united']);
+    // Each line ends with the condition level, 0 here (US-14.4, Task 228).
+    expect(slugLines.slice(1).sort()).toEqual([
+      'harborview-sc 0',
+      'salt-marsh-united 0',
+    ]);
 
     // 3. The File screen writes the database `.zip`.
     await openFileScreen();
@@ -1135,5 +1143,256 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
       expect(button).toBeDisabled();
     }
     second.unmount();
+  });
+});
+
+describe('smoke: MVP3 M3 team condition (Task 232)', () => {
+  const CSV_PATH = '/home/teams.csv';
+  const SLUGS_PATH = '/home/costa-cup-ranking.txt';
+  const CSV = [
+    'Slug,Name,Colour,Tier,Location,Trigrams',
+    'salt-marsh-united,Salt Marsh United,#E53935,B,Saltmarsh,SMU',
+    'harborview-sc,Harborview SC,#43A047,A,Harborview,HSC',
+    'riverside-fc,Riverside FC,#1E88E5,C,Ribeira,RIV',
+  ].join('\n');
+  const COMPLETE_NOTICE =
+    'This league is complete. The condition of its teams cannot change.';
+
+  const statusIs = async (message: string): Promise<void> => {
+    await waitFor(() =>
+      expect(useStatusLineStore.getState().status?.message).toBe(message)
+    );
+  };
+  const teamsTable = (): HTMLElement =>
+    screen.getByRole('table', { name: 'League teams' });
+  const levelIn = (team: string, name: string): HTMLElement =>
+    within(
+      within(teamsTable()).getByRole('radiogroup', { name: `Condition of ${team}` })
+    ).getByRole('radio', { name });
+  const conditions = (): Record<string, number> | undefined =>
+    Object.values(useDatabaseStore.getState().leagues)[0]?.content.conditions;
+  const uuidOf = (slug: string): string => {
+    const blueprint = useDatabaseStore
+      .getState()
+      .blueprints.find((team) => team.slug === slug);
+    if (!blueprint) throw new Error(`expected the Blueprint ${slug}`);
+    return blueprint.uuid;
+  };
+  /** The real OVR of a league team at a level (US-14.1): no screen shows
+   * it. The base OVR is on the league Instance. */
+  const expectNoRealOvr = (slug: string, level: ConditionLevel): void => {
+    const [league] = Object.values(useDatabaseStore.getState().leagues);
+    const team = league.teams.find((instance) => instance.slug === slug);
+    if (!team) throw new Error(`expected the league team ${slug}`);
+    const real = applyCondition(team.ovr, level);
+    expect(real).not.toBe(team.ovr);
+    expect(screen.queryAllByText(String(real))).toEqual([]);
+    expect(screen.queryAllByLabelText(new RegExp(`OVR ${real}$`))).toEqual([]);
+  };
+
+  it('sets levels in the wizard, the tab, and the modal, keeps them, and locks them', async () => {
+    const user = userEvent.setup();
+    disk.set(CSV_PATH, CSV);
+    vi.mocked(open).mockResolvedValueOnce(CSV_PATH);
+    const { unmount } = render(<AppShell />);
+    await screen.findByRole('heading', { name: 'No Seasons yet' });
+    await user.click(screen.getByRole('link', { name: 'Teams' }));
+    await user.click(screen.getByRole('button', { name: 'Import teams...' }));
+    const confirm = await screen.findByRole('dialog', { name: 'Import teams?' });
+    await user.click(within(confirm).getByRole('button', { name: 'Import' }));
+    const SALT = uuidOf('salt-marsh-united');
+    const HARBOR = uuidOf('harborview-sc');
+    const RIVER = uuidOf('riverside-fc');
+
+    // 1. A standalone league from the wizard, with a level from the Teams
+    // step overlay (US-14.2, Task 229).
+    await user.click(screen.getByRole('link', { name: 'Leagues' }));
+    await user.click(screen.getByRole('link', { name: 'Create league' }));
+    await user.type(screen.getByLabelText('League name'), 'Costa Cup');
+    await user.click(screen.getByRole('button', { name: 'Next: Phases →' }));
+    await user.click(screen.getByRole('button', { name: 'Next: Teams →' }));
+    await user.click(screen.getByRole('button', { name: 'Load them all' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Condition of Salt Marsh United: Level 0' })
+    );
+    await user.click(screen.getByRole('radio', { name: 'Level +1' }));
+    await user.click(screen.getByRole('button', { name: 'Next: Review →' }));
+    await user.click(screen.getByRole('button', { name: 'Create league' }));
+    await screen.findByRole('heading', { level: 1, name: 'Costa Cup' });
+    expect(conditions()).toEqual({ [SALT]: 1 });
+    pressCtrlS();
+    await statusIs('Saved.');
+
+    // 2. The "Teams" tab shows the level. A change there applies at once,
+    // as an unsaved change (Task 231).
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
+    expect(levelIn('Salt Marsh United', 'Level +1')).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
+    expect(screen.queryByText('Unsaved')).toBeNull();
+    await user.click(levelIn('Riverside FC', 'Crisis, level -2'));
+    expect(conditions()).toEqual({ [SALT]: 1, [RIVER]: -2 });
+    expect(screen.getByText('Unsaved')).toBeInTheDocument();
+
+    // 3. The team modal from the standings: "Save" sets the level, and
+    // "Cancel" drops a change with "Operation cancelled" (Task 230).
+    await user.click(screen.getByRole('tab', { name: 'Standings' }));
+    await user.click(screen.getByRole('button', { name: 'Harborview SC' }));
+    let modal = screen.getByRole('dialog', { name: 'Harborview SC' });
+    await user.click(within(modal).getByRole('radio', { name: 'Peak, level +2' }));
+    await user.click(within(modal).getByRole('button', { name: 'Save' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(conditions()).toEqual({ [SALT]: 1, [RIVER]: -2, [HARBOR]: 2 });
+    await user.click(screen.getByRole('button', { name: 'Harborview SC' }));
+    modal = screen.getByRole('dialog', { name: 'Harborview SC' });
+    await user.click(within(modal).getByRole('radio', { name: 'Level 0' }));
+    await user.click(within(modal).getByRole('button', { name: 'Cancel' }));
+    await statusIs('Operation cancelled');
+    expect(conditions()).toEqual({ [SALT]: 1, [RIVER]: -2, [HARBOR]: 2 });
+
+    // 4. A matchday with the real OVR, which no screen shows (US-14.1).
+    await user.click(screen.getByRole('tab', { name: 'Fixtures' }));
+    await user.click(screen.getByRole('button', { name: 'Scorinate matchday' }));
+    expect(
+      Object.values(useDatabaseStore.getState().leagues)[0].content.phases[0]?.results
+    ).toHaveLength(1);
+    expectNoRealOvr('harborview-sc', 2);
+    await user.click(screen.getByRole('tab', { name: 'Standings' }));
+    expectNoRealOvr('harborview-sc', 2);
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
+    // The tab shows the base OVR, so the check below can find a number.
+    expect(
+      within(teamsTable()).getByLabelText(/^Tier A, OVR \d+$/)
+    ).toBeInTheDocument();
+    expectNoRealOvr('harborview-sc', 2);
+    expectNoRealOvr('salt-marsh-united', 1);
+    expectNoRealOvr('riverside-fc', -2);
+
+    // 5. The slug list export: each line ends with the level (US-14.4).
+    vi.mocked(save).mockResolvedValueOnce(SLUGS_PATH);
+    await user.click(screen.getByRole('button', { name: /^Export/ }));
+    await user.click(
+      await screen.findByRole('menuitem', { name: 'Export slug list (.txt)' })
+    );
+    await statusIs(`Saved to ${SLUGS_PATH}`);
+    const slugLines = disk.get(SLUGS_PATH)!.trimEnd().split('\n');
+    expect(slugLines.slice(1).sort()).toEqual([
+      'harborview-sc +2',
+      'riverside-fc -2',
+      'salt-marsh-united +1',
+    ]);
+
+    // 6. Ctrl+S, then a new session: the levels come back.
+    pressCtrlS();
+    await statusIs('Saved.');
+    const [leagueBefore] = Object.values(useDatabaseStore.getState().leagues);
+    unmount();
+    resetSession();
+    openAt('/leagues');
+    const second = render(<AppShell />);
+    await user.click(await screen.findByRole('link', { name: 'Open standings' }));
+    await screen.findByRole('heading', { level: 1, name: 'Costa Cup' });
+    expect(useDatabaseStore.getState().leagues[leagueBefore.uuid]).toEqual(
+      leagueBefore
+    );
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
+    expect(levelIn('Harborview SC', 'Peak, level +2')).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
+    expect(levelIn('Riverside FC', 'Crisis, level -2')).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
+
+    // 7. Play the league to its end: the tab says so, and locks the control.
+    await user.click(screen.getByRole('tab', { name: 'Fixtures' }));
+    while (!screen.queryByText('League completed')) {
+      const next = screen.getByRole('button', { name: 'Next matchday' });
+      if (!next.hasAttribute('disabled')) await user.click(next);
+      await user.click(screen.getByRole('button', { name: 'Scorinate matchday' }));
+    }
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
+    expect(screen.getByText(COMPLETE_NOTICE)).toBeInTheDocument();
+    for (const option of within(teamsTable()).getAllByRole('radio')) {
+      expect(option).toBeDisabled();
+    }
+    second.unmount();
+  });
+
+  it('makes a playoff with a level for each team, and shows the Season roster modal with no control', async () => {
+    const user = userEvent.setup();
+    disk.set(CSV_PATH, CSV);
+    vi.mocked(open).mockResolvedValueOnce(CSV_PATH);
+    render(<AppShell />);
+    await screen.findByRole('heading', { name: 'No Seasons yet' });
+    await user.click(screen.getByRole('link', { name: 'Teams' }));
+    await user.click(screen.getByRole('button', { name: 'Import teams...' }));
+    const confirm = await screen.findByRole('dialog', { name: 'Import teams?' });
+    await user.click(within(confirm).getByRole('button', { name: 'Import' }));
+
+    await user.click(screen.getByRole('link', { name: 'Seasons' }));
+    await user.click(screen.getByRole('button', { name: '+ New Season' }));
+    const dialog = screen.getByRole('dialog', { name: 'New Season' });
+    await user.type(within(dialog).getByLabelText('Name'), 'Liga Norte');
+    await user.type(within(dialog).getByLabelText('Year'), '2026-27');
+    await user.click(within(dialog).getByRole('button', { name: 'Create Season' }));
+    await user.click(screen.getByRole('link', { name: 'Open Season' }));
+    await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await user.click(screen.getByRole('button', { name: '+ Add teams' }));
+    const picker = screen.getByRole('dialog', { name: 'Add teams' });
+    for (const team of ['Salt Marsh United', 'Harborview SC']) {
+      await user.click(within(picker).getByRole('button', { name: team }));
+    }
+    await user.click(within(picker).getByRole('button', { name: 'Add 2 teams' }));
+
+    // 8. A playoff with a level for each team (US-14.3, Task 229).
+    await user.click(screen.getByRole('tab', { name: 'Playoffs' }));
+    await user.click(screen.getByRole('button', { name: '+ New playoff' }));
+    const playoffDialog = screen.getByRole('dialog', { name: 'New playoff' });
+    await user.type(within(playoffDialog).getByLabelText('Name'), 'Supertaça');
+    for (const [slot, team] of [
+      ['1', 'Salt Marsh United'],
+      ['2', 'Harborview SC'],
+    ]) {
+      await user.click(
+        within(playoffDialog).getByRole('button', { name: `Team ${slot}` })
+      );
+      await user.click(
+        within(screen.getByRole('dialog', { name: `Pick team ${slot}` })).getByRole(
+          'button',
+          { name: team }
+        )
+      );
+    }
+    const slotLevel = (slot: string, name: string): HTMLElement =>
+      within(
+        within(playoffDialog).getByRole('radiogroup', {
+          name: `Condition of Team ${slot}`,
+        })
+      ).getByRole('radio', { name });
+    await user.click(slotLevel('1', 'Level -1'));
+    await user.click(slotLevel('2', 'Peak, level +2'));
+    await user.click(
+      within(playoffDialog).getByRole('button', { name: 'Create playoff' })
+    );
+    const [season] = Object.values(useDatabaseStore.getState().seasons);
+    expect(season.content.playoffs[0]?.conditions).toEqual({
+      [uuidOf('salt-marsh-united')]: -1,
+      [uuidOf('harborview-sc')]: 2,
+    });
+
+    // The roster modal shows the base, with no control (Task 230).
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
+    const [first] = within(screen.getByRole('table', { name: 'Season roster' }))
+      .getAllByRole('row')
+      .slice(1);
+    await user.click(within(first).getByRole('button', { name: 'Salt Marsh United' }));
+    const modal = screen.getByRole('dialog', { name: 'Salt Marsh United' });
+    expect(within(modal).getByLabelText(/^Tier B, OVR \d+$/)).toBeInTheDocument();
+    expect(within(modal).queryByRole('radiogroup')).toBeNull();
+    await user.click(within(modal).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

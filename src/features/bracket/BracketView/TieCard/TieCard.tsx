@@ -13,7 +13,7 @@ export type { TieCardProps };
  * team and "BYE — advances automatically" (US-04.11). The winner row is
  * bold, with the positive tint (choice 4).
  */
-export function TieCard({ card, onScorinate }: TieCardProps): JSX.Element {
+export function TieCard({ card, onScorinate, onTeamClick }: TieCardProps): JSX.Element {
   const [top, bottom] = card.rows;
   const label = `${top.name} v ${bottom.name}`;
   const button = (
@@ -40,7 +40,13 @@ export function TieCard({ card, onScorinate }: TieCardProps): JSX.Element {
         <div class={`${styles.row} ${styles.winnerRow}`}>
           <TeamSwatch colour={top.colour} size="sm" />
           <span class={styles.name}>
-            <TeamName name={top.name} location={top.location} />
+            <TeamName
+              name={top.name}
+              location={top.location}
+              onClick={
+                onTeamClick && !top.isTbd ? (): void => onTeamClick(top.key) : undefined
+              }
+            />
           </span>
         </div>
         <div class={styles.footer}>
@@ -74,7 +80,13 @@ export function TieCard({ card, onScorinate }: TieCardProps): JSX.Element {
         >
           <TeamSwatch colour={row.colour} size="sm" />
           <span class={styles.name}>
-            <TeamName name={row.name} location={row.location} />
+            <TeamName
+              name={row.name}
+              location={row.location}
+              onClick={
+                onTeamClick && !row.isTbd ? (): void => onTeamClick(row.key) : undefined
+              }
+            />
           </span>
           {row.scores.map((score, i) => (
             <span key={i} class={styles.score}>

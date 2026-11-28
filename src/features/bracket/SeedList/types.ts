@@ -12,6 +12,9 @@ export default interface SeedListProps {
   /** Turns off every control that changes the league, as in a finished
    * Season (US-13.9). */
   readOnly?: boolean;
+  /** Makes each team name a button that calls it with the Blueprint UUID
+   * (US-14.2: a team name opens the team modal). */
+  onTeamClick?: (blueprintUuid: string) => void;
 }
 
 /** One row of the Seed List (US-04.2, US-04.10). `tag` is "" for a

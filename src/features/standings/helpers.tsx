@@ -74,6 +74,7 @@ export const COLUMNS: TableColumn<StandingsViewRow>[] = [
           name={row.teamName}
           location={row.teamLocation}
           trigram={row.teamTrigram}
+          onClick={row.onNameClick}
         />
       </span>
     ),
@@ -122,6 +123,7 @@ export const GROUP_COLUMNS: TableColumn<StandingsViewRow>[] = [
           name={row.teamName}
           location={row.teamLocation}
           trigram={row.teamTrigram}
+          onClick={row.onNameClick}
         />
       </span>
     ),

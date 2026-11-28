@@ -13,6 +13,10 @@ export default interface ModalProps {
   size?: ModalSize;
   /** Shows a ✕ button in the header, as the handoff team picker has. */
   showClose?: boolean;
+  /** Shows no header. The title still names the dialog for assistive
+   * technology. For a modal whose content holds its own big name, as the
+   * team modal (Task 230). It hides the description and the ✕ too. */
+  hideTitle?: boolean;
   /** The element that gets focus on open. With none, the first control in
    * the modal gets it. A `FieldHandle` fits too: it has `focus()`. */
   initialFocus?: RefObject<{ focus: () => void }>;

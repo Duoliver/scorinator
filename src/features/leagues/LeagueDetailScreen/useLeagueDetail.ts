@@ -181,7 +181,7 @@ export function useLeagueDetail(uuid: string, seasonUuid?: string): LeagueDetail
           ? phaseTabId(Math.max(0, phases.length - 1))
           : firstLeagueTab(league, 0),
         tabsRef,
-        exportItems: season ? undefined : getExportItems(league),
+        exportItems: getExportItems(league, season !== undefined),
         crumbs: season && [
           { label: 'Seasons', href: ROUTES.seasons },
           {

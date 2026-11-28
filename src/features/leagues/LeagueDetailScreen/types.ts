@@ -44,9 +44,8 @@ export interface LeagueDetail {
   tabsActions: ComponentChildren;
   /** Opens a tab from outside `Tabs`: the new phase after a start. */
   tabsRef: RefObject<FieldHandle<string>>;
-  /** The items of the export menu (US-10.1), or `undefined` for a Season
-   * league: Task 247 makes its menu (Task 219 choice 5). */
-  exportItems: DropdownMenuItem[] | undefined;
+  /** The items of the export menu (US-10.1, US-13.11). */
+  exportItems: DropdownMenuItem[];
   /** The breadcrumbs of a Season league, in place of "← Leagues" (Task 215
    * point 7), or `undefined`. */
   crumbs: BreadcrumbItem[] | undefined;

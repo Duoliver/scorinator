@@ -31,6 +31,7 @@ Turn the 26 approved MVP3 Must stories into build task rows on the `PROGRESS.md`
 - **2026-11-13:** The user agreed the review: Done.
 - **2026-11-16 (Task 259):** The user took collections (C36) out of the build. US-15.1 to US-15.5 are not approved now. M4 cancels Tasks 234, 235, 239, and 240. Tasks 233, 238, and 241 lose their collection parts. The approved Must stories go from 26 to 21. US-15.6 maps to Tasks 237 and 238 (it named Task 240 too).
 - **2026-11-16 (Task 260):** The user moved C29 to Must, as manual seeding of a first-phase bracket (US-17.1 to US-17.3). A new milestone M6, after M5: Tasks 261 to 267. The approved Must stories go from 21 to 24.
+- **2026-11-28 (Task 270):** The user split the export menu of a Season league off Task 247, as Task 270, the first M5 task. It starts before M4 ends, and it needs no demo.
 - **2026-11-16 (Task 229):** The wizard overlay needs a popup primitive. The user added Task 268, `Popover` in `design-system/`, to M3. Task 229 waits for it.
 
 ## Build map (Agreed)
@@ -103,7 +104,7 @@ Each milestone starts with a demo task and ends with a smoke check task. The scr
 | 244 | Rename and delete a league in the store, in both containers. The file goes at the next save | `app/state` | US-16.2, US-16.3 | 216 |
 | 245 | The Season file: one zip with the Season and a Blueprints file. Parse and write | `adapters/json-io` | US-13.11 | 209 |
 | 246 | Rename and delete on the league card and in League Detail. The dashboard search | `features/leagues` | US-16.2, US-16.3, US-16.4 | 242, 244 |
-| 247 | The Season export and import on the File screen: "Skip" or "Import as new", the numbered name. The export menu of a Season league. "Export all leagues" for standalone leagues only | `app/data`, `app/state`, `features/file` | US-13.11 | 242, 245 |
+| 247 | The Season export and import on the File screen: "Skip" or "Import as new", the numbered name. "Export all leagues" for standalone leagues only | `app/data`, `app/state`, `features/file` | US-13.11 | 242, 245 |
 | 248 | Smoke check M5, and the end of the MVP3 Must items | — | — | 243, 246, 247 |
 
 ### M6: Manual bracket seeding (added 2026-11-16, Task 260)

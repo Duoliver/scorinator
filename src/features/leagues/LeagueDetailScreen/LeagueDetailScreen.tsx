@@ -64,9 +64,7 @@ export function LeagueDetailScreen({
             <Badge tone={detail.isComplete ? 'accent' : 'dark'}>
               {detail.progress}
             </Badge>
-            {detail.exportItems && (
-              <DropdownMenu label="Export" align="end" items={detail.exportItems} />
-            )}
+            <DropdownMenu label="Export" align="end" items={detail.exportItems} />
           </div>
         </div>
       </div>

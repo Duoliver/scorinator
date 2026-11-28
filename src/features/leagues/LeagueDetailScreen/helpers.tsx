@@ -40,9 +40,15 @@ export interface GroupsDraw {
 }
 
 /** The export menu of one league (US-10.1): the live league, with its
- * unsaved changes. */
-export const getExportItems = (league: LeagueWrapper): DropdownMenuItem[] => [
-  { label: 'Export league (.json)', onSelect: () => exportLeague(league) },
+ * unsaved changes. A Season league has the two `.txt` exports only, with
+ * no league file (US-13.11, Task 270). */
+export const getExportItems = (
+  league: LeagueWrapper,
+  inSeason: boolean
+): DropdownMenuItem[] => [
+  ...(inSeason
+    ? []
+    : [{ label: 'Export league (.json)', onSelect: () => exportLeague(league) }]),
   { label: 'Export results (.txt)', onSelect: () => exportResults(league) },
   { label: 'Export slug list (.txt)', onSelect: () => exportSlugList(league) },
 ];

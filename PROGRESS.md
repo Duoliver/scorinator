@@ -92,7 +92,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 244 | Rename and delete a league in the store, in both containers. The file goes at the next save | `app/state` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-16.2, US-16.3. Depends on 216. |
 | 245 | The Season file: one zip with the Season and a Blueprints file. Parse and write | `adapters/json-io` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11. Depends on 209. |
 | 246 | Rename and delete on the league card and in League Detail. The dashboard search | `features/leagues` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-16.2, US-16.3, US-16.4. Depends on 242, 244. |
-| 247 | The Season export and import on the File screen: "Skip" or "Import as new", the numbered name. The export menu of a Season league. "Export all leagues" for standalone leagues only | `app/data`, `app/state`, `features/file` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11. Depends on 242, 245. |
+| 247 | The Season export and import on the File screen: "Skip" or "Import as new", the numbered name. "Export all leagues" for standalone leagues only | `app/data`, `app/state`, `features/file` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11. Depends on 242, 245. The Season league menu went to Task 270. |
 | 248 | Smoke check M5, and the end of the MVP3 Must items | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. Depends on 243, 246, 247. |
 | 249 | Join the Tier and the OVR in one box in the roster demo | `docs/design-reference/MVP3/` | ✅ Done | 2026-11-13 | 2026-11-13 | [249](/docs/tasks/249-roster-tier-ovr.md) | Task created by User - 2026-11-13. After the Task 206 review. The user reviewed the task. |
 | 250 | Fix the comma in the Season delete text, for two parts | `features/seasons` | ✅ Done | 2026-11-13 | 2026-11-13 | [250](/docs/tasks/250-delete-text-comma.md) | Task created by User - 2026-11-13. From the Task 212 refactor pass. Refactor: no change. |
@@ -115,6 +115,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 267 | Smoke check M6 | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M6. Depends on 265, 266. |
 | 268 | `Popover`: a popup panel next to its trigger, with the placement and the close rules of `DropdownMenu` | `design-system/` | ✅ Done | 2026-11-16 | 2026-11-16 | [268](/docs/tasks/268-popover.md) | Task created by User - 2026-11-16. M3, from Task 229 (option A). `Popover`, shared `placement.ts`. 17 tests. Refactor: three comments. |
 | 269 | One shared `Notice` for the yellow notice of a lock, in place of three CSS copies | `design-system/`, `features/` | ✅ Done | 2026-11-26 | 2026-11-26 | [269](/docs/tasks/269-notice-primitive.md) | Task created by User - 2026-11-26. From the Task 231 refactor pass. `Notice` primitive, three copies gone. 1 test. Refactor: no change. |
+| 270 | The `.txt` exports of a Season league: the Export menu with results and slug list, no league `.json` | `features/leagues` | 🟦 Refactor | 2026-11-28 |  | [270](/docs/tasks/270-season-league-txt-exports.md) | Task created by User - 2026-11-28. M5, first task. US-13.11, split off Task 247. 4 tests. The user agreed the review. The pass. |
 
 **Status legend:** ⬜ Not started · 🟨 In progress · 🟧 Blocked (needs input, see Open Questions) · 🟩 Review · 🟦 Refactor (the pass, or its review: the Notes say which) · ✅ Done · ❌ Cancelled (the reason is in the Notes column)
 
@@ -159,6 +160,8 @@ A short record of resolved judgment calls. This stops a later session from silen
 **MVP1 and MVP2 decisions still apply.** They are in [`docs/archive/mvp1/PROGRESS.md`](/docs/archive/mvp1/PROGRESS.md), [`docs/archive/mvp1/decisions-log/`](/docs/archive/mvp1/decisions-log/), and [`docs/archive/mvp2/PROGRESS.md`](/docs/archive/mvp2/PROGRESS.md). An entry here changes an earlier decision only when it says so.
 
 **START BELOW, LAST ON TOP:**
+
+- **2026-11-28 (Task 270 — the .txt exports of a Season league):** The user agreed four choices. A Season league has "Export results (.txt)" and "Export slug list (.txt)", with no "Export league (.json)". A finished Season keeps the menu, because an export changes no data. The Season league menu leaves Task 247. Task 270 starts M5 before M4 ends, with no demo. This changes Task 219 choice 5. Detail: [Task 270](/docs/tasks/270-season-league-txt-exports.md).
 
 - **2026-11-26 (Task 269 — the shared notice):** The user agreed four choices. A `Notice` primitive in `design-system/`, because it holds only text and a look. `children` only, with one look and no tone prop. A `<p>` with no role, as before. The wizard Teams step notice keeps its own look. Detail: [Task 269](/docs/tasks/269-notice-primitive.md).
 

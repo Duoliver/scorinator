@@ -1,10 +1,13 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
-import type { SeasonWrapper } from '@/domain';
+import type { LeagueWrapper, SeasonWrapper } from '@/domain';
 import { serializeSeasonWrapper } from '@/app/data/databaseFile';
-import { useDatabaseStore } from '@/app/state/databaseStore';
+import * as resultsTxt from '@/app/data/resultsTxt';
+import * as slugListTxt from '@/app/data/slugListTxt';
+import { findLeagueWrapper, useDatabaseStore } from '@/app/state/databaseStore';
 import { createSeasonLeague } from '@/app/state/seasonLeagueActions';
+import { useStatusLineStore } from '@/app/state/statusLineStore';
 import { summarizeSeason } from '@/app/state/summarizeSeason';
 import {
   LEAGUE,
@@ -95,15 +98,6 @@ describe('League Detail in a Season (US-13.6, Task 219)', () => {
     expect(season().content.leagues[1].phases[0].results).toHaveLength(1);
   });
 
-  it('has no Export menu until Task 247 (choice 5)', () => {
-    render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
-
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Coastal Premier' })
-    ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Export' })).toBeNull();
-  });
-
   it('opens a Season that is not open yet from its file', async () => {
     storeSeason(seasonWrapper(), { open: false });
     render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
@@ -172,5 +166,79 @@ describe('League Detail in a finished Season (US-13.9, Task 219 choice 4)', () =
     for (const star of screen.queryAllByRole('button', { name: /bye/i })) {
       expect(star).toBeDisabled();
     }
+  });
+});
+
+describe('League Detail in a Season: the export menu (US-13.11, Task 270)', () => {
+  const openMenu = (): Promise<void> =>
+    userEvent.click(screen.getByRole('button', { name: /^Export/ }));
+  const pickItem = async (name: string): Promise<void> => {
+    await openMenu();
+    await userEvent.click(await screen.findByRole('menuitem', { name }));
+  };
+  const menuItems = async (): Promise<(string | null)[]> =>
+    (await screen.findAllByRole('menuitem')).map((item) => item.textContent);
+  const statusMessage = (): string | undefined =>
+    useStatusLineStore.getState().status?.message;
+  const seasonLeague = (): LeagueWrapper | undefined =>
+    findLeagueWrapper(useDatabaseStore.getState(), {
+      seasonUuid: SEASON,
+      leagueUuid: LEAGUE,
+    });
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    useStatusLineStore.setState({ status: null });
+  });
+
+  it('lists the two .txt exports, with no league .json', async () => {
+    render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
+
+    await openMenu();
+
+    expect(await menuItems()).toEqual([
+      'Export results (.txt)',
+      'Export slug list (.txt)',
+    ]);
+  });
+
+  it('exports the results text of the Season league', async () => {
+    const write = vi.spyOn(resultsTxt, 'exportResultsTxt').mockResolvedValue('/r.txt');
+    render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
+
+    await pickItem('Export results (.txt)');
+
+    expect(write.mock.calls[0][0]).toBe(seasonLeague());
+    expect(statusMessage()).toBe('Saved to /r.txt');
+  });
+
+  it('exports the slug list of the Season league, with the Season teams', async () => {
+    const write = vi
+      .spyOn(slugListTxt, 'exportSlugListTxt')
+      .mockResolvedValue('/s.txt');
+    render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
+
+    await pickItem('Export slug list (.txt)');
+
+    const [wrapper] = write.mock.calls[0];
+    expect(wrapper).toBe(seasonLeague());
+    expect(wrapper.teams.map((team) => team.slug)).toEqual(
+      season().content.leagues[0].teamUuids.map(
+        (uuid) => season().teams.find((team) => team.blueprintUuid === uuid)?.slug
+      )
+    );
+    expect(statusMessage()).toBe('Saved to /s.txt');
+  });
+
+  it('keeps the menu in a finished Season: an export changes no data', async () => {
+    storeSeason(finishedSeason(), { open: true });
+    render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
+
+    await openMenu();
+
+    expect(await menuItems()).toEqual([
+      'Export results (.txt)',
+      'Export slug list (.txt)',
+    ]);
   });
 });

@@ -1,6 +1,6 @@
 # Task 270: the .txt exports of a Season league
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -23,6 +23,8 @@ Give the League Detail of a Season league its Export menu, with the two `.txt` e
 - **2026-11-28:** The user agreed the criteria and four choices. (1) Two items in a Season league: "Export results (.txt)" and "Export slug list (.txt)", no "Export league (.json)". (2) A finished Season keeps the menu. (3) Task 247 and the Task 205 map lose the Season league menu. (4) Task 270 starts before M4 ends, with no demo.
 - **2026-11-28:** Built test first: four screen tests, red, then the code. `getExportItems` takes `inSeason`. `exportItems` is always a list now, so the screen always shows the menu.
 - **2026-11-28:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-11-28:** Refactor pass. A search for "Task 247" finds two lines in the Task 219 file about the Season league menu. They stay: they are the history of a Done task, and Task 270 changes its choice 5.
+- **2026-11-28:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -30,4 +32,4 @@ Give the League Detail of a Season league its Export menu, with the two `.txt` e
 - **Test approach:** four integration tests in `LeagueDetailScreen.season.test.tsx`, with Testing Library: the two items, the results export, the slug list export, and the menu in a finished Season. The export tests check that the export gets the Season league view of `findLeagueWrapper`, with the Season team slugs. The old test "has no Export menu until Task 247" is gone. The standalone menu tests pass with no change. Not tested again: the file contents. `exportResultsTxt` and `exportSlugListTxt` have their own tests, and take any league wrapper. The full suite passes: 2517 tests. Lint, the format check, and the type check pass.
 - **Decisions made:** the four choices of the notes, in the `PROGRESS.md` Decisions log.
 - **What is left, what is next:** a live check in the app: open a Season league, export the slug list, and import it in a new league wizard. Task 247 keeps the Season file and "Export all leagues". The next M5 task waits on M4 (Task 241), or on a new choice of the user.
-- **Refactor:** not run yet.
+- **Refactor:** one comment. The `getExportItems` comment now gives the reason for no league file in a Season league: future features §29. The diff meets the rest of the checklist. Lint, the format check, the type check, and the 2517 tests pass.

@@ -40,8 +40,9 @@ export interface GroupsDraw {
 }
 
 /** The export menu of one league (US-10.1): the live league, with its
- * unsaved changes. A Season league has the two `.txt` exports only, with
- * no league file (US-13.11, Task 270). */
+ * unsaved changes. A Season league has the two `.txt` exports only: the
+ * league file of a Season league is a later feature (US-13.11,
+ * `scorinator-future-features.md` §29). */
 export const getExportItems = (
   league: LeagueWrapper,
   inSeason: boolean

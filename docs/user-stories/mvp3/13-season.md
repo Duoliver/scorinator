@@ -1,6 +1,6 @@
 # Epic 13: Season
 
-Source: [`docs/scorinator-mvp3.md`](/docs/scorinator-mvp3.md) §0 Scope, §1 Season. Refined in [Task 196](/docs/tasks/196-refine-season.md), from the user's answers in eight rounds (2026-11-11 and 2026-11-12). The user agreed all stories on 2026-11-12. [Task 203](/docs/tasks/203-revise-team-condition.md) added the running league to US-13.8, agreed on 2026-11-13.
+Source: [`docs/scorinator-mvp3.md`](/docs/scorinator-mvp3.md) §0 Scope, §1 Season. Refined in [Task 196](/docs/tasks/196-refine-season.md), from the user's answers in eight rounds (2026-11-11 and 2026-11-12). The user agreed all stories on 2026-11-12. [Task 203](/docs/tasks/203-revise-team-condition.md) added the running league to US-13.8, agreed on 2026-11-13. [Task 273](/docs/tasks/273-season-exports-refine.md) added US-13.12 and US-13.13, agreed on 2026-12-01.
 
 Items: C1 to C5 (Must), C6 (Should), from [Task 195](/docs/tasks/195-mvp3-scope.md).
 
@@ -250,3 +250,53 @@ As a user, I want to export and import a Season file, so that I can keep or move
 - [ ] An imported Season with the name and year of a local Season gets a number after the name: "Liga (2)", or the first free number.
 
 **Notes:** answers of rounds 3 and 4. The Season wrapper stays one file in the database folder (2026-11-12). A group of Seasons can be an MVP4 idea. Round 5: only the Season can be a conflict. "Import as new" of a Season gives the Season a fresh UUID, and its leagues keep their UUIDs (US-13.10). A clash of name and year adds a number to the name: "Liga (2)", then "Liga (3)". A rename at import is parked (`scorinator-future-features.md` §30).
+
+---
+
+### US-13.12: export the slug lists of all the Season leagues
+
+**Status:** Agreed
+**Spec:** none yet. A new story from Task 273 (2026-12-01), with the user's approval for M5.
+
+As a user, I want to export the slug lists of all the leagues of a Season at once, so that I can carry every final ranking of the Season into new leagues.
+
+**Acceptance criteria:**
+
+- [ ] The Season view has an "Export" dropdown at the left side of "+ New league", with the look of the League Detail export menu (US-10.1).
+- [ ] One item of the dropdown exports the slug lists of every league of the Season, also a league with no result and a league that is not complete.
+- [ ] The user picks one folder. The export writes one file for each league in that folder.
+- [ ] Each file has the content and the name of "Export slug list (.txt)" (US-10.5, US-14.4): `<league slug>-ranking.txt`.
+- [ ] Two leagues of the export with the same file name: the second file gets a number after the league slug, `liga-2-ranking.txt`, then `liga-3-ranking.txt`. The number counts only the files of this export.
+- [ ] A file with the same name in the folder, from an earlier export or not: the app asks the user before it replaces the file.
+- [ ] A Season with no leagues has the item disabled.
+- [ ] The export works in a finished Season.
+
+**Out of scope:** one file with all the lists. The league `.json` export of a Season league (`scorinator-future-features.md` §29).
+
+**Notes:** answers of Task 273, rounds 1 to 3. The user agreed the story on 2026-12-01. Open: the form of the ask (one question for all the files, or one for each), in the `PROGRESS.md` open questions. The app writes each file with a temp file and a rename, so a failed write keeps the old file.
+
+---
+
+### US-13.13: export the results of all the Season playoffs
+
+**Status:** Agreed
+**Spec:** none yet. A new story from Task 273 (2026-12-01), with the user's approval for M5.
+
+As a user, I want to export the results of all the playoffs of a Season in one `.txt` file, so that I can read or share them outside the app.
+
+**Acceptance criteria:**
+
+- [ ] An item of the Season view "Export" dropdown (US-13.12) writes one plain text file, read only, with every playoff of the Season.
+- [ ] The default file name is `season-playoffs.txt`.
+- [ ] A Season with no playoffs has the item disabled.
+- [ ] The file starts with the Season name and year.
+- [ ] The playoffs come in the order of their creation.
+- [ ] Each playoff starts with its name in upper case, as the round heading of a bracket (US-10.6). The next line gives its rules, with the case of the app labels, for example "Single match". Then its match.
+- [ ] The match has the layout of a tie in the bracket results export (US-10.6): the two team names, the total, and a detail line with each match score, the `*` for AET, and "Pens 5-4", "Coin toss", or "Away goals". Then the winner.
+- [ ] A playoff with no result shows as a bracket tie with no result: the two names with `vs`.
+- [ ] The file uses the Season team names. It has no condition level.
+- [ ] The export works in a finished Season.
+
+**Out of scope:** the league results in the same file.
+
+**Notes:** answers of Task 273, rounds 1 and 2. The user agreed the story on 2026-12-01. The save dialog asks before it replaces a file, as for every `.txt` export.

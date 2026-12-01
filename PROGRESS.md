@@ -13,7 +13,7 @@ Earlier logs are archived and read only. Read them when a task needs history: a 
 
 **MVP1, MVP2, and the Must items of MVP3.** MVP1 and MVP2 are complete, and their logs are archived. The user approved the MVP3 Must items for the build on 2026-11-13 (Task 204). These Agreed stories are in scope:
 
-- Season (C1 to C5): US-13.1 to US-13.9, and US-13.11.
+- Season (C1 to C5): US-13.1 to US-13.9, US-13.11, and the Season exports US-13.12 and US-13.13.
 - Team condition (C10): US-14.1 to US-14.4.
 - Teams module (C44): US-15.6 and US-15.8.
 - League and Season lists (C21, C45, C46): US-16.1 to US-16.5.
@@ -21,7 +21,7 @@ Earlier logs are archived and read only. Read them when a task needs history: a 
 
 Not approved for the build: the MVP3 Should items (US-13.10, US-15.1 to US-15.5, US-15.7, C23, C25, C27, C36, and epics 18 and 19), the MVP3 Could items, and MVP4. Their refinement stays allowed. Do not build anything from them. This line is the single source of truth for scope. If it does not name an item, treat the item as not approved, even when a task description elsewhere seems to imply more.
 
-*(Changed on 2026-11-16, Task 259. Collections (C36, US-15.1 to US-15.5) moved from Must to Should, out of the build. Changed on 2026-11-16, Task 260: C29 moved from Should to Must, into the build, as manual seeding.)*
+*(Changed on 2026-11-16, Task 259. Collections (C36, US-15.1 to US-15.5) moved from Must to Should, out of the build. Changed on 2026-11-16, Task 260: C29 moved from Should to Must, into the build, as manual seeding. Changed on 2026-12-01, Task 273: the user added US-13.12 and US-13.13, two Season exports, to M5.)*
 
 ---
 
@@ -93,7 +93,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 245 | The Season file: one zip with the Season and a Blueprints file. Parse and write | `adapters/json-io` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11. Depends on 209. |
 | 246 | Rename and delete on the league card and in League Detail. The dashboard search | `features/leagues` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-16.2, US-16.3, US-16.4. Depends on 242, 244. |
 | 247 | The Season export and import on the File screen: "Skip" or "Import as new", the numbered name. "Export all leagues" for standalone leagues only | `app/data`, `app/state`, `features/file` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11. Depends on 242, 245. The Season league menu went to Task 270. |
-| 248 | Smoke check M5, and the end of the MVP3 Must items | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. Depends on 243, 246, 247. |
+| 248 | Smoke check M5, and the end of the MVP3 Must items | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. Depends on 243, 246, 247, 277. |
 | 249 | Join the Tier and the OVR in one box in the roster demo | `docs/design-reference/MVP3/` | ✅ Done | 2026-11-13 | 2026-11-13 | [249](/docs/tasks/249-roster-tier-ovr.md) | Task created by User - 2026-11-13. After the Task 206 review. The user reviewed the task. |
 | 250 | Fix the comma in the Season delete text, for two parts | `features/seasons` | ✅ Done | 2026-11-13 | 2026-11-13 | [250](/docs/tasks/250-delete-text-comma.md) | Task created by User - 2026-11-13. From the Task 212 refactor pass. Refactor: no change. |
 | 251 | Check the unique roster trigrams of a Season file | `adapters/json-io` | ✅ Done | 2026-11-13 | 2026-11-13 | [251](/docs/tasks/251-season-trigram-check.md) | Task created by User - 2026-11-13. From the Task 213 review. Refactor: no change. |
@@ -116,6 +116,11 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 268 | `Popover`: a popup panel next to its trigger, with the placement and the close rules of `DropdownMenu` | `design-system/` | ✅ Done | 2026-11-16 | 2026-11-16 | [268](/docs/tasks/268-popover.md) | Task created by User - 2026-11-16. M3, from Task 229 (option A). `Popover`, shared `placement.ts`. 17 tests. Refactor: three comments. |
 | 269 | One shared `Notice` for the yellow notice of a lock, in place of three CSS copies | `design-system/`, `features/` | ✅ Done | 2026-11-26 | 2026-11-26 | [269](/docs/tasks/269-notice-primitive.md) | Task created by User - 2026-11-26. From the Task 231 refactor pass. `Notice` primitive, three copies gone. 1 test. Refactor: no change. |
 | 270 | The `.txt` exports of a Season league: the Export menu with results and slug list, no league `.json` | `features/leagues` | ✅ Done | 2026-11-28 | 2026-11-28 | [270](/docs/tasks/270-season-league-txt-exports.md) | Task created by User - 2026-11-28. M5, first task. US-13.11, split off Task 247. 4 tests. Refactor: one comment. |
+| 273 | Refine and plan two Season exports: the slug lists of all the Season leagues, and one `.txt` file with all the Season playoffs | `docs/`, `PROGRESS.md` | ✅ Done | 2026-12-01 | 2026-12-01 | [273](/docs/tasks/273-season-exports-refine.md) | Task created by User - 2026-12-01. US-13.12 and US-13.13 Agreed, in scope. M5: Tasks 274 to 277. The user reviewed it. |
+| 274 | The folder pick: a new method of the dialog interface, and the Tauri adapter | `persistence/`, `adapters/tauri-fs` | ⬜ Not started |  |  | [273](/docs/tasks/273-season-exports-refine.md) | M5. US-13.12. No dependency. |
+| 275 | The playoffs results text: the writer and the export, `season-playoffs.txt` | `adapters/txt`, `app/data` | ⬜ Not started |  |  | [273](/docs/tasks/273-season-exports-refine.md) | M5. US-13.13. No dependency. |
+| 276 | The slug lists of a Season: one file for each league, the numbered names, the check for files in the folder | `app/data` | ⬜ Not started |  |  | [273](/docs/tasks/273-season-exports-refine.md) | M5. US-13.12. Depends on 274. The form of the ask is open. |
+| 277 | The Season view "Export" dropdown: the two items, the disabled items, the ask before a replace | `features/seasons` | ⬜ Not started |  |  | [273](/docs/tasks/273-season-exports-refine.md) | M5. US-13.12, US-13.13. Depends on 275, 276. Demo or none: open. |
 
 **Status legend:** ⬜ Not started · 🟨 In progress · 🟧 Blocked (needs input, see Open Questions) · 🟩 Review · 🟦 Refactor (the pass, or its review: the Notes say which) · ✅ Done · ❌ Cancelled (the reason is in the Notes column)
 
@@ -148,6 +153,8 @@ A running list of items flagged under the `CLAUDE.md` open items section. Each i
 These items come from the MVP2 log, because they are still open (Task 192). Task 195 moved the short team name to `scorinator-future-features.md` §26, and closed the Location label question (the label stays, MVP3 adds no City).
 
 
+- **2026-12-01 (Task 273 — the Season exports):** Two points for the user, before Tasks 276 and 277 start. (1) The form of the ask before a replace (US-13.12): one question for all the files in the folder, or one for each file, and what happens to a file that the user does not replace. (2) Task 277 adds a control to the Season view. It can join the M5 demo (Task 242, which waits for M4), or go with no demo, as Task 270.
+
 - **2026-10-29 (user idea, after MVP2 — the OVR form and the MVP4 scope):** Not a task yet. Refine it after the MVP2 features are done. (1) A new feature between MVP2 and MVP3: an optional form for each team in a league, later in a season. A buff or debuff, a peak or a crisis, raises or lowers the team OVR in that league only. The post-league slug list export (US-10.5) can carry it. (2) The user thinks about a drop of MVP4 (Story Mode), for simpler alternatives with fewer fixed rules. The slug list export is a manual season link. No spec change until the user decides. (3) Lower priority than (1): a "push" action that copies the Instances of a league to the database. It creates a Blueprint for a new team, or overwrites the Blueprint of a known one.
 - **2026-10-19 (MVP1 Task 72 — the plural in `Imported 1 team.`):** `app/loadActions.ts` writes its own team plural. `formatTeamCount` lives in `features/components/`. Only `AppShell` in `app/` imports `features/` today, for the routes. Options: an app action imports `formatTeamCount` from `features/`, or the function moves to a lower layer, or the copy stays. Not a blocker. The copy stays until the user decides. Carried over from the MVP1 log.
 
@@ -160,6 +167,8 @@ A short record of resolved judgment calls. This stops a later session from silen
 **MVP1 and MVP2 decisions still apply.** They are in [`docs/archive/mvp1/PROGRESS.md`](/docs/archive/mvp1/PROGRESS.md), [`docs/archive/mvp1/decisions-log/`](/docs/archive/mvp1/decisions-log/), and [`docs/archive/mvp2/PROGRESS.md`](/docs/archive/mvp2/PROGRESS.md). An entry here changes an earlier decision only when it says so.
 
 **START BELOW, LAST ON TOP:**
+
+- **2026-12-01 (Task 273 — two Season exports):** The user added two stories to M5, refined in three rounds. US-13.12: an "Export" dropdown at the left side of "+ New league" exports the slug list of every league of the Season, one file for each league, to a folder that the user picks. The names stay `<league slug>-ranking.txt`. A clash in the export gives `liga-2-ranking.txt`. The app asks before it replaces a file in the folder. US-13.13: one `season-playoffs.txt` file with the Season name and year, then each playoff in creation order: the name in upper case, the rules on the next line, the match as a bracket tie. An empty list disables its item. Both work in a finished Season. Build: Tasks 274 to 277. Open: the form of the ask, and a demo for Task 277. Detail: [Task 273](/docs/tasks/273-season-exports-refine.md).
 
 - **2026-11-28 (Task 270 — the .txt exports of a Season league):** The user agreed four choices. A Season league has "Export results (.txt)" and "Export slug list (.txt)", with no "Export league (.json)". A finished Season keeps the menu, because an export changes no data. The Season league menu leaves Task 247. Task 270 starts M5 before M4 ends, with no demo. This changes Task 219 choice 5. Detail: [Task 270](/docs/tasks/270-season-league-txt-exports.md).
 

@@ -56,7 +56,7 @@ import {
 export type { CreateLeagueInput } from './newLeague';
 import {
   findLeagueWrapper,
-  isLeagueNameTaken,
+  requireFreeLeagueName,
   requireOpenDatabase,
   requireRunningSeason,
   useDatabaseStore,
@@ -86,9 +86,7 @@ export function createLeague(
   const state = useDatabaseStore.getState();
   const { installationUuid } = requireOpenDatabase(state);
   checkTeamList(input.teams);
-  if (isLeagueNameTaken(state, input.name)) {
-    throw new RangeError(`Another standalone league has the name "${input.name}".`);
-  }
+  requireFreeLeagueName(state, input.name);
 
   // The same pick as the live one of the Teams step, stored for good.
   const picks = pickTeamTrigrams(
@@ -149,7 +147,7 @@ function requireLeague(ref: LeagueRef): {
  * stamp too (Task 216 choice 4). The teams of the view never go back: a
  * Season team changes with `updateSeasonTeam` only.
  */
-function storeLeague(
+export function storeLeague(
   ref: LeagueRef,
   wrapper: LeagueWrapper,
   content: League,

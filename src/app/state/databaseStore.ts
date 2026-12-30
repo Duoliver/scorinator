@@ -30,8 +30,8 @@ export type DatabaseStatus =
  * `rows` are the rows as the manifest file holds them. The row of an opened
  * league comes from the league itself (`currentRows`). `seasonRows` and
  * `seasons` work the same way for the Seasons (`currentSeasonRows`, Task
- * 210). A Season row that `savedSeasonRows` has and `seasonRows` lacks is a
- * deleted Season: the next save removes its file.
+ * 210). A row that `savedRows` or `savedSeasonRows` has, and the current rows
+ * lack, is a deleted league or Season: the next save removes its file.
  *
  * State only. The actions that change it live in `databaseActions.ts`.
  */
@@ -119,13 +119,23 @@ export function currentSeasonRows(
   return [...rows, ...added];
 }
 
-/** The Seasons of the last save that the user deleted since: the next
- * save removes their files (Task 210 choice 6). */
-export function findDeletedSeasonUuids(
-  state: Pick<DatabaseState, 'seasonRows' | 'seasons' | 'savedSeasonRows'>
-): string[] {
-  const current = new Set(currentSeasonRows(state).map((row) => row.uuid));
-  return state.savedSeasonRows
+/** The rows of `rows` that `current` still has. */
+export function keepCurrentRows<Row extends { uuid: string }>(
+  rows: readonly Row[],
+  current: readonly Row[]
+): Row[] {
+  const uuids = new Set(current.map((row) => row.uuid));
+  return rows.filter((row) => uuids.has(row.uuid));
+}
+
+/** The standalone leagues and the Seasons of the last save that the user
+ * deleted since: the next save removes their files (Task 210 choice 6,
+ * US-16.3). */
+export function getDeletedWrapperUuids(state: DatabaseState): string[] {
+  const current = new Set(
+    [...currentRows(state), ...currentSeasonRows(state)].map((row) => row.uuid)
+  );
+  return [...state.savedRows, ...state.savedSeasonRows]
     .map((row) => row.uuid)
     .filter((uuid) => !current.has(uuid));
 }
@@ -159,25 +169,50 @@ export function isSeasonNameTaken(
 
 /** The names of the leagues in one container: the standalone leagues, or
  * the leagues of one open Season (US-16.1). A standalone league that is not
- * open gives its name from its row. */
+ * open gives its name from its row. The league `exceptUuid` does not count. */
 export function getLeagueNames(
   state: Pick<DatabaseState, 'rows' | 'leagues' | 'seasons'>,
-  seasonUuid?: string
+  seasonUuid?: string,
+  exceptUuid?: string
 ): string[] {
-  if (seasonUuid === undefined) return currentRows(state).map((row) => row.name);
-  const leagues = state.seasons[seasonUuid]?.content.leagues ?? [];
-  return leagues.map((league) => league.name);
+  const leagues: readonly { uuid: string; name: string }[] =
+    seasonUuid === undefined
+      ? currentRows(state)
+      : (state.seasons[seasonUuid]?.content.leagues ?? []);
+  return leagues
+    .filter((league) => league.uuid !== exceptUuid)
+    .map((league) => league.name);
 }
 
 /** True when a league in the same container has this name, in any case and
- * with no spaces at the two ends (US-16.1). */
+ * with no spaces at the two ends (US-16.1). A rename passes the UUID of its
+ * league, so a league never clashes with itself. */
 export function isLeagueNameTaken(
   state: Pick<DatabaseState, 'rows' | 'leagues' | 'seasons'>,
   name: string,
-  seasonUuid?: string
+  seasonUuid?: string,
+  exceptUuid?: string
 ): boolean {
   const key = getNameKey(name);
-  return getLeagueNames(state, seasonUuid).some((other) => getNameKey(other) === key);
+  return getLeagueNames(state, seasonUuid, exceptUuid).some(
+    (other) => getNameKey(other) === key
+  );
+}
+
+/** Throws for a name that `isLeagueNameTaken` finds. The screens show the
+ * problem first, so this throw is a guard, not a message. */
+export function requireFreeLeagueName(
+  state: Pick<DatabaseState, 'rows' | 'leagues' | 'seasons'>,
+  name: string,
+  seasonUuid?: string,
+  exceptUuid?: string
+): void {
+  if (!isLeagueNameTaken(state, name, seasonUuid, exceptUuid)) return;
+  const other =
+    seasonUuid === undefined
+      ? 'Another standalone league'
+      : 'Another league of this Season';
+  throw new RangeError(`${other} has the name "${name}".`);
 }
 
 /** True when another playoff of the Season has this name, in any case and

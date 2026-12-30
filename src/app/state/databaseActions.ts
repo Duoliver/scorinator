@@ -13,8 +13,9 @@ import { cryptoRandomBytes } from '@/app/random';
 import {
   currentRows,
   currentSeasonRows,
-  findDeletedSeasonUuids,
+  getDeletedWrapperUuids,
   isManifestUnsaved,
+  keepCurrentRows,
   requireOpenDatabase,
   unsavedLeagues,
   unsavedSeasons,
@@ -96,10 +97,11 @@ export async function openLeague(uuid: string): Promise<LeagueWrapper> {
 /**
  * Save and Ctrl+S (Task 76 b): writes each unsaved league and Season, then
  * the manifest when it is unsaved, in one `folder.save` call, manifest
- * last. The same call removes the file of each deleted Season (Task 210).
+ * last. The same call removes the file of each deleted league and Season.
  * With nothing unsaved it writes nothing. After the write, the snapshots
  * point at the objects it wrote, so a change made during the write stays
- * unsaved. A failed write rejects and changes no snapshot.
+ * unsaved, and a league or Season deleted during the write stays deleted. A
+ * failed write rejects and changes no snapshot.
  */
 export async function saveDatabase(): Promise<void> {
   const state = useDatabaseStore.getState();
@@ -132,7 +134,7 @@ export async function saveDatabase(): Promise<void> {
       })),
     ],
     manifest,
-    manifest === null ? [] : findDeletedSeasonUuids(state)
+    manifest === null ? [] : getDeletedWrapperUuids(state)
   );
 
   useDatabaseStore.setState((now) => ({
@@ -147,10 +149,10 @@ export async function saveDatabase(): Promise<void> {
     ...(manifest === null
       ? {}
       : {
-          rows,
+          rows: keepCurrentRows(rows, currentRows(now)),
           savedRows: rows,
           savedBlueprints: state.blueprints,
-          seasonRows,
+          seasonRows: keepCurrentRows(seasonRows, currentSeasonRows(now)),
           savedSeasonRows: seasonRows,
         }),
   }));

@@ -3,7 +3,7 @@ import { isOvrInTier } from '@/engine/tier-ovr';
 import type { LeagueWrapper, SeasonWrapper } from '@/domain';
 import { cryptoRandomBytes } from '@/app/random';
 import {
-  isLeagueNameTaken,
+  requireFreeLeagueName,
   requireOpenDatabase,
   requireRunningOpenSeason,
   getSeasonLeagueView,
@@ -39,9 +39,7 @@ export function createSeasonLeague(
   const { installationUuid } = requireOpenDatabase(state);
   const season = requireRunningOpenSeason(state, seasonUuid);
   checkTeamList(input.teams);
-  if (isLeagueNameTaken(state, input.name, seasonUuid)) {
-    throw new RangeError(`Another league of this Season has the name "${input.name}".`);
-  }
+  requireFreeLeagueName(state, input.name, seasonUuid);
 
   const inRoster = new Set(season.teams.map((team) => team.blueprintUuid));
   const blueprintOf = new Map(state.blueprints.map((b) => [b.uuid, b]));

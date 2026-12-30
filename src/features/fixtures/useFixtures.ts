@@ -13,6 +13,7 @@ import {
   getGroupTag,
   getShownPhase,
 } from './helpers';
+import { useMatchdayFocus } from './useMatchdayFocus';
 import { useMatchdayNav } from './useMatchdayNav';
 import { useScoreFlash } from './useScoreFlash';
 
@@ -41,6 +42,7 @@ export function useFixtures(props: FixturesViewProps): Fixtures {
     (a.group ?? 0) - (b.group ?? 0);
   const lookupTeam = useTeamLookup(league.teams);
   const nav = useMatchdayNav(props);
+  const focus = useMatchdayFocus();
   const isFlashing = useScoreFlash(phase.results);
   const { matchday } = nav;
 
@@ -82,7 +84,15 @@ export function useFixtures(props: FixturesViewProps): Fixtures {
     rows,
     byes,
     matchdayFullyPlayed: isPhaseMatchdayPlayed(phase.fixtures, phase.results, matchday),
-    scorinateMatchday: () => scorinateMatchday(ref, matchday),
+    scorinateMatchday: (): void => {
+      scorinateMatchday(ref, matchday);
+      focus.focusCurrent();
+    },
+    goToCurrent: (): void => {
+      nav.goToCurrent();
+      focus.focusScorinate();
+    },
+    focus,
     locked,
     lockHint: isPastPhase
       ? `Phase ${shownIndex + 2} started. This phase is locked.`

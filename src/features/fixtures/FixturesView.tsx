@@ -19,6 +19,8 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
     byes,
     matchdayFullyPlayed,
     scorinateMatchday,
+    goToCurrent,
+    focus,
     locked,
     lockHint,
     completeBadge,
@@ -92,7 +94,7 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
             </span>
           </Button>
         </div>
-        <div class={styles.actions}>
+        <div class={styles.actions} onKeyDown={focus.stopHeldEnter}>
           {nav.phaseComplete ? (
             <Badge tone="accent">
               <span class={styles.fullText}>{completeBadge.full}</span>
@@ -102,11 +104,12 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
             </Badge>
           ) : (
             <Button
+              ref={focus.currentButton}
               variant="secondary"
               size="sm"
               aria-label="Current matchday"
               disabled={nav.atCurrentMatchday}
-              onClick={nav.goToCurrent}
+              onClick={goToCurrent}
             >
               <span>
                 Current<span class={styles.wideOnly}> matchday</span>
@@ -114,6 +117,7 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
             </Button>
           )}
           <Button
+            ref={focus.scorinateButton}
             variant="primary"
             size="sm"
             aria-label="Scorinate matchday"

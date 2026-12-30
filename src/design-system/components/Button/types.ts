@@ -9,6 +9,12 @@ export type ButtonVariant =
  * handoff ⋮ of a group row (Task 178). */
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
 
+/** The ref of a `Button`, for a caller that moves the focus to it (Task
+ * 280). A button has no value, so it has no `FieldHandle`. */
+export interface ButtonHandle {
+  focus: () => void;
+}
+
 interface ButtonBaseProps {
   children: ComponentChildren;
   variant?: ButtonVariant;

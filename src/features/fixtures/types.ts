@@ -1,3 +1,5 @@
+import type { RefObject, TargetedKeyboardEvent } from 'preact';
+import type { ButtonHandle } from '@/design-system';
 import type { TeamDisplay } from '@/features/components';
 import type { LeagueWrapper, PhaseResult } from '@/domain';
 import type { LeagueRef } from '@/app/state/databaseStore';
@@ -44,6 +46,17 @@ export interface MatchdayNav {
   goToCurrent: () => void;
 }
 
+/** What `useMatchdayFocus` gives: the refs of the two buttons, and the
+ * calls that move the focus between them after the next render. */
+export interface MatchdayFocus {
+  currentButton: RefObject<ButtonHandle>;
+  scorinateButton: RefObject<ButtonHandle>;
+  focusCurrent: () => void;
+  focusScorinate: () => void;
+  /** Drops the repeats of a held Enter key: one press, one step. */
+  stopHeldEnter: (event: TargetedKeyboardEvent<HTMLElement>) => void;
+}
+
 /** One match row of the visible matchday, ready to render. */
 export interface FixtureRow {
   key: string;
@@ -78,7 +91,12 @@ export interface Fixtures {
   /** The byes of the visible matchday, in group order. */
   byes: ByeRow[];
   matchdayFullyPlayed: boolean;
+  /** Plays the matchday, then moves the focus to "Current matchday". */
   scorinateMatchday: () => void;
+  /** Shows the current matchday, then moves the focus to "Scorinate
+   * matchday". */
+  goToCurrent: () => void;
+  focus: Pick<MatchdayFocus, 'currentButton' | 'scorinateButton' | 'stopHeldEnter'>;
   /** True for a phase before the latest started one (US-07.3): every
    * Scorinate button is off. */
   locked: boolean;

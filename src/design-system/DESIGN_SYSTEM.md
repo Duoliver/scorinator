@@ -39,6 +39,8 @@ This rule exists because every current use of a heading element in the app is a 
 
 A primitive that holds a value (`Input`, `Select`, `Checkbox`, `Switch`, `SwatchPicker`, `Tabs`) gives its caller a `FieldHandle<T>` ref: `getValue`, `setValue`, `subscribe`, and `focus`. Do not write this code again in a new primitive. Call `useFieldHandle(ref, { defaultValue, onChange, syncDom, focus })` from `useFieldHandle.ts`, and use the `value` and `commitValue` it returns. `syncDom` writes a value to the DOM at once, because a Preact state update shows only at the next render. `focus` gets the current value.
 
+`Button` holds no value. Its ref is a `ButtonHandle` with `focus` only, for a caller that moves the focus to it (Task 280).
+
 Inside `design-system/`, import `FieldHandle` from `@/design-system/field`. An import of the barrel from inside the module makes an import cycle. Code outside the module imports it from `@/design-system`.
 
 ## Layout

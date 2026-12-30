@@ -83,6 +83,21 @@ describe('League Detail in a Season (US-13.6, Task 219)', () => {
     expect(useDatabaseStore.getState().leagues).toEqual({});
   });
 
+  it('plays the matchdays of a Season league with Enter (Task 280)', async () => {
+    render(<LeagueDetailScreen seasonUuid={SEASON} uuid={LEAGUE} />);
+    await userEvent.click(screen.getByRole('tab', { name: 'Fixtures' }));
+    screen.getByRole('button', { name: 'Scorinate matchday' }).focus();
+
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Current matchday' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Scorinate matchday' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+
+    const [league] = season().content.leagues;
+    expect(scheduled(league.phases[0]).results).toHaveLength(2);
+  });
+
   it('plays the bracket of a Season league', async () => {
     const view = createSeasonLeague(SEASON, {
       name: 'Taça Norte',

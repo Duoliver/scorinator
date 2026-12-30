@@ -1,7 +1,8 @@
+import { createRef } from 'preact';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
-import { Button } from './Button';
+import { Button, type ButtonHandle } from './Button';
 
 describe('Button', () => {
   it('renders its label', () => {
@@ -210,5 +211,19 @@ describe('Button', () => {
       await userEvent.click(button);
       expect(onClick).toHaveBeenCalledOnce();
     });
+  });
+
+  it.each([
+    ['button', undefined],
+    ['link', '/teams'],
+  ])('takes the focus through its ref, as a %s (Task 280)', (role, href) => {
+    const ref = createRef<ButtonHandle>();
+    render(
+      <Button ref={ref} href={href}>
+        Teams
+      </Button>
+    );
+    ref.current?.focus();
+    expect(screen.getByRole(role, { name: 'Teams' })).toHaveFocus();
   });
 });

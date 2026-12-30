@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/preact';
+import { act, createEvent, fireEvent, render, screen } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { scorinateMatchday, startNextPhase } from '@/app/state/leagueWrapperActions';
 import { useDatabaseStore } from '@/app/state/databaseStore';
@@ -677,5 +677,77 @@ describe('FixturesView: the Location hint on the names (Task 253)', () => {
     for (const team of ['FC United', 'FC Rivals']) {
       expect(screen.getByText(team)).toHaveAttribute('data-part', 'name');
     }
+  });
+});
+
+describe('FixturesView: play the matchdays with Enter (Task 280)', () => {
+  const getButton = (name: string): HTMLElement => screen.getByRole('button', { name });
+  const pressEnter = (): Promise<unknown> => userEvent.keyboard('{Enter}');
+
+  it('moves the focus from Scorinate matchday to Current matchday, and back', async () => {
+    openLeague(4);
+    render(<FixturesViewFromStore />);
+    getButton('Scorinate matchday').focus();
+
+    await pressEnter();
+    expect(getButton('Current matchday')).toHaveFocus();
+    expect(screen.getByText('Matchday 1 / 6')).toBeInTheDocument();
+
+    await pressEnter();
+    expect(getButton('Scorinate matchday')).toHaveFocus();
+    expect(screen.getByText('Matchday 2 / 6')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['a round robin', (): LeagueWrapper => openLeague(4)],
+    [
+      'a Groups phase',
+      (): LeagueWrapper =>
+        openTestLeague(
+          groupsLeague(ALL_TEAMS, [
+            [1, 2],
+            [3, 4],
+          ])
+        ),
+    ],
+  ])('plays the whole phase of %s, then moves the focus nowhere', async (_, open) => {
+    const { fixtures } = fixturesOf(open());
+    const matchdays = Math.max(...fixtures.map((fixture) => fixture.matchday));
+    render(<FixturesViewFromStore />);
+    getButton('Scorinate matchday').focus();
+
+    // Two presses for each matchday, but one for the last.
+    for (let press = 1; press < matchdays * 2; press++) await pressEnter();
+
+    const { results } = fixturesOf(useDatabaseStore.getState().leagues[LEAGUE]);
+    expect(results).toHaveLength(fixtures.length);
+    // jsdom keeps the focus on a button that turns off. A browser drops it.
+    expect(document.activeElement).toBe(getButton('Scorinate matchday'));
+    expect(getButton('Scorinate matchday')).toBeDisabled();
+  });
+
+  it('ignores the repeats of a held Enter key, on both buttons', async () => {
+    openLeague(4);
+    render(<FixturesViewFromStore />);
+    const isStopped = (name: string, repeat: boolean): boolean => {
+      const button = getButton(name);
+      const event = createEvent.keyDown(button, { key: 'Enter', repeat });
+      fireEvent(button, event);
+      return event.defaultPrevented;
+    };
+    expect(isStopped('Scorinate matchday', true)).toBe(true);
+    expect(isStopped('Scorinate matchday', false)).toBe(false);
+
+    await userEvent.click(getButton('Scorinate matchday'));
+    expect(isStopped('Current matchday', true)).toBe(true);
+    expect(isStopped('Current matchday', false)).toBe(false);
+  });
+
+  it('keeps the focus on the Scorinate button of one match', async () => {
+    openLeague(4);
+    render(<FixturesViewFromStore />);
+    const [first] = screen.getAllByRole('button', { name: 'Scorinate' });
+    await userEvent.click(first);
+    expect(screen.getByRole('button', { name: 'Re-scorinate' })).toHaveFocus();
   });
 });

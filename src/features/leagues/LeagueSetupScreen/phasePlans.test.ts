@@ -206,6 +206,16 @@ describe('the bracket settings (Task 140)', () => {
     expect(bracket.format === 'bracket' && bracket.rules?.awayGoals).toBe(true);
   });
 
+  it('a later change of a Single match plan keeps the hidden values too (Task 271)', () => {
+    const two = setBracketRules(plans, 1, { format: 'two-legged', awayGoals: true });
+    const single = setBracketRules(two, 1, { format: 'single-match' });
+    const [, bracket] = setBracketRules(single, 1, { playsAet: false });
+    expect(bracket.format === 'bracket' && bracket.rules).toMatchObject({
+      awayGoals: true,
+      playsAet: false,
+    });
+  });
+
   it('changes nothing for a round-robin or Groups plan', () => {
     expect(setBracketRules(plans, 0, { playsAet: false })).toEqual(plans);
   });

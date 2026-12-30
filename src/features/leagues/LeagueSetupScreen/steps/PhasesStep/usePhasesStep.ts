@@ -1,5 +1,5 @@
 import { useMemo } from 'preact/hooks';
-import { bracketRulesOf, PhaseFormat } from '@/engine/phases';
+import { getStoredBracketRules, PhaseFormat } from '@/engine/phases';
 import {
   bestMSuggestion,
   bracketWarning,
@@ -57,7 +57,7 @@ export function usePhasesStep(
         bracket:
           plan.format === PhaseFormat.BRACKET
             ? {
-                rules: bracketRulesOf(plan),
+                rules: getStoredBracketRules(plan),
                 thirdPlaceAllowed: canHaveThirdPlace(counts?.[index]?.teams),
                 warning: counts?.[index] && bracketWarning(counts[index].teams),
               }

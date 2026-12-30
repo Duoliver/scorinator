@@ -165,6 +165,25 @@ describe('the selectors', () => {
   });
 });
 
+describe('a single-match bracket with a hidden away goals rule (Task 271)', () => {
+  it('never decides a tie on away goals, in a league that holds the bad rules', () => {
+    const uuid = createCup(16, [
+      { format: 'bracket', rules: { ...DEFAULT_BRACKET_RULES, awayGoals: true } },
+    ]);
+    expect(bracketRulesFor(wrapperOf(uuid), 0).awayGoals).toBe(false);
+
+    // Many draws with goals: 20 plays of the 8 ties of round 1.
+    const decisions = Array.from({ length: 20 }).flatMap(() =>
+      Array.from({ length: 8 }, (_, i) => {
+        const tieId = `p1.r1.t${i + 1}`;
+        scorinateBracketTie(uuid, tieId);
+        return bracketOf(uuid).results.find((r) => r.tieId === tieId)?.decidedBy;
+      })
+    );
+    expect(decisions).not.toContain('away-goals');
+  });
+});
+
 describe('the leg hosts (Task 279)', () => {
   const twoLegged: PhasePlan = {
     format: 'bracket',

@@ -1,4 +1,8 @@
-export { DEFAULT_BRACKET_RULES, bracketRulesOf } from './bracketRules';
+export {
+  DEFAULT_BRACKET_RULES,
+  bracketRulesOf,
+  getStoredBracketRules,
+} from './bracketRules';
 export { finalRanking } from './finalRanking';
 export type { PhaseOrderInput } from './finalRanking';
 export {

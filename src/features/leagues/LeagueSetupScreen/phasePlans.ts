@@ -1,6 +1,7 @@
 import type { BracketPlanRules } from '@/engine/bracket';
 import {
   bracketRulesOf,
+  getStoredBracketRules,
   fitZones,
   type PhasePlan,
   type PlanZone,
@@ -291,7 +292,10 @@ export function setBracketRules(
 ): PhasePlan[] {
   return plans.map((plan, i) =>
     i === index && plan.format === PhaseFormat.BRACKET
-      ? { format: PhaseFormat.BRACKET, rules: { ...bracketRulesOf(plan), ...change } }
+      ? {
+          format: PhaseFormat.BRACKET,
+          rules: { ...getStoredBracketRules(plan), ...change },
+        }
       : plan
   );
 }

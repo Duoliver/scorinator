@@ -8,10 +8,10 @@ export type { TieCardProps };
 
 /**
  * One tie of the tree (US-04.8): two team rows with a score column for
- * each match, the score header with the title (choice 3, Task 187), and a footer with the aggregate,
- * the decision tag, and the "⚽" button (choice 5). A bye card shows its
- * team and "BYE — advances automatically" (US-04.11). The winner row is
- * bold, with the positive tint (choice 4).
+ * each match, the score header with the title (choice 3, Task 187), and a
+ * footer with the aggregate, the decision tag, and the "⚽" button (choice
+ * 5). A bye card shows its team and "BYE — advances automatically"
+ * (US-04.11). The winner row is bold, with the positive tint (choice 4).
  */
 export function TieCard({ card, onScorinate, onTeamClick }: TieCardProps): JSX.Element {
   const [top, bottom] = card.rows;

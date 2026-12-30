@@ -1,6 +1,6 @@
 # Task 283: the "Scorinate" button of a tie card
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -22,6 +22,8 @@ From the request of the user on 2026-12-30.
 - **2026-12-30:** Measured in a browser, with a temporary page, now removed. Before: the button was 28 px, and the score cell 32 px. After: both are 32 px, with the same left and right edge. The footer row is 32 px high now, as a team row, in place of 28 px.
 - **2026-12-30:** The border is on the cell, not on the button, so it stays black when the button is off.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass: the component comment of `TieCard.tsx` had a line that was too long. The code did not change.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -29,4 +31,4 @@ From the request of the user on 2026-12-30.
 - **Test approach:** the browser measure and a picture. jsdom has no layout, so no automated test can see this change.
 - **Decisions made:** the footer row has the height of a team row, agreed at the review.
 - **What is left, what is next:** the check in the app.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** the line breaks of one comment in `TieCard.tsx`.

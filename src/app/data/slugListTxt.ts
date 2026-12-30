@@ -34,23 +34,19 @@ export async function importSlugListTxt(
   return parseSlugList(opened.contents);
 }
 
+/** The file name of the slug list of a league (Task 148 choice 4). */
+export const getSlugListFileName = (leagueSlug: string): string =>
+  `${leagueSlug}-ranking.txt`;
+
 /**
- * "Export slug list (.txt)" (US-10.5, Task 148): asks where to write the
- * Instance slugs of a league in its final ranking (Task 147), each with
- * its condition level in the league (US-14.4), then writes them with the
- * comment line. The default name is `<league slug>-ranking.txt`
- * (choice 4). An Instance keeps its slug after its Blueprint is deleted, so
- * every team is in the file (US-09.4). Returns the path written, or `null`
- * if the user cancels the dialog.
+ * The slug list text of a league: the comment line, then the Instance slugs
+ * in the final ranking (Task 147), each with its condition level in the
+ * league (US-14.4). An Instance keeps its slug after its Blueprint is
+ * deleted, so every team is in the file (US-09.4).
  */
-export async function exportSlugListTxt(
-  wrapper: LeagueWrapper,
-  today: Date = new Date(),
-  fs: FileSystem = tauriFileSystem,
-  dialog: SaveFileDialog = tauriDialog
-): Promise<string | null> {
+export function serializeLeagueSlugList(wrapper: LeagueWrapper, today: Date): string {
   const slugOf = new Map(wrapper.teams.map((team) => [team.blueprintUuid, team.slug]));
-  const contents = serializeSlugList({
+  return serializeSlugList({
     leagueName: wrapper.content.name,
     date: getLocalDate(today),
     teams: leagueFinalRanking(wrapper).map((uuid) => ({
@@ -58,11 +54,22 @@ export async function exportSlugListTxt(
       level: getTeamCondition(wrapper.content.conditions, uuid),
     })),
   });
+}
+
+/** "Export slug list (.txt)" (US-10.5): asks where to write the slug list of
+ * one league, then writes it. Returns the path written, or `null` if the
+ * user cancels the dialog. */
+export async function exportSlugListTxt(
+  wrapper: LeagueWrapper,
+  today: Date = new Date(),
+  fs: FileSystem = tauriFileSystem,
+  dialog: SaveFileDialog = tauriDialog
+): Promise<string | null> {
   return saveTextFileWithDialog(
     fs,
     dialog,
-    contents,
-    `${slug(wrapper.content.name)}-ranking.txt`,
+    serializeLeagueSlugList(wrapper, today),
+    getSlugListFileName(slug(wrapper.content.name)),
     TXT_FILTERS
   );
 }

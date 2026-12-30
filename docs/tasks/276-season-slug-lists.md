@@ -1,6 +1,6 @@
 # Task 276: the slug lists of a Season
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -27,6 +27,8 @@ From US-13.12. The user agreed the form of the question on 2026-12-30.
 - **2026-12-30:** A league name with no letter `a` to `z` and no number gives no slug. `slug()` then throws, as in the export of one league today. In this export, one such league stops the whole export before the folder dialog opens. The error text names the league.
 - **2026-12-30:** A failed write stops the export. The files before it stay written.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. The diff meets the checklist, with one test type made simpler.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -34,4 +36,4 @@ From US-13.12. The user agreed the form of the question on 2026-12-30.
 - **Test approach:** six integration tests on a real temp folder: the content, the numbers, the files that exist already, the replace, a failed write, and Cancel. The old tests of the export of one league pass with no change.
 - **Decisions made:** the two steps, and the limit of the league names. Agreed at the review.
 - **What is left, what is next:** no screen calls the export yet. Task 281 moves the leagues to a tab, then Task 277 adds the "Export" dropdown and the question.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** one type in the test file: `SeasonSlugListPlan` in place of a long derived type. No change to the app code.

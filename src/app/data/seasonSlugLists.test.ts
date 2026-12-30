@@ -13,7 +13,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SeasonWrapper } from '@/domain';
 import type { FileSystem, FolderDialog } from '@/persistence/types';
 import { SALT_MARSH, seasonWrapper, testUuid } from '@/test/databaseRecords';
-import { planSeasonSlugLists, writeSeasonSlugLists } from './seasonSlugLists';
+import {
+  planSeasonSlugLists,
+  writeSeasonSlugLists,
+  type SeasonSlugListPlan,
+} from './seasonSlugLists';
 
 const TODAY = new Date(2026, 11, 30);
 
@@ -69,9 +73,7 @@ describe('the slug lists of a Season (US-13.12, Task 276)', () => {
     await rm(folder, { recursive: true, force: true });
   });
 
-  const plan = async (
-    season: SeasonWrapper
-  ): Promise<NonNullable<Awaited<ReturnType<typeof planSeasonSlugLists>>>> => {
+  const plan = async (season: SeasonWrapper): Promise<SeasonSlugListPlan> => {
     const planned = await planSeasonSlugLists(season, TODAY, nodeFs, dialogTo(folder));
     if (planned === null) throw new Error('expected a plan');
     return planned;

@@ -19,7 +19,7 @@ import { ResumeTab } from './ResumeTab';
 import { TeamsTab } from './TeamsTab';
 import type SeasonViewScreenProps from './types';
 import type { SeasonTab } from './types';
-import { getTabAction } from './helpers';
+import { findTabAction } from './helpers';
 import { useSeasonView } from './useSeasonView';
 import styles from './SeasonViewScreen.module.css';
 
@@ -117,7 +117,7 @@ export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
         ]}
         defaultTab={view.activeTab}
         onChange={(id) => view.setActiveTab(id as SeasonTab)}
-        actions={getTabAction(view)}
+        actions={findTabAction(view)}
       />
 
       {view.finishConfirm && <ConfirmDialog {...view.finishConfirm} />}

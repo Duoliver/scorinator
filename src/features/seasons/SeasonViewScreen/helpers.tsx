@@ -53,7 +53,7 @@ export function formatJoinHints(
 
 /** The action of the open tab, on the tab row (Task 220 choice 1). A
  * finished Season is read only (US-13.9), so its actions are disabled. */
-export function getTabAction(view: OpenSeasonView): JSX.Element | undefined {
+export function findTabAction(view: OpenSeasonView): JSX.Element | undefined {
   switch (view.activeTab) {
     case 'leagues':
       // A link cannot be disabled, so a finished Season has a button.

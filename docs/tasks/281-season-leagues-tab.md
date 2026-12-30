@@ -1,6 +1,6 @@
 # Task 281: the leagues of a Season in a tab
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -26,6 +26,8 @@ Agreed with the user on 2026-12-30.
 - **2026-12-30:** The user agreed Claude's picks: "Leagues" is the first tab and opens first. The "Export" dropdown of Task 277 goes in the Season header, so it shows with every tab.
 - **2026-12-30:** Started. A browser check of the Season view at 1100 px and 390 px, with a temporary page, now removed. At 390 px the four tabs are wider than the window: the tab row needs about 494 px with the page padding. The three tabs before this task needed about 295 px of the 294 px at that width. `Tabs` never wraps, so a League Detail with many phases has the same limit. The app window opens at 800 px. Left for the user.
 - **2026-12-30:** The user agreed the review, and asked for a separate task for the narrow tab rows: Task 282. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. One gap, fixed: the name of `getTabAction`.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -33,4 +35,4 @@ Agreed with the user on 2026-12-30.
 - **Test approach:** Testing Library tests of the Season view: the four tabs, the open tab, and the cards and "+ New league" in the "Leagues" tab only. The other tests of the view open their tab first. The three Season smoke tests follow the new steps.
 - **Decisions made:** none new. The user agreed the choices before the start.
 - **What is left, what is next:** the tabs in a very narrow window (Task 282). Task 277 adds the "Export" dropdown to the Season header.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** one rename: `findTabAction`, because it can give `undefined`. No change to markup or CSS.

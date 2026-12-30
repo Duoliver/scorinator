@@ -11,6 +11,7 @@ import { leagueFinalRanking } from '@/app/state/finalRanking';
 import type { LeagueWrapper } from '@/domain';
 import type { FileFilter, FileSystem, SaveFileDialog } from '@/persistence/types';
 import { getLocalDate } from './localDate';
+import { TXT_FILTERS } from './txtFilters';
 
 /** The thin `app/` → `adapters/` data layer for "Import slug list"
  * (US-08.7), so `features/` never imports `adapters/` directly. */
@@ -20,9 +21,6 @@ export type { SlugListFile };
 const SLUG_LIST_FILTERS: readonly FileFilter[] = [
   { name: 'Slug list', extensions: ['txt'] },
 ];
-
-/** The save dialog filter of the export, as `resultsTxt.ts` has it. */
-const TXT_FILTERS: readonly FileFilter[] = [{ name: 'Text file', extensions: ['txt'] }];
 
 /** The slugs and the levels of a `.txt` file the user picks, with the
  * lines whose level is not valid, or `null` on Cancel (US-14.4). Rejects

@@ -56,6 +56,14 @@ export interface SaveFileDialog {
   pickOpenPath(filters?: readonly FileFilter[]): Promise<string | null>;
 }
 
+/** A `SaveFileDialog` that can also let the user pick a folder, for an
+ * export of more than one file (US-13.12). Gives `null` when the user
+ * cancels. A separate contract, as `FolderFileSystem`, so the code that
+ * picks one file keeps the plain `SaveFileDialog`. */
+export interface FolderDialog extends SaveFileDialog {
+  pickFolderPath(): Promise<string | null>;
+}
+
 /** One wrapper file to save: the wrapper UUID, which names the file, and
  * its JSON text. */
 export interface WrapperText {

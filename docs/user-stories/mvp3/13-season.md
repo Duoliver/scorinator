@@ -267,13 +267,13 @@ As a user, I want to export the slug lists of all the leagues of a Season at onc
 - [ ] The user picks one folder. The export writes one file for each league in that folder.
 - [ ] Each file has the content and the name of "Export slug list (.txt)" (US-10.5, US-14.4): `<league slug>-ranking.txt`.
 - [ ] Two leagues of the export with the same file name: the second file gets a number after the league slug, `liga-2-ranking.txt`, then `liga-3-ranking.txt`. The number counts only the files of this export.
-- [ ] A file with the same name in the folder, from an earlier export or not: the app asks the user before it replaces the file.
+- [ ] A file with the same name in the folder, from an earlier export or not: the app asks the user before it replaces the file. One question lists all the files that the export replaces. A "no" writes no file at all.
 - [ ] A Season with no leagues has the item disabled.
 - [ ] The export works in a finished Season.
 
 **Out of scope:** one file with all the lists. The league `.json` export of a Season league (`scorinator-future-features.md` §29).
 
-**Notes:** answers of Task 273, rounds 1 to 3. The user agreed the story on 2026-12-01. Open: the form of the ask (one question for all the files, or one for each), in the `PROGRESS.md` open questions. The app writes each file with a temp file and a rename, so a failed write keeps the old file.
+**Notes:** answers of Task 273, rounds 1 to 3. The user agreed the story on 2026-12-01. The user chose the form of the ask on 2026-12-30. The app writes each file with a temp file and a rename, so a failed write keeps the old file.
 
 ---
 

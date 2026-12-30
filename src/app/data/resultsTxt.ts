@@ -11,19 +11,15 @@ import {
 import { slug } from '@/engine/identity';
 import { bracketTreeOf } from '@/app/state/bracket';
 import { leagueLotOf, phaseTeamLists } from '@/app/state/phases';
-import type { FileFilter, FileSystem, SaveFileDialog } from '@/persistence/types';
+import type { FileSystem, SaveFileDialog } from '@/persistence/types';
 import type { LeagueWrapper } from '@/domain';
 import { PhaseFormat } from '@/engine/phases';
+import { TXT_FILTERS } from './txtFilters';
 
 /** The thin `app/` → `adapters/` data layer for the results export (Task
  * 18), the same seam `teamsCsv.ts` is for team CSV, so `features/` never
  * imports `adapters/txt` or `adapters/tauri-fs` directly. `fs`/`dialog`
  * default to the real Tauri adapters and are only overridden in tests. */
-
-/** Restricts the save dialog to `.txt` files, for the same reason
- * `teamsCsv.ts` restricts its dialog to `.csv`: without it the dialog falls
- * back to its default `.json` filter. */
-const TXT_FILTERS: readonly FileFilter[] = [{ name: 'Text file', extensions: ['txt'] }];
 
 /** Every started phase of a league, for the v2 text layout (US-10.6, Task
  * 148). Fixtures name teams by Blueprint UUID, so that is the team id. The

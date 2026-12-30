@@ -18,7 +18,16 @@ import {
   TieSideKind,
 } from '@/engine/bracket';
 import { Legs, PhaseFormat } from '@/engine/phases';
-import { type TieMatch, TieMatchPart, TieDecision } from '@/engine/tiebreak';
+import {
+  center,
+  pad,
+  playedTieText,
+  tieBlockLines,
+  tieColumns,
+  type Align,
+  type NameOf,
+  type TieText,
+} from './tieLines';
 
 /** One started phase for the results summary (US-10.6, Task 148). Teams are
  * named by an `id`, and a result finds its fixture by `fixtureId` (Task 77).
@@ -56,18 +65,6 @@ export interface ResultsTxtInput {
   /** The fixed lots of the league (Task 124): they order a joint place.
    * Without them, the roster order does. */
   lotOf?: LotOf<string>;
-}
-
-type Align = 'left' | 'right';
-
-function pad(text: string, width: number, align: Align): string {
-  return align === 'left' ? text.padEnd(width) : text.padStart(width);
-}
-
-function center(text: string, width: number): string {
-  const extra = width - text.length;
-  const left = Math.floor(extra / 2);
-  return ' '.repeat(left) + text + ' '.repeat(extra - left);
 }
 
 function signed(value: number): string {
@@ -130,7 +127,6 @@ function formatLine(input: ResultsTxtInput): string {
 // --- A round robin or Groups phase ---------------------------------------
 
 type ScheduledInput = Extract<ResultsTxtPhase, { format: 'round-robin' | 'groups' }>;
-type NameOf = (id: string) => string;
 
 function playedLine(label: string, played: number, total: number): string {
   const completed = total > 0 && played === total ? ' (phase completed)' : '';
@@ -261,43 +257,8 @@ function scheduledLines(
 }
 
 // --- A bracket phase (Task 148 review) ------------------------------------
-// The tie texts are a copy of the tie card texts in
-// `features/bracket/BracketView/helpers.ts` (choice 1).
 
 type BracketInput = Extract<ResultsTxtPhase, { format: 'bracket' }>;
-
-/** The goals of one team in one match, AET goals included. */
-function goalsIn(match: TieMatch<string>, teamId: string): number {
-  const side = match.homeId === teamId ? 'homeGoals' : 'awayGoals';
-  return match.score[side] + (match.aet?.[side] ?? 0);
-}
-
-/** The texts of one tie: the two names, the middle cell of the main line,
- * and the detail line below it, empty when the tie has none. */
-interface TieText {
-  top: string;
-  middle: string;
-  bottom: string;
-  detail: string;
-}
-
-/** The tag of the decision. The penalties put the top team first. */
-function decisionTags(
-  result: BracketTieResult<string>,
-  top: string,
-  bottom: string
-): string[] {
-  const last = result.matches[result.matches.length - 1];
-  const { penalties } = result;
-  if (result.decidedBy === TieDecision.PENALTIES && penalties && last) {
-    const pens = (id: string): number =>
-      last.homeId === id ? penalties.homeGoals : penalties.awayGoals;
-    return [`Pens ${pens(top)}-${pens(bottom)}`];
-  }
-  if (result.decidedBy === TieDecision.COIN_TOSS) return ['Coin toss'];
-  if (result.decidedBy === TieDecision.AWAY_GOALS) return ['Away goals'];
-  return [];
-}
 
 function tieText(
   phase: BracketInput,
@@ -316,53 +277,7 @@ function tieText(
   if (!result || top.kind !== TieSideKind.TEAM || bottom.kind !== TieSideKind.TEAM) {
     return { top: sideName(top), middle: 'vs', bottom: sideName(bottom), detail: '' };
   }
-  // The main line holds the total of the legs. A replay is not part of it.
-  const legs = result.matches.filter((match) => match.part !== TieMatchPart.REPLAY);
-  const total = (id: string): number =>
-    legs.reduce((sum, leg) => sum + goalsIn(leg, id), 0);
-  const scores = result.matches.map((match) => {
-    const cell = `${goalsIn(match, top.teamId)}-${goalsIn(match, bottom.teamId)}`;
-    return match.aet ? `${cell}*` : cell;
-  });
-  // One match with no extra time: the main line already says it all.
-  const showScores = scores.length > 1 || result.matches.some((match) => match.aet);
-  return {
-    top: nameOf(top.teamId),
-    middle: `${total(top.teamId)} - ${total(bottom.teamId)}`,
-    bottom: nameOf(bottom.teamId),
-    detail: [
-      ...(showScores ? [scores.join(', ')] : []),
-      ...decisionTags(result, top.teamId, bottom.teamId),
-    ].join(' · '),
-  };
-}
-
-/** A detail line on the centre of the middle cell. A line too wide for the
- * space before that cell starts at the first column. */
-function centredDetail(detail: string, topWidth: number, middleWidth: number): string {
-  const start = topWidth + 2 + Math.ceil((middleWidth - detail.length) / 2);
-  return ' '.repeat(Math.max(0, start)) + detail;
-}
-
-/** The widths of the name column and the middle column. All rounds of a
- * bracket share them, so `vs` and the scores line up (Task 148 review). */
-function tieColumns(ties: readonly TieText[]): { top: number; middle: number } {
-  return {
-    top: Math.max(0, ...ties.map((tie) => tie.top.length)),
-    middle: Math.max(0, ...ties.map((tie) => tie.middle.length)),
-  };
-}
-
-/** The ties under one heading: the top names end at one column, and the
- * middle cell and the detail line share one centre. */
-function tieBlockLines(
-  ties: readonly TieText[],
-  { top: topWidth, middle: middleWidth }: ReturnType<typeof tieColumns>
-): string[] {
-  return ties.flatMap((tie) => [
-    `${pad(tie.top, topWidth, 'right')}  ${center(tie.middle, middleWidth)}  ${tie.bottom}`.trimEnd(),
-    ...(tie.detail ? [centredDetail(tie.detail, topWidth, middleWidth)] : []),
-  ]);
+  return playedTieText(result, top.teamId, bottom.teamId, nameOf);
 }
 
 function bracketLines(phase: BracketInput, nameOf: NameOf): string[] {

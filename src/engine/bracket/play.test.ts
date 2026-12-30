@@ -4,6 +4,8 @@ import { playTie } from '@/engine/tiebreak';
 import {
   buildBracketTree,
   defaultByeTeams,
+  findTieRows,
+  giveHigherSeedsLeg2,
   findBracketWinner,
   findCurrentRound,
   findDependentTies,
@@ -102,6 +104,79 @@ describe('findTieTeams', () => {
   });
 });
 
+describe('findTieRows (Task 279)', () => {
+  /** A played two-legged tie, with L1 at the home of `host`. */
+  const played = (host: string, other: string): BracketTieResult<string> => ({
+    ...won('p1.r1.t1', 's1', 's8'),
+    matches: [
+      {
+        part: 'leg1',
+        homeId: host,
+        awayId: other,
+        score: { homeGoals: 1, awayGoals: 0 },
+      },
+      {
+        part: 'leg2',
+        homeId: other,
+        awayId: host,
+        score: { homeGoals: 0, awayGoals: 0 },
+      },
+    ],
+  });
+  const idsOfRows = (results: BracketTieResult<string>[]): unknown[] =>
+    findTieRows(roundsOf(8), results, 'p1.r1.t1').map(
+      (side) => side.kind === 'team' && side.teamId
+    );
+
+  it('keeps the tree order before the play, and for an L1 host on top', () => {
+    expect(idsOfRows([])).toEqual(['s1', 's8']);
+    expect(idsOfRows([played('s1', 's8')])).toEqual(['s1', 's8']);
+  });
+
+  it('puts the L1 host of a saved result on top', () => {
+    expect(idsOfRows([played('s8', 's1')])).toEqual(['s8', 's1']);
+  });
+
+  it('keeps the tree order for a single match, a bye, and a TBD tie', () => {
+    const [leg1] = played('s8', 's1').matches;
+    const single = { ...played('s8', 's1'), matches: [leg1] };
+    expect(idsOfRows([single])).toEqual(['s1', 's8']);
+    expect(findTieRows(roundsOf(6), [], 'p1.r1.t1')[1]).toEqual({ kind: 'bye' });
+    expect(findTieRows(roundsOf(8), [], 'p1.r2.t1')[0]).toEqual({ kind: 'tbd' });
+  });
+});
+
+describe('giveHigherSeedsLeg2 (Task 279)', () => {
+  const seedsOf = (rounds: BracketRound<string>[]): unknown[] =>
+    rounds[0].ties.map((tie) =>
+      tie.slots.map((slot) => (slot.kind === 'team' ? slot.seed : slot.kind))
+    );
+
+  it('puts the higher seed at the bottom of each first-round tie, not of a bye', () => {
+    const rounds = roundsOf(6);
+    const changed = giveHigherSeedsLeg2(rounds, RULES);
+    expect(seedsOf(changed)).toEqual([
+      [1, 'bye'],
+      [5, 4],
+      [2, 'bye'],
+      [6, 3],
+    ]);
+    expect(changed.slice(1)).toEqual(rounds.slice(1));
+    expect(seedsOf(rounds)[1]).toEqual([4, 5]);
+  });
+
+  it('keeps the order of single matches, also of a single-match final', () => {
+    const single = { ...RULES, format: 'single-match' as const };
+    expect(seedsOf(giveHigherSeedsLeg2(roundsOf(4), single))).toEqual([
+      [1, 4],
+      [2, 3],
+    ]);
+    const final = { ...RULES, singleMatchFinal: true };
+    expect(seedsOf(giveHigherSeedsLeg2(roundsOf(2), final))).toEqual([[1, 2]]);
+    expect(seedsOf(giveHigherSeedsLeg2(roundsOf(2), RULES))).toEqual([[2, 1]]);
+  });
+});
+
 describe('findPlayableTies (US-04.5)', () => {
   it('8 qualifiers: the four first-round ties', () => {
     expect(findPlayableTies(roundsOf(8), [])).toEqual([
@@ -138,7 +213,17 @@ describe('findPlayableTies (US-04.5)', () => {
 });
 
 describe('playBracketTie (US-04.1, US-04.5, US-04.13)', () => {
-  it('plays playTie with the OVRs, the higher seed first, and the tie rules', () => {
+  it('the top team of the tree plays L1 at home, also as the higher seed (Task 279)', () => {
+    const hosts = (tieId: string, before: BracketTieResult<string>[]): string[] =>
+      playBracketTie(roundsOf(8), before, tieId, RULES, ovrOf, createSeededRng(3))
+        .find((result) => result.tieId === tieId)!
+        .matches.map((match) => match.homeId);
+    expect(hosts('p1.r1.t1', [])).toEqual(['s1', 's8']);
+    expect(hosts('p1.r2.t2', ROUND_1)).toEqual(['s2', 's3']);
+    expect(hosts('p1.r2.t1', ROUND_1)).toEqual(['s8', 's4']);
+  });
+
+  it('plays playTie with the OVRs, the L2 host first, and the tie rules', () => {
     const rounds = roundsOf(8, true);
     const results = playBracketTie(
       rounds,
@@ -164,7 +249,7 @@ describe('playBracketTie (US-04.1, US-04.5, US-04.13)', () => {
       tieId: 'p1.r2.t1',
       ...expected,
     });
-    // The higher seed, 4, plays the second leg at home.
+    // The bottom team, 4, plays the second leg at home.
     expect(expected.matches[1]).toMatchObject({ part: 'leg2', homeId: 's4' });
   });
 

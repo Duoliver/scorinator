@@ -368,8 +368,8 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
       {
         tieId: a.id,
         matches: [
-          match('leg1', a.bottom, a.top, 1, 3),
-          match('leg2', a.top, a.bottom, 2, 2),
+          match('leg1', a.top, a.bottom, 3, 1),
+          match('leg2', a.bottom, a.top, 2, 2),
         ],
         winnerId: a.top,
         loserId: a.bottom,
@@ -378,10 +378,10 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
       {
         tieId: b.id,
         matches: [
-          match('leg1', b.bottom, b.top, 0, 1),
-          match('leg2', b.top, b.bottom, 0, 1),
+          match('leg1', b.top, b.bottom, 1, 0),
+          match('leg2', b.bottom, b.top, 1, 0),
         ],
-        penalties: { homeGoals: 3, awayGoals: 5 },
+        penalties: { homeGoals: 5, awayGoals: 3 },
         winnerId: b.bottom,
         loserId: b.top,
         decidedBy: 'penalties',
@@ -389,8 +389,8 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
       {
         tieId: c.id,
         matches: [
-          match('leg1', c.bottom, c.top, 0, 2),
-          match('leg2', c.top, c.bottom, 3, 3, { homeGoals: 1, awayGoals: 1 }),
+          match('leg1', c.top, c.bottom, 2, 0),
+          match('leg2', c.bottom, c.top, 3, 3, { homeGoals: 1, awayGoals: 1 }),
         ],
         winnerId: c.top,
         loserId: c.bottom,
@@ -429,10 +429,10 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
       {
         tieId: tieId(rounds, 1, 1),
         matches: [
-          match('leg1', 's4', 's1', 1, 2),
-          match('leg2', 's1', 's4', 0, 1, { homeGoals: 0, awayGoals: 0 }),
+          match('leg1', 's1', 's4', 2, 1),
+          match('leg2', 's4', 's1', 1, 0, { homeGoals: 0, awayGoals: 0 }),
         ],
-        penalties: { homeGoals: 4, awayGoals: 3 },
+        penalties: { homeGoals: 3, awayGoals: 4 },
         winnerId: 's1',
         loserId: 's4',
         decidedBy: 'penalties',
@@ -458,6 +458,26 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
         'S1   vs    TBD',
         '',
       ].join('\n')
+    );
+  });
+
+  it('puts the L1 host of an old saved result first (Task 279)', () => {
+    const rounds = treeOf(['s1', 's2', 's3', 's4'], [], false);
+    const results: BracketTieResult<string>[] = [
+      {
+        tieId: tieId(rounds, 1, 1),
+        matches: [
+          match('leg1', 's4', 's1', 1, 2),
+          match('leg2', 's1', 's4', 0, 1, { homeGoals: 0, awayGoals: 0 }),
+        ],
+        penalties: { homeGoals: 4, awayGoals: 3 },
+        winnerId: 's1',
+        loserId: 's4',
+        decidedBy: 'penalties',
+      },
+    ];
+    expect(serializeResultsTxt(bracketInput(rounds, results))).toContain(
+      'S4  2 - 2  S1\n1-2, 1-0* · Pens 3-4\nS2   vs    S3\n'
     );
   });
 
@@ -487,9 +507,9 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
     const results: BracketTieResult<string>[] = [
       {
         tieId: tieId(rounds, 1, 2),
-        matches: [match('leg1', 's3', 's2', 1, 1), match('leg2', 's2', 's3', 0, 0)],
-        winnerId: 's2',
-        loserId: 's3',
+        matches: [match('leg1', 's2', 's3', 1, 1), match('leg2', 's3', 's2', 0, 0)],
+        winnerId: 's3',
+        loserId: 's2',
         decidedBy: 'away-goals',
       },
     ];
@@ -567,8 +587,8 @@ describe('serializeResultsTxt: a Bracket phase (choice 3)', () => {
       {
         tieId: tieId(rounds, 1, 1),
         matches: [
-          match('leg1', 's2', 's1', 9, 9, aet),
-          match('leg2', 's1', 's2', 9, 9, aet),
+          match('leg1', 's1', 's2', 9, 9, aet),
+          match('leg2', 's2', 's1', 9, 9, aet),
           match('replay', 's1', 's2', 9, 9, aet),
         ],
         winnerId: 's1',

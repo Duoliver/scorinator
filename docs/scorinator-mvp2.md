@@ -57,6 +57,7 @@ Note: the Replay itself is a one-shot fallback — if the replay also ends in a 
 - **Third-place match** is a **configurable toggle per bracket phase**, off by default. When on, the two semi-final losers play a tie for third place, before the final. *(Added on 2026-10-27, MVP2 Task 77.)*
 - **Single-match final** is a **configurable toggle per two-legged bracket phase**. When on, the final is one match at a neutral venue. The third-place tie plays the same way. When off, both have two legs, like the other ties of the phase. *(Added on 2026-10-27, MVP2 Task 79.)*
 - **Venue:** a single-match tie, its extra time, and a replay are played at a **neutral venue**. No team gets home advantage. A tie still stores a venue value, always neutral in MVP2, so a later venue choice (`scorinator-future-features.md` §4) needs no data change. The league's home-advantage toggle applies only to round-robin phases and two-legged ties.
+- **Leg hosts:** in a two-legged tie, the top team of the tree plays the first leg at home, and the bottom team plays the second. In round 1 of a bracket after another phase, the higher seed is the bottom team. A random draw gives no advantage. *(Added on 2026-12-30, MVP3 Task 279. It replaces the Task 79 rule.)*
 
 ### Bracket Sizing & Byes
 - Bracket phases need a **power-of-2** number of participating teams for a clean single-elimination structure. When the qualifier count isn't a power of 2, the system **auto-assigns byes by default** (filling up to the next power of 2), but the user can **manually reassign who gets a bye**.

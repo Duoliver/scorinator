@@ -46,7 +46,7 @@ describe('describeBracketHeader (US-04.2, Task 141 choice 8)', () => {
 
   it('a later bracket: seeded by the phase before, two legs, the AET footnote', () => {
     expect(describeBracketHeader(plans, 1, { ...RULES, format: 'two-legged' })).toBe(
-      'Seeded by Group Stage final standing · All ties two-legged (aggregate, home & away), away goals off · AET → Penalties · * leg score includes AET'
+      'Seeded by Group Stage final standing · All ties two-legged (aggregate, home & away), away goals off · The bottom team plays L2 at home · AET → Penalties · * leg score includes AET'
     );
   });
 
@@ -72,7 +72,7 @@ describe('describeBracketHeader (US-04.2, Task 141 choice 8)', () => {
         playsAet: false,
       })
     ).toBe(
-      'Seeded by Group Stage final standing · All ties two-legged (aggregate, home & away), away goals on · single-match final · Penalties'
+      'Seeded by Group Stage final standing · All ties two-legged (aggregate, home & away), away goals on · The bottom team plays L2 at home · single-match final · Penalties'
     );
   });
 });

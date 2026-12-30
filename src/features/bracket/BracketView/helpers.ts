@@ -66,6 +66,8 @@ export function describeBracketHeader(
     parts.push(
       `All ties two-legged (aggregate, home & away), away goals ${rules.awayGoals ? 'on' : 'off'}`
     );
+    // The row of a team says which leg it plays at home (Task 279).
+    parts.push('The bottom team plays L2 at home');
     if (rules.singleMatchFinal) parts.push('single-match final');
   } else {
     parts.push('All ties single match');

@@ -9,8 +9,8 @@ export interface BracketTiePosition {
 }
 
 /**
- * One side of a tie. A `team` slot holds a known team with its seed (Task
- * 79 needs the higher seed). A `bye` slot is the empty side of a bye tie. A
+ * One side of a tie. A `team` slot holds a known team with its seed
+ * (Task 279 needs the higher seed). A `bye` slot is the empty side of a bye tie. A
  * `winner-of` slot waits for the winner of a tie of the round before. A
  * `loser-of` slot waits for the loser of a semi-final (the third-place tie).
  */

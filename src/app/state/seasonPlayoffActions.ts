@@ -98,11 +98,10 @@ export function createPlayoff(
  * result (US-13.7). Each team plays with the current base OVR of its Season
  * team, with its level in this playoff (US-14.3).
  *
- * The engine puts its "higher seed" in the home slot of a single match, at
- * a neutral venue, and at home in the second leg. So Team 1 is the higher
- * seed of a single match (Task 217 choice 3, option A), and Team 2 the
- * higher seed of a two-legged tie: Team 1 plays the first leg at home
- * (choice 4).
+ * The first team of `playTie` takes the home slot of a single match, at a
+ * neutral venue, and plays the second leg at home. So Team 1 comes first in
+ * a single match (Task 217 choice 3, option A), and second in a two-legged
+ * tie: Team 1 plays the first leg at home (choice 4).
  *
  * Throws a `RangeError`, and changes nothing, for an unknown playoff, a
  * playoff with a result (choice 6: no re-scorinate, future features §41),
@@ -134,9 +133,9 @@ export function playPlayoff(
   };
   const team1 = getTieTeam(playoff.team1Uuid);
   const team2 = getTieTeam(playoff.team2Uuid);
-  const [higher, lower] =
+  const [leg2Host, leg1Host] =
     playoff.rules.format === TieFormat.SINGLE_MATCH ? [team1, team2] : [team2, team1];
-  const result = playTie(higher, lower, playoff.rules, rng);
+  const result = playTie(leg2Host, leg1Host, playoff.rules, rng);
 
   storePlayoffs(
     season,

@@ -158,7 +158,7 @@ describe('playPlayoff (US-13.7, Task 217)', () => {
 
     playPlayoff(SEASON, uuid, createSeededRng(7));
 
-    // Team 2 is the "higher seed" of the engine: it plays the second leg
+    // Team 2 is the L2 host of the engine: it plays the second leg
     // at home (choice 4).
     const expected = playTie(
       { id: HARBORVIEW, ovr: 63 },

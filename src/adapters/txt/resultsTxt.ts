@@ -7,7 +7,7 @@ import {
 import type { Bye, PhaseFixture } from '@/engine/round-robin';
 import {
   findBracketWinner,
-  findTieTeams,
+  findTieRows,
   roundName,
   THIRD_PLACE_NAME,
   type BracketRound,
@@ -266,7 +266,7 @@ function tieText(
   nameOf: NameOf
 ): TieText {
   const rounds = phase.rounds ?? [];
-  const [top, bottom] = findTieTeams(rounds, phase.results, tie.id);
+  const [top, bottom] = findTieRows(rounds, phase.results, tie.id);
   const sideName = (side: TieSide<string>): string =>
     side.kind === TieSideKind.TEAM ? nameOf(side.teamId) : 'TBD';
   if (bottom.kind === TieSideKind.BYE) {

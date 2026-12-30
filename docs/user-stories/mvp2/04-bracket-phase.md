@@ -28,7 +28,9 @@ As a user, I want to configure a bracket tie as single-match or two-legged aggre
 - [ ] The Review step shows "Single match" or "Two-legged" first in the bracket detail, for example "Two-legged · AET on · Penalties".
 - [ ] A single-match tie has one match, with the fixture id `<tie>.leg1` (Task 77). It is at a neutral venue: no home boost (Task 74).
 - [ ] A two-legged tie has two matches, `<tie>.leg1` and `<tie>.leg2` (Task 77).
-- [ ] In a two-legged tie, the higher seed plays the first leg away and the second leg at home (Task 79).
+- [ ] In a two-legged tie, the top team of the tree plays the first leg at home, and the bottom team plays the second leg at home. The seed has no effect on this. *(Changed on 2026-12-30, Task 279. It said: the higher seed plays the second leg at home.)*
+- [ ] Exception: in round 1 of a bracket after another phase, the higher seed is the bottom team, so it plays the second leg at home. *(Added on 2026-12-30, Task 279.)*
+- [ ] The card shows the team that plays the first leg at home in the top row. *(Added on 2026-12-30, Task 279.)*
 - [ ] A two-legged tie uses the league's home-advantage toggle in each leg (US-01.2 note).
 - [ ] A tie winner keeps its seed in later rounds. So each tie has one higher seed (Task 79).
 

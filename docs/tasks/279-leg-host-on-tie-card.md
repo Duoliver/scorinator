@@ -1,6 +1,6 @@
 # Task 279: show the home team of each leg on a two-legged tie
 
-**Status:** Not started
+**Status:** Refactor
 
 ## Goal
 
@@ -10,18 +10,18 @@ The user can see which team plays each leg at home, so that a result by the away
 
 Agreed with the user on 2026-12-30.
 
-- [ ] In every two-legged tie with two known teams, the top row is the team that plays L1 at home.
-- [ ] First-phase bracket (random draw, or seeds by hand): the top team of the tree plays L1 at home, and the bottom team plays L2 at home. The seed has no effect on the host, and no row moves.
-- [ ] Bracket after another phase, round 1: the higher seed plays L2 at home, so it is the bottom row from the start.
-- [ ] Bracket after another phase, round 2 and later: the place in the tree decides, as in a first-phase bracket. The seed has no effect on the host.
-- [ ] No row moves when a team of a later round becomes known.
-- [ ] The header line of a two-legged bracket says who plays the second leg at home.
-- [ ] The scores, the aggregate, the penalties, and the bracket results `.txt` export follow the row order.
-- [ ] A saved result does not change. Its rows follow the L1 host of that result.
-- [ ] A single-match tie, a bye, and a tie with a TBD team keep the order of the tree.
-- [ ] The Season playoffs do not change: Team 1 is on top and plays L1 at home already.
-- [ ] US-04.1 and the MVP2 spec say the new host rule.
-- [ ] Tests first. Lint, the format check, the type check, and the full suite pass.
+- [x] In every two-legged tie with two known teams, the top row is the team that plays L1 at home.
+- [x] First-phase bracket (random draw, or seeds by hand): the top team of the tree plays L1 at home, and the bottom team plays L2 at home. The seed has no effect on the host, and no row moves.
+- [x] Bracket after another phase, round 1: the higher seed plays L2 at home, so it is the bottom row from the start.
+- [x] Bracket after another phase, round 2 and later: the place in the tree decides, as in a first-phase bracket. The seed has no effect on the host.
+- [x] No row moves when a team of a later round becomes known.
+- [x] The header line of a two-legged bracket says who plays the second leg at home.
+- [x] The scores, the aggregate, the penalties, and the bracket results `.txt` export follow the row order.
+- [x] A saved result does not change. Its rows follow the L1 host of that result.
+- [x] A single-match tie, a bye, and a tie with a TBD team keep the order of the tree.
+- [x] The Season playoffs do not change: Team 1 is on top and plays L1 at home already.
+- [x] US-04.1 and the MVP2 spec say the new host rule.
+- [x] Tests first. Lint, the format check, the type check, and the full suite pass.
 
 ## Notes
 
@@ -36,7 +36,15 @@ Agreed with the user on 2026-12-30.
 - **2026-12-30:** The user does not want a random seed to give L2 at home, or to swap rows. Claude's proposal: a first-phase bracket uses the place in the tree, as a Season playoff uses Team 1 and Team 2. This changes Task 79 for a first-phase bracket, so the engine changes too: `playBracketTie` sorts the two teams by seed today. One team must still host L2, so the draw decides it by place. This replaces the "row order only" reading above.
 - **2026-12-30:** The user asked if the seed can affect round 1 only, so that no row moves. Yes: both teams of a round 1 tie are known when the bracket starts. Effect: from round 2, a better finish no longer gives L2 at home. Seed 1 is at the top place of the tree in each round, so from round 2 it always plays L1 at home. This changes Task 79 for each bracket.
 - **2026-12-30:** The user agreed the rule and the criteria.
+- **2026-12-30:** Started. The tree holds the rule: `giveHigherSeedsLeg2` puts the higher seed at the bottom in round 1 of a two-legged bracket after another phase. The play and the rows then read the tree order. The files need no new field.
+- **2026-12-30:** Claude made two choices for the review. (1) The header line says "The bottom team plays L2 at home". (2) A re-scorinate of an old result uses the new rule, so the two rows of that one tie can change places.
+- **2026-12-30:** Effect on a bracket that the user started before this task: the rows of an unplayed first-round tie change places when the bracket is two-legged and comes after another phase.
+- **2026-12-30:** The user agreed the review and the two choices. Commit 1, then the refactor pass.
 
 ## Report
 
-Write this before the task goes to Review.
+- **What was built:** `giveHigherSeedsLeg2` and `findTieRows` in `engine/bracket`. `playBracketTie` takes the hosts from the tree, not from the seeds. The Bracket view and the results `.txt` use `findTieRows`, which follows the L1 host of a saved result. `playTie` has the parameters `leg2Host` and `leg1Host`, in place of the seeds.
+- **Test approach:** nine new tests: the host in round 1 and in later rounds, a first-phase bracket, a bracket after a round robin, single matches, byes, TBD ties, and an old saved result in the view order and in the `.txt` file. Four export tests held results of the old rule, so their matches changed and their texts stayed.
+- **Decisions made:** the rule of 2026-12-30, and the two choices in the notes. US-04.1, the MVP2 spec, and `scorinator-future-features.md` §6 have the new rule.
+- **What is left, what is next:** for M6, the tree drag (Tasks 262 and 266) must read the seed of a slot, not the row order.
+- **Refactor:** not started. It comes after the review.

@@ -83,51 +83,56 @@ function goalsFor<TeamId>(played: PlayedMatch<TeamId>, team: TieTeam<TeamId>): n
 // count as away goals.
 function pickRegularWinner<TeamId>(
   legs: PlayedMatch<TeamId>[],
-  higher: TieTeam<TeamId>,
-  lower: TieTeam<TeamId>,
+  leg2Host: TieTeam<TeamId>,
+  leg1Host: TieTeam<TeamId>,
   awayGoals: boolean
 ): [TieTeam<TeamId>, TieDecision] | undefined {
   const total = (team: TieTeam<TeamId>): number =>
     legs.reduce((sum, leg) => sum + goalsFor(leg, team), 0);
-  if (total(higher) !== total(lower)) {
-    return [total(higher) > total(lower) ? higher : lower, TieDecision.REGULATION];
+  if (total(leg2Host) !== total(leg1Host)) {
+    return [
+      total(leg2Host) > total(leg1Host) ? leg2Host : leg1Host,
+      TieDecision.REGULATION,
+    ];
   }
   if (!awayGoals) return undefined;
   const away = (team: TieTeam<TeamId>): number =>
     legs
       .filter((leg) => leg.away === team)
       .reduce((sum, leg) => sum + goalsFor(leg, team), 0);
-  if (away(higher) === away(lower)) return undefined;
-  return [away(higher) > away(lower) ? higher : lower, TieDecision.AWAY_GOALS];
+  if (away(leg2Host) === away(leg1Host)) return undefined;
+  return [
+    away(leg2Host) > away(leg1Host) ? leg2Host : leg1Host,
+    TieDecision.AWAY_GOALS,
+  ];
 }
 
 function playLegs<TeamId>(
-  higher: TieTeam<TeamId>,
-  lower: TieTeam<TeamId>,
+  leg2Host: TieTeam<TeamId>,
+  leg1Host: TieTeam<TeamId>,
   rules: TieRules,
   rng: Rng
 ): PlayedMatch<TeamId>[] {
-  // A single match is at a neutral venue (Task 74). The higher seed takes
+  // A single match is at a neutral venue (Task 74). The L2 host takes
   // the home slot, with no boost (Task 135 choice 4).
   if (rules.format === TieFormat.SINGLE_MATCH)
-    return [playPart(TieMatchPart.LEG1, higher, lower, false, rng)];
-  // The higher seed plays the second leg at home (Task 79).
+    return [playPart(TieMatchPart.LEG1, leg2Host, leg1Host, false, rng)];
   return [
-    playPart(TieMatchPart.LEG1, lower, higher, rules.homeAdvantage, rng),
-    playPart(TieMatchPart.LEG2, higher, lower, rules.homeAdvantage, rng),
+    playPart(TieMatchPart.LEG1, leg1Host, leg2Host, rules.homeAdvantage, rng),
+    playPart(TieMatchPart.LEG2, leg2Host, leg1Host, rules.homeAdvantage, rng),
   ];
 }
 
 // The replay, a one-shot fallback: a neutral match with its own elasticity,
 // then its AET when the phase plays AET, then the coin toss.
 function playReplay<TeamId>(
-  higher: TieTeam<TeamId>,
-  lower: TieTeam<TeamId>,
+  leg2Host: TieTeam<TeamId>,
+  leg1Host: TieTeam<TeamId>,
   playsAet: boolean,
   matches: TieMatch<TeamId>[],
   rng: Rng
 ): [TieTeam<TeamId>, TieDecision] {
-  const replay = playPart(TieMatchPart.REPLAY, higher, lower, false, rng);
+  const replay = playPart(TieMatchPart.REPLAY, leg2Host, leg1Host, false, rng);
   matches.push(replay.match);
   const winner =
     pickWinner(replay.match.score, replay) ??
@@ -146,14 +151,17 @@ function playReplay<TeamId>(
  * AET when the phase plays it, then penalties or a replay and a coin toss.
  * The AET follows the last match at its venue, and penalties use the stored
  * OVRs (Task 80). The caller builds the fixture ids from each match part.
+ *
+ * In a two-legged tie, `leg1Host` plays the first leg at home, and
+ * `leg2Host` the second. The caller decides the hosts (Task 279).
  */
 export function playTie<TeamId>(
-  higherSeed: TieTeam<TeamId>,
-  lowerSeed: TieTeam<TeamId>,
+  leg2Host: TieTeam<TeamId>,
+  leg1Host: TieTeam<TeamId>,
   rules: TieRules,
   rng: Rng
 ): TieResult<TeamId> {
-  const legs = playLegs(higherSeed, lowerSeed, rules, rng);
+  const legs = playLegs(leg2Host, leg1Host, rules, rng);
   const matches = legs.map((leg) => leg.match);
   const finish = ([winner, decidedBy]: [
     TieTeam<TeamId>,
@@ -161,11 +169,11 @@ export function playTie<TeamId>(
   ]): TieResult<TeamId> => ({
     matches,
     winnerId: winner.id,
-    loserId: winner === higherSeed ? lowerSeed.id : higherSeed.id,
+    loserId: winner === leg2Host ? leg1Host.id : leg2Host.id,
     decidedBy,
   });
 
-  const regular = pickRegularWinner(legs, higherSeed, lowerSeed, rules.awayGoals);
+  const regular = pickRegularWinner(legs, leg2Host, leg1Host, rules.awayGoals);
   if (regular) return finish(regular);
 
   const last = legs[legs.length - 1];
@@ -173,7 +181,7 @@ export function playTie<TeamId>(
   if (aetWinner) return finish([aetWinner, TieDecision.AET]);
 
   if (rules.method === TiebreakMethod.REPLAY_COIN_TOSS) {
-    return finish(playReplay(higherSeed, lowerSeed, rules.playsAet, matches, rng));
+    return finish(playReplay(leg2Host, leg1Host, rules.playsAet, matches, rng));
   }
   const penalties = scorinatePenalties(last.home.ovr, last.away.ovr, rng);
   const winner = penalties.homeGoals > penalties.awayGoals ? last.home : last.away;

@@ -1,5 +1,5 @@
 import type { Rng } from '@/engine/rng';
-import { playTie, type TieRules, TieFormat } from '@/engine/tiebreak';
+import { playTie, type TieRules, TieFormat, TieMatchPart } from '@/engine/tiebreak';
 import {
   type BracketRound,
   type BracketRules,
@@ -68,6 +68,27 @@ export function findTieTeams<TeamId>(
 ): [TieSide<TeamId>, TieSide<TeamId>] {
   const [top, bottom] = findTie(rounds, tieId).slots;
   return [readSlot(rounds, results, top), readSlot(rounds, results, bottom)];
+}
+
+/**
+ * The two sides of a tie in the row order of the screen and the exports
+ * (Task 279). A two-legged tie has the team that plays L1 at home on top.
+ * That is the tree order, but a result saved before Task 279 can have the
+ * other host, so a played tie follows its own first leg.
+ */
+export function findTieRows<TeamId>(
+  rounds: Rounds<TeamId>,
+  results: Results<TeamId>,
+  tieId: string
+): [TieSide<TeamId>, TieSide<TeamId>] {
+  const [top, bottom] = findTieTeams(rounds, results, tieId);
+  const matches = findResult(results, tieId)?.matches ?? [];
+  const isTwoLegged = matches.some((match) => match.part === TieMatchPart.LEG2);
+  const bottomHostsLeg1 =
+    isTwoLegged &&
+    bottom.kind === TieSideKind.TEAM &&
+    matches[0].homeId === bottom.teamId;
+  return bottomHostsLeg1 ? [bottom, top] : [top, bottom];
 }
 
 function isPlayable<TeamId>(
@@ -152,9 +173,34 @@ export function rulesForTie<TeamId>(
 }
 
 /**
+ * The rounds of a two-legged bracket that comes after another phase: the
+ * higher seed of each first-round tie goes to the bottom, so it plays the
+ * second leg at home (Task 279). Its better finish earns that place. A draw
+ * earns nothing, so a first-phase bracket keeps the order of its tree. From
+ * round 2 the tree decides, so no row moves during a bracket. A bye and a
+ * single match keep their order. The input does not change.
+ */
+export function giveHigherSeedsLeg2<TeamId>(
+  rounds: Rounds<TeamId>,
+  rules: BracketRules
+): BracketRound<TeamId>[] {
+  const [first, ...later] = rounds;
+  const ties = first.ties.map((tie): BracketTie<TeamId> => {
+    const [top, bottom] = tie.slots;
+    const isTopHigher =
+      top.kind === TieSideKind.TEAM &&
+      bottom.kind === TieSideKind.TEAM &&
+      top.seed < bottom.seed;
+    const isTwoLegged = rulesForTie(tie, rules).format === TieFormat.TWO_LEGGED;
+    return isTopHigher && isTwoLegged ? { ...tie, slots: [bottom, top] } : tie;
+  });
+  return [{ ...first, ties }, ...later];
+}
+
+/**
  * Plays one tie with `playTie` (US-04.5), and gives the new results list.
- * The higher seed of the two teams plays as the higher seed. For a
- * re-scorinate, the dependent ties lose their whole result first (US-04.7),
+ * In a two-legged tie, the top team of the tree plays the first leg at home,
+ * and the bottom team the second one (Task 279). For a re-scorinate, the dependent ties lose their whole result first (US-04.7),
  * then the new result replaces the old one. The other results stay. The
  * input list does not change.
  *
@@ -177,13 +223,12 @@ export function playBracketTie<TeamId>(
   if (teams.length !== 2) {
     throw new RangeError(`The tie "${tieId}" has a TBD team. It cannot play yet.`);
   }
-  const [higher, lower] = teams.sort((a, b) => a.seed - b.seed);
-  const played = playTie(
-    { id: higher.teamId, ovr: ovrOf(higher.teamId) },
-    { id: lower.teamId, ovr: ovrOf(lower.teamId) },
-    rulesForTie(tie, rules),
-    rng
-  );
+  const [top, bottom] = teams.map(({ teamId }) => ({ id: teamId, ovr: ovrOf(teamId) }));
+  const tieRules = rulesForTie(tie, rules);
+  const played =
+    tieRules.format === TieFormat.TWO_LEGGED
+      ? playTie(bottom, top, tieRules, rng)
+      : playTie(top, bottom, tieRules, rng);
   const cleared = new Set([tieId, ...findDependentTies(rounds, tieId)]);
   return [
     ...results.filter((result) => !cleared.has(result.tieId)),

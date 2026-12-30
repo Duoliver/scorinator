@@ -3,7 +3,7 @@ import type { ConfirmDialogProps } from '@/design-system';
 import {
   findBracketWinner,
   findPlayableTies,
-  findTieTeams,
+  findTieRows,
   hasDependentResults,
   roundName,
 } from '@/engine/bracket';
@@ -49,7 +49,7 @@ export function useBracketView({
       .map((tie) =>
         buildTieCard(
           tie,
-          findTieTeams(rounds, results, tie.id),
+          findTieRows(rounds, results, tie.id),
           results.find((result) => result.tieId === tie.id),
           rules,
           lookup,

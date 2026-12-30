@@ -78,7 +78,7 @@ function tiesWhere(
 }
 
 describe('playTie: the matches', () => {
-  it('a single-match tie has one match, leg1, with the higher seed in the home slot', () => {
+  it('a single-match tie has one match, leg1, with the first team in the home slot', () => {
     for (const tie of playAll(rulesOf({ playsAet: false }))) {
       const [first] = tie.matches;
       expect(first).toMatchObject({ part: 'leg1', homeId: 'high', awayId: 'low' });
@@ -86,7 +86,7 @@ describe('playTie: the matches', () => {
     }
   });
 
-  it('a two-legged tie has leg1 at the lower seed and leg2 at the higher seed (Task 79)', () => {
+  it('a two-legged tie has leg1 at the second team and leg2 at the first team (Task 279)', () => {
     for (const tie of playAll(rulesOf({ format: 'two-legged' }))) {
       expect(tie.matches[0]).toMatchObject({
         part: 'leg1',

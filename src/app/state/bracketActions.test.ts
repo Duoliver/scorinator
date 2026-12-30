@@ -165,6 +165,43 @@ describe('the selectors', () => {
   });
 });
 
+describe('the leg hosts (Task 279)', () => {
+  const twoLegged: PhasePlan = {
+    format: 'bracket',
+    rules: { ...DEFAULT_BRACKET_RULES, format: 'two-legged' },
+  };
+  /** The seeds that play L1 at home, one for each tie of the round. */
+  const leg1Hosts = (uuid: string, round: number): number[] => {
+    const phase = bracketOf(uuid);
+    return phase.results
+      .filter((result) => result.tieId.includes(`.r${round}.`))
+      .map((result) => phase.seeds.indexOf(result.matches[0].homeId) + 1);
+  };
+
+  it('a first-phase bracket: the top team of the tree hosts L1, so the draw decides', () => {
+    const uuid = createCup(4, [twoLegged]);
+    scorinateBracket(uuid);
+    expect(leg1Hosts(uuid, 1).sort()).toEqual([1, 2]);
+  });
+
+  it('after another phase: the lower seed hosts L1 in round 1, then the tree decides', () => {
+    const uuid = createCup(5, [
+      { format: 'round-robin', legs: 'single-duels', advance: { top: 4 } },
+      twoLegged,
+    ]);
+    for (let matchday = 1; matchday <= 5; matchday++) scorinateMatchday(uuid, matchday);
+    startNextPhase(uuid);
+    scorinateBracket(uuid);
+    expect(leg1Hosts(uuid, 1).sort()).toEqual([3, 4]);
+
+    // The winner of tie 1 is the top team of the final.
+    scorinateBracket(uuid);
+    const { results, seeds } = bracketOf(uuid);
+    const [semi] = results.filter((result) => result.tieId === 'p2.r1.t1');
+    expect(leg1Hosts(uuid, 2)).toEqual([seeds.indexOf(semi.winnerId) + 1]);
+  });
+});
+
 describe('scorinateBracketTie (US-04.5, US-04.6)', () => {
   it('plays one tie, stores its result, and stamps the league', () => {
     const uuid = createCup(4);

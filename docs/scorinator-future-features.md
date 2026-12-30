@@ -25,7 +25,7 @@ In MVP2, a replay is always played at a neutral venue, with no home advantage. L
 * Raised during: MVP1 → MVP2 impact review.
 
 ## 6. Second-leg host toggle
-In MVP2, the higher seed always hosts the second leg of a two-legged tie (Task 79). Later, a bracket phase gets a toggle to change this, for example so that the lower seed hosts the second leg.
+The bottom team of the tree hosts the second leg of a two-legged tie, and in round 1 after another phase that is the higher seed (Task 279). Later, a bracket phase gets a toggle to change this, for example so that the lower seed hosts the second leg.
 
 *Raised during: MVP2 sprint 0, Task 79 (second-leg host), 2026-10-27.*
 

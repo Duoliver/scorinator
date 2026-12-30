@@ -227,7 +227,7 @@ describe('the league import (US-11.2, US-10.3, Task 144)', () => {
     expect(state().blueprints).toEqual([blueprint()]);
   });
 
-  it('Import as new gives a fresh UUID and the local provenance, and keeps the name and the Instances', async () => {
+  it('Import as new gives a fresh UUID, the local provenance, and a "(2)" name, and keeps the Instances', async () => {
     openWithSaltMarsh();
     const local = openTestLeague(leagueWrapper());
     const played = fromFile(
@@ -246,11 +246,35 @@ describe('the league import (US-11.2, US-10.3, Task 144)', () => {
       content: {
         ...played.content,
         uuid: forked.uuid,
+        name: 'Coastal Premier (2)',
         createdByInstallation: INSTALLATION,
         lastModifiedByInstallation: INSTALLATION,
       },
     });
     expect(isLeagueUnsaved(state(), forked.uuid)).toBe(true);
+  });
+
+  it('numbers each name that a standalone league has, also inside one file (US-16.1)', async () => {
+    openWithSaltMarsh();
+    openTestLeague(leagueWrapper());
+    const named = (id: number, name: string): LeagueWrapper => {
+      const wrapper = fromFile(leagueWrapper([], testUuid(id)));
+      return { ...wrapper, content: { ...wrapper.content, name } };
+    };
+    // The open league has a row only, as a league that is not loaded.
+    useDatabaseStore.setState({ leagues: {}, savedLeagues: {} });
+
+    const steps = await planLeagueImport([
+      named(70, 'COASTAL PREMIER'),
+      named(71, 'Coastal Premier'),
+      named(72, 'Liga Sul'),
+    ]);
+    importLeagues(steps, choose([]), []);
+
+    const nameOf = (id: number): string => state().leagues[testUuid(id)].content.name;
+    expect(nameOf(70)).toBe('COASTAL PREMIER (2)');
+    expect(nameOf(71)).toBe('Coastal Premier (3)');
+    expect(nameOf(72)).toBe('Liga Sul');
   });
 
   it('Ctrl+S writes an imported league to its own wrapper file', async () => {

@@ -50,6 +50,7 @@ export function LeagueSetupScreen({ seasonUuid }: LeagueSetupScreenProps): JSX.E
       content: (
         <DetailsStep
           initial={details}
+          findNameProblem={setup.findNameProblem}
           onNext={setup.goToPhases}
           ref={setup.detailsStepRef}
         />

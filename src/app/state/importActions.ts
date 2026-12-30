@@ -1,4 +1,5 @@
 import {
+  getNumberedName,
   isSameContent,
   planImport,
   resolveImport,
@@ -12,7 +13,7 @@ import {
 import type { LeagueWrapper, Provenance, TeamBlueprint } from '@/domain';
 import { cryptoRandomBytes } from '@/app/random';
 import { openLeague } from './databaseActions';
-import { requireOpenDatabase, useDatabaseStore } from './databaseStore';
+import { getLeagueNames, requireOpenDatabase, useDatabaseStore } from './databaseStore';
 
 /**
  * The import of Blueprints and leagues (US-11.2, US-10.3, Task 144). Each
@@ -94,7 +95,8 @@ export async function planLeagueImport(
 /**
  * Applies a league plan. A new league keeps its UUID and provenance. A
  * league imported as new gets a fresh UUID and the local provenance, and
- * keeps its name and its Instances. Each added league is unsaved, so Ctrl+S
+ * keeps its Instances. A name that a standalone league has gets a number,
+ * "Liga (2)" (US-16.1). Each added league is unsaved, so Ctrl+S
  * writes its wrapper file.
  *
  * `embedded` holds the Blueprint snapshots of the file. For each added
@@ -113,9 +115,12 @@ export function importLeagues(
   const { toAdd, counts } = resolveImport(steps, (uuid) => choices.get(uuid));
 
   const leagues = { ...state.leagues };
+  const names = getLeagueNames(state);
   const named = new Set<string>();
   for (const { item, asNew } of toAdd) {
-    const wrapper = asNew ? forkLeague(item, installationUuid, randomBytes) : item;
+    const added = asNew ? forkLeague(item, installationUuid, randomBytes) : item;
+    const wrapper = withFreeName(added, names);
+    names.push(wrapper.content.name);
     leagues[wrapper.uuid] = wrapper;
     for (const team of wrapper.teams) named.add(team.blueprintUuid);
   }
@@ -162,6 +167,14 @@ function forkLeague(
 ): LeagueWrapper {
   const content = forkEntity(wrapper.content, installationUuid, randomBytes);
   return { ...wrapper, uuid: content.uuid, content };
+}
+
+/** The league with a name that is not in `names`: its own name when it is
+ * free, or the first free "(2)", "(3)" (US-16.1). */
+function withFreeName(wrapper: LeagueWrapper, names: readonly string[]): LeagueWrapper {
+  const name = getNumberedName(wrapper.content.name, names);
+  if (name === wrapper.content.name) return wrapper;
+  return { ...wrapper, content: { ...wrapper.content, name } };
 }
 
 /** The Blueprint with a slug that no Blueprint in `blueprints` has: its own

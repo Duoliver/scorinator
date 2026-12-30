@@ -56,6 +56,7 @@ import {
 export type { CreateLeagueInput } from './newLeague';
 import {
   findLeagueWrapper,
+  isLeagueNameTaken,
   requireOpenDatabase,
   requireRunningSeason,
   useDatabaseStore,
@@ -72,12 +73,11 @@ import {
  * first plan with `buildPhase`: a round robin in the team list order, or
  * Groups from `groups`, or a bracket with a stored draw (US-04.2). The match order is shuffled (Task 30), and the
  * fixtures have the ids of Task 77. Fixtures name teams by Blueprint UUID.
- * League names need not be unique: routes use the UUID.
  *
  * Throws a `RangeError`, and adds nothing, for a Blueprint UUID that is in
  * the list twice, for a chain or fit problem of the plans (fewer than 2
  * teams too, Task 128 choice 2), for `groups` that do not hold each team
- * once.
+ * once, and for the name of another standalone league (US-16.1).
  */
 export function createLeague(
   input: CreateLeagueInput,
@@ -86,6 +86,9 @@ export function createLeague(
   const state = useDatabaseStore.getState();
   const { installationUuid } = requireOpenDatabase(state);
   checkTeamList(input.teams);
+  if (isLeagueNameTaken(state, input.name)) {
+    throw new RangeError(`Another standalone league has the name "${input.name}".`);
+  }
 
   // The same pick as the live one of the Teams step, stored for good.
   const picks = pickTeamTrigrams(

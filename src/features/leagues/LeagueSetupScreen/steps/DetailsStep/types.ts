@@ -12,6 +12,8 @@ export interface DetailsStepHandle {
 
 export default interface DetailsStepProps {
   initial: LeagueDraftDetails;
+  /** Why the league cannot have a name, or `null`. It holds Next off. */
+  findNameProblem: (name: string) => string | null;
   onNext: () => void;
 }
 

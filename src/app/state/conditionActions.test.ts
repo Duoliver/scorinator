@@ -229,7 +229,7 @@ describe('a match with the real OVR (Task 226, US-14.2)', () => {
 describe('the levels at create (Task 226, US-14.2, US-14.3)', () => {
   const teams = leagueWrapper().teams;
   const input = {
-    name: 'Coastal Premier',
+    name: 'Taça Norte',
     homeAdvantage: true,
     points: { win: 3, draw: 1, loss: 0 },
     teams,

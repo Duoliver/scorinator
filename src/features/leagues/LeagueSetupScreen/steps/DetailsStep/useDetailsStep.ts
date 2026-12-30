@@ -2,13 +2,12 @@ import type { ForwardedRef } from 'preact/compat';
 import { useImperativeHandle, useRef, useState } from 'preact/hooks';
 import type { FieldHandle } from '@/design-system';
 import type { LeagueDraftDetails } from '@/app/state/leagueDraftStore';
-import { leagueNameProblem } from '@/features/leagues/LeagueSetupScreen/leagueName';
 import type DetailsStepProps from './types';
 import type { DetailsStepHandle, DetailsStepState } from './types';
 import { parsePoints } from './helpers';
 
 export function useDetailsStep(
-  { initial }: Pick<DetailsStepProps, 'initial'>,
+  { initial, findNameProblem }: Omit<DetailsStepProps, 'onNext'>,
   ref: ForwardedRef<DetailsStepHandle>
 ): DetailsStepState {
   const nameRef = useRef<FieldHandle<string>>(null);
@@ -16,9 +15,8 @@ export function useDetailsStep(
   const drawRef = useRef<FieldHandle<string>>(null);
   const lossRef = useRef<FieldHandle<string>>(null);
   const homeAdvantageRef = useRef<FieldHandle<boolean>>(null);
-  // Next stays off while the name has no letter or number, so such a
-  // league never reaches Review through Next. The
-  // field stays uncontrolled: this copy of the name only feeds the check.
+  // Next stays off while the name has a problem. The field stays
+  // uncontrolled: this copy of the name only feeds the check.
   const [name, setName] = useState(initial.name);
 
   useImperativeHandle(
@@ -50,7 +48,7 @@ export function useDetailsStep(
       loss: String(initial.points.loss),
       homeAdvantage: initial.homeAdvantage,
     },
-    nameProblem: leagueNameProblem(name),
+    nameProblem: findNameProblem(name),
     handleNameChange: setName,
   };
 }

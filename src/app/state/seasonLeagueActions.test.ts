@@ -222,6 +222,20 @@ describe('createSeasonLeague (US-13.5, Task 216 choice 5)', () => {
     expect(state().leagues).toEqual({});
   });
 
+  it('refuses the name of another league in the Season, and changes nothing (US-16.1)', async () => {
+    await openWithSeason();
+    const before = season();
+    expect(() =>
+      createSeasonLeague(SEASON, {
+        name: 'coastal premier',
+        homeAdvantage: false,
+        points: { win: 3, draw: 1, loss: 0 },
+        teams: before.teams,
+      })
+    ).toThrow('Another league of this Season has the name "coastal premier".');
+    expect(season()).toBe(before);
+  });
+
   it('plays a Season team as the roster has it, not as the input has it', async () => {
     await openWithSeason();
     const teams = season().teams.map((team) => ({ ...team, ovr: 99, name: 'Typo' }));

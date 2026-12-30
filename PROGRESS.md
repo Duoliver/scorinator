@@ -88,7 +88,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 240 | Collections in the "Add teams" dialog and in the Season roster dialog | `features/` | ❌ Cancelled |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | Task 259: collections (C36) are a Should item now. |
 | 241 | Smoke check M4 | — | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M4. Depends on 238. |
 | 242 | Demo: the league card menu, the rename dialog, the dashboard search, and the Season export and import on the File screen | `docs/design-reference/MVP3/` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11, US-16.2 to 16.4. Depends on 241. |
-| 243 | The unique league name in its container: the check, the Details step block, "(2)" on a league import | `app/state`, `features/leagues` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-16.1. Depends on 208, 216. |
+| 243 | The unique league name in its container: the check, the Details step block, "(2)" on a league import | `app/state`, `features/leagues` | 🟦 Refactor | 2026-12-30 |  | [243](/docs/tasks/243-unique-league-name.md) | M5. US-16.1. Depends on 208, 216. 9 new tests. The user agreed the review. Refactor pass next. |
 | 244 | Rename and delete a league in the store, in both containers. The file goes at the next save | `app/state` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-16.2, US-16.3. Depends on 216. |
 | 245 | The Season file: one zip with the Season and a Blueprints file. Parse and write | `adapters/json-io` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-13.11. Depends on 209. |
 | 246 | Rename and delete on the league card and in League Detail. The dashboard search | `features/leagues` | ⬜ Not started |  |  | [205](/docs/tasks/205-mvp3-build-tasks.md) | M5. US-16.2, US-16.3, US-16.4. Depends on 242, 244. |
@@ -172,6 +172,8 @@ A short record of resolved judgment calls. This stops a later session from silen
 **MVP1 and MVP2 decisions still apply.** They are in [`docs/archive/mvp1/PROGRESS.md`](/docs/archive/mvp1/PROGRESS.md), [`docs/archive/mvp1/decisions-log/`](/docs/archive/mvp1/decisions-log/), and [`docs/archive/mvp2/PROGRESS.md`](/docs/archive/mvp2/PROGRESS.md). An entry here changes an earlier decision only when it says so.
 
 **START BELOW, LAST ON TOP:**
+
+- **2026-12-30 (Task 243 — the unique league name):** The user agreed the two texts for a taken name. A league that gets "(2)" at an import keeps the creator data of its file. A second import of that file shows it as a conflict, where Skip is the start value. This ends the Task 160 rule that two leagues can share a name. Detail: [Task 243](/docs/tasks/243-unique-league-name.md).
 
 - **2026-12-30 (Tasks 277 and 282 — the Season export menu, the narrow tab rows):** The user agreed three choices of Task 277: the dropdown is the last control of the Season header, the question is "Replace N files?" with a red "Replace" button, and the status line gives the count and the folder. For Task 282, a tab row scrolls to the side in a narrow window. Detail: [Task 277](/docs/tasks/277-season-export-menu.md), [Task 282](/docs/tasks/282-narrow-tab-rows.md).
 

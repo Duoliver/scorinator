@@ -14,7 +14,9 @@ import { summarizeSeason } from '@/app/state/summarizeSeason';
 import {
   INSTALLATION,
   instance,
+  leagueWrapper,
   openTestDatabase,
+  openTestLeague,
   SEASON,
   seasonWrapper,
   testUuid,
@@ -313,6 +315,23 @@ describe('the wizard in a Season (US-13.5, Task 218)', () => {
     const drafts = useLeagueDraftStore.getState();
     expect(getLeagueDraft(drafts, SEASON)).toEqual(emptyLeagueDraft());
     expect(getLeagueDraft(drafts).details.name).toBe('Keep me');
+  });
+
+  it('blocks Next for the name of a league in this Season only (US-16.1)', async () => {
+    openTestLeague(leagueWrapper());
+    render(<LeagueSetupScreen seasonUuid={SEASON} />);
+    const name = screen.getByLabelText('League name');
+
+    await userEvent.type(name, 'primeira divisão');
+    expect(
+      screen.getByText('Another league of this Season has this name.')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Next: Phases →')).toBeDisabled();
+
+    // The name of a standalone league is free in a Season.
+    await userEvent.clear(name);
+    await userEvent.type(name, 'Coastal Premier');
+    expect(screen.getByText('Next: Phases →')).toBeEnabled();
   });
 
   it('keeps its draft apart from the standalone draft on a nav switch', async () => {

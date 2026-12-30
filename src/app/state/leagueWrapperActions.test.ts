@@ -182,12 +182,14 @@ describe('createLeague (US-09.2, US-11.1, Task 105)', () => {
     expect(state().leagues).toEqual({});
   });
 
-  it('allows two leagues with the same name', async () => {
+  it('refuses the name of another standalone league, and adds nothing (US-16.1)', async () => {
     await open();
-    const a = createLeague(input);
-    const b = createLeague(input);
-    expect(a.uuid).not.toBe(b.uuid);
-    expect(Object.keys(state().leagues)).toHaveLength(2);
+    createLeague(input);
+    const before = state().leagues;
+    expect(() =>
+      createLeague({ ...input, name: ` ${input.name.toUpperCase()} ` })
+    ).toThrow(RangeError);
+    expect(state().leagues).toBe(before);
   });
 
   it('changes no Blueprint', async () => {
@@ -351,7 +353,8 @@ function phaseInput(
   groups?: string[][]
 ): CreateLeagueInput {
   return {
-    name: 'Phase Cup',
+    // Each league in a test gets its own name (US-16.1).
+    name: `Phase Cup ${Object.keys(state().leagues).length + 1}`,
     homeAdvantage: false,
     points: { win: 3, draw: 1, loss: 0 },
     teams: plans === roundRobinThenGroups ? sixTeams : fourTeams,

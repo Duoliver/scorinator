@@ -8,7 +8,7 @@ describe('leagueNameProblem', () => {
     expect(leagueNameProblem('!!!')).toBe(LEAGUE_NAME_INVALID);
   });
 
-  it('accepts a valid name, also one that another league uses (Task 160)', () => {
+  it('accepts a name that gives a slug', () => {
     expect(leagueNameProblem('Coastal Premier')).toBeNull();
   });
 });

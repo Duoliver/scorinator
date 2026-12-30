@@ -18,7 +18,7 @@ import { teamListProblem } from '@/app/state/teamInstances';
 import type { SeasonWrapper } from '@/domain';
 import type { DetailsStepHandle } from '@/features/leagues/LeagueSetupScreen/steps/DetailsStep';
 import { formatAdvanceText } from '@/features/components/leagueSummary';
-import { leagueNameProblem } from './leagueName';
+import { findNewLeagueNameProblem } from './leagueName';
 import type { LeagueSetup } from './types';
 import {
   bracketQualifiers,
@@ -46,6 +46,9 @@ export function useLeagueSetup(
   // outside it costs nothing extra on later renders.
   const initialDraft = getLeagueDraft(useLeagueDraftStore.getState(), seasonUuid);
   const blueprints = useDatabaseStore((state) => state.blueprints);
+  const rows = useDatabaseStore((state) => state.rows);
+  const leagues = useDatabaseStore((state) => state.leagues);
+  const seasons = useDatabaseStore((state) => state.seasons);
   const [details, setDetails] = useState<LeagueDraftDetails>(initialDraft.details);
   const [step, setStep] = useState<LeagueSetupStep>(initialDraft.step);
   const teamList = useTeamList(
@@ -106,11 +109,13 @@ export function useLeagueSetup(
   );
   // The bracket team count and its power-of-2 warning (US-04.9, Task 140).
   const qualifiers = bracketQualifiers(phaseList.plans, checks.counts);
+  const findNameProblem = (name: string): string | null =>
+    findNewLeagueNameProblem({ rows, leagues, seasons }, name, seasonUuid);
   // The name comes first (Task 179): the step tabs can reach Review past
   // the disabled Next of the Details step. A phase problem shows its first
   // text (Task 177 choice 6).
   const createProblem =
-    leagueNameProblem(details.name) ??
+    findNameProblem(details.name) ??
     teamListProblem(teamList.teams) ??
     phaseProblems[0] ??
     null;
@@ -162,6 +167,7 @@ export function useLeagueSetup(
     seasonRows,
     step,
     details,
+    findNameProblem,
     createProblem,
     phaseProblems,
     status,

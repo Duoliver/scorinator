@@ -85,6 +85,8 @@ export interface LeagueSetup extends TeamList {
   seasonRows: SeasonTeamRows | undefined;
   step: LeagueSetupStep;
   details: LeagueDraftDetails;
+  /** Why the league cannot have a name, or `null` (US-16.1). */
+  findNameProblem: (name: string) => string | null;
   /** Why the league cannot start, or `null`: the name (Task 179), the team
    * list (US-08.8), or a phase problem. */
   createProblem: string | null;

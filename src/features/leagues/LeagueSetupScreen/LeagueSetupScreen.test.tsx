@@ -9,7 +9,9 @@ import { DEFAULT_POINTS_CONFIG } from '@/engine/standings';
 import { useDatabaseStore } from '@/app/state/databaseStore';
 import {
   instance,
+  leagueWrapper,
   openTestDatabase,
+  openTestLeague,
   scheduled,
   testUuid,
 } from '@/test/databaseRecords';
@@ -208,26 +210,23 @@ describe('LeagueSetupScreen', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('creates a second league with a name that another league uses (Task 160)', async () => {
-    const create = async (): Promise<void> => {
-      render(<LeagueSetupScreen />);
-      await userEvent.type(screen.getByLabelText('League name'), 'Coastal Premier');
-      await goToTeamsStep();
-      await addTwoTeams();
-      await userEvent.click(screen.getByText('Next: Review →'));
-      await userEvent.click(screen.getByText('Create league'));
-      cleanup();
-    };
+  it('blocks Next and Create for the name of another standalone league (US-16.1)', async () => {
+    openTestLeague(leagueWrapper());
+    render(<LeagueSetupScreen />);
+    const reason = 'Another standalone league has this name.';
 
-    await create();
-    await create();
+    await userEvent.type(screen.getByLabelText('League name'), ' coastal PREMIER ');
+    expect(screen.getByText(reason)).toBeInTheDocument();
+    expect(screen.getByText('Next: Phases →')).toBeDisabled();
 
-    const leagues = Object.values(useDatabaseStore.getState().leagues);
-    expect(leagues.map((league) => league.content.name)).toEqual([
-      'Coastal Premier',
-      'Coastal Premier',
-    ]);
-    expect(leagues[0].uuid).not.toBe(leagues[1].uuid);
+    await userEvent.click(screen.getByRole('tab', { name: /Review/ }));
+    expect(screen.getByText(reason)).toBeInTheDocument();
+    expect(screen.getByText('Create league')).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('tab', { name: /Details/ }));
+    await userEvent.type(screen.getByLabelText('League name'), '2');
+    expect(screen.queryByText(reason)).toBeNull();
+    expect(screen.getByText('Next: Phases →')).toBeEnabled();
   });
 
   it('shows the name and settings from the Details step at the top of the Teams step', async () => {

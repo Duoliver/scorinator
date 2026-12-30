@@ -157,6 +157,29 @@ export function isSeasonNameTaken(
   );
 }
 
+/** The names of the leagues in one container: the standalone leagues, or
+ * the leagues of one open Season (US-16.1). A standalone league that is not
+ * open gives its name from its row. */
+export function getLeagueNames(
+  state: Pick<DatabaseState, 'rows' | 'leagues' | 'seasons'>,
+  seasonUuid?: string
+): string[] {
+  if (seasonUuid === undefined) return currentRows(state).map((row) => row.name);
+  const leagues = state.seasons[seasonUuid]?.content.leagues ?? [];
+  return leagues.map((league) => league.name);
+}
+
+/** True when a league in the same container has this name, in any case and
+ * with no spaces at the two ends (US-16.1). */
+export function isLeagueNameTaken(
+  state: Pick<DatabaseState, 'rows' | 'leagues' | 'seasons'>,
+  name: string,
+  seasonUuid?: string
+): boolean {
+  const key = getNameKey(name);
+  return getLeagueNames(state, seasonUuid).some((other) => getNameKey(other) === key);
+}
+
 /** True when another playoff of the Season has this name, in any case and
  * with no spaces at the two ends (US-13.7). An edit can pass its own UUID,
  * so a playoff never clashes with itself. */

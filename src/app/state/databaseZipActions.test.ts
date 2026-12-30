@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { packDatabaseZip, unpackDatabaseZip } from '@/adapters/json-io';
-import type { TeamBlueprint } from '@/domain';
+import type { LeagueWrapper, TeamBlueprint } from '@/domain';
 import {
   blueprint,
   HARBORVIEW,
@@ -39,6 +39,11 @@ const harborview = blueprint({
   colour: '#E53935',
   tier: 'C',
 });
+/** The second league. Its name is free, as US-16.1 asks. */
+const otherLeague = (): LeagueWrapper => {
+  const wrapper = leagueWrapper([], OTHER_LEAGUE);
+  return { ...wrapper, content: { ...wrapper.content, name: 'Liga Sul' } };
+};
 const state = (): ReturnType<typeof useDatabaseStore.getState> =>
   useDatabaseStore.getState();
 
@@ -51,7 +56,7 @@ function openSource(): ReturnType<typeof openTestDatabase> {
   const blueprints: TeamBlueprint[] = [blueprint(), harborview];
   useDatabaseStore.setState({ blueprints, savedBlueprints: blueprints });
   openTestLeague(leagueWrapper());
-  const other = leagueWrapper([], OTHER_LEAGUE);
+  const other = otherLeague();
   memory.files.wrappers[OTHER_LEAGUE] = serializeLeagueWrapper(other);
   const rows = [...state().rows, summarizeLeague(other)];
   useDatabaseStore.setState({ rows, savedRows: rows });
@@ -67,9 +72,7 @@ describe('exportDatabaseZip (US-10.4, Task 146)', () => {
     openSource();
     const bundle = unpackDatabaseZip(await exportDatabaseZip());
     expect(bundle.wrappers.map((w) => w.uuid)).toEqual([LEAGUE, OTHER_LEAGUE]);
-    expect(parseLeagueWrapper(bundle.wrappers[1].contents)).toEqual(
-      leagueWrapper([], OTHER_LEAGUE)
-    );
+    expect(parseLeagueWrapper(bundle.wrappers[1].contents)).toEqual(otherLeague());
   });
 
   it('holds the unsaved changes, from the live state', async () => {
@@ -129,7 +132,7 @@ describe('the database import (US-10.4, Task 146)', () => {
     expect(counts.leagues.imported).toBe(2);
     expect(state().blueprints).toEqual(source.blueprints);
     expect(state().leagues[LEAGUE]).toEqual(source.league);
-    expect(state().leagues[OTHER_LEAGUE]).toEqual(leagueWrapper([], OTHER_LEAGUE));
+    expect(state().leagues[OTHER_LEAGUE]).toEqual(otherLeague());
   });
 
   it('skips the Seasons of a zip until Task 247 (Task 209 choice 7)', async () => {

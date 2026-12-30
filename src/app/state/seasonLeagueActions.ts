@@ -3,6 +3,7 @@ import { isOvrInTier } from '@/engine/tier-ovr';
 import type { LeagueWrapper, SeasonWrapper } from '@/domain';
 import { cryptoRandomBytes } from '@/app/random';
 import {
+  isLeagueNameTaken,
   requireOpenDatabase,
   requireRunningOpenSeason,
   getSeasonLeagueView,
@@ -25,8 +26,9 @@ import { joinSeasonRoster, type JoiningTeam } from './seasonRoster';
  *
  * Throws a `RangeError`, and changes nothing, for a Season that is not
  * open, a finished Season (US-13.9), a Blueprint UUID twice in the list, a
- * joining OVR outside its Tier, a fixed trigram that a Season team has, and
- * the plan problems of `createLeague`.
+ * joining OVR outside its Tier, a fixed trigram that a Season team has, the
+ * name of another league in the Season (US-16.1), and the plan problems of
+ * `createLeague`.
  */
 export function createSeasonLeague(
   seasonUuid: string,
@@ -37,6 +39,9 @@ export function createSeasonLeague(
   const { installationUuid } = requireOpenDatabase(state);
   const season = requireRunningOpenSeason(state, seasonUuid);
   checkTeamList(input.teams);
+  if (isLeagueNameTaken(state, input.name, seasonUuid)) {
+    throw new RangeError(`Another league of this Season has the name "${input.name}".`);
+  }
 
   const inRoster = new Set(season.teams.map((team) => team.blueprintUuid));
   const blueprintOf = new Map(state.blueprints.map((b) => [b.uuid, b]));

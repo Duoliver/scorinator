@@ -67,7 +67,8 @@ function createCup(
   homeAdvantage = false
 ): string {
   return createLeague({
-    name: 'The Cup',
+    // Each league in a test gets its own name (US-16.1).
+    name: `The Cup ${Object.keys(useDatabaseStore.getState().leagues).length + 1}`,
     homeAdvantage,
     points: { win: 3, draw: 1, loss: 0 },
     teams: teamsOf(n),

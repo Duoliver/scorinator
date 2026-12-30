@@ -23,6 +23,7 @@ export function TieCard({ card, onScorinate, onTeamClick }: TieCardProps): JSX.E
       {(describedBy) => (
         <Button
           size="icon"
+          fill
           aria-label={`Scorinate ${label}`}
           aria-describedby={describedBy}
           disabled={!card.canScorinate}
@@ -51,7 +52,7 @@ export function TieCard({ card, onScorinate, onTeamClick }: TieCardProps): JSX.E
         </div>
         <div class={styles.footer}>
           <span class={styles.byeText}>BYE — advances automatically</span>
-          {button}
+          <span class={styles.action}>{button}</span>
         </div>
       </div>
     );
@@ -108,7 +109,7 @@ export function TieCard({ card, onScorinate, onTeamClick }: TieCardProps): JSX.E
           )}
           {card.footer}
         </span>
-        {button}
+        <span class={styles.action}>{button}</span>
       </div>
     </div>
   );

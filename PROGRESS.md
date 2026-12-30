@@ -129,6 +129,7 @@ Do not mark a task as Done until the user gives feedback and agrees with what wa
 | 281 | The leagues of a Season in a "Leagues" tab | `features/seasons` | ✅ Done | 2026-12-30 | 2026-12-30 | [281](/docs/tasks/281-season-leagues-tab.md) | Task created by User - 2026-12-30. Changes US-13.3 and US-13.12. Do it before Task 277. Refactor: one rename. |
 | 282 | The tab rows in a narrow window: the tabs do not go past the edge | `design-system/` | ⬜ Not started |  |  | [282](/docs/tasks/282-narrow-tab-rows.md) | Task created by User - 2026-12-30. From Task 281. The user chose the form: the row scrolls to the side. |
 | 283 | The "Scorinate" button of a tie card: the width of a score column, with a left border only | `features/bracket` | ✅ Done | 2026-12-30 | 2026-12-30 | [283](/docs/tasks/283-tie-button-width.md) | Task created by User - 2026-12-30. From the Task 278 review. The user agreed the review. Refactor: a comment only. |
+| 284 | A smoke test that fails by chance: two teams with near OVRs | `app` (tests) | 🟦 Refactor | 2026-12-30 |  | [284](/docs/tasks/284-random-ovr-smoke-test.md) | Found by Claude in Task 280 - 2026-12-30. Criteria agreed. The user agreed the review. Refactor pass next. |
 
 **Status legend:** ⬜ Not started · 🟨 In progress · 🟧 Blocked (needs input, see Open Questions) · 🟩 Review · 🟦 Refactor (the pass, or its review: the Notes say which) · ✅ Done · ❌ Cancelled (the reason is in the Notes column)
 

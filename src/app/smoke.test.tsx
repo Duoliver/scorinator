@@ -1225,6 +1225,23 @@ describe('smoke: MVP3 M3 team condition (Task 232)', () => {
     await user.click(screen.getByRole('button', { name: 'Create league' }));
     await screen.findByRole('heading', { level: 1, name: 'Costa Cup' });
     expect(conditions()).toEqual({ [SALT]: 1 });
+    // The league draws a random OVR for each team. Fixed ones, so the real
+    // OVR of one team is never the base OVR of another (Task 284).
+    const fixedOvrs = { [SALT]: 76, [HARBOR]: 80, [RIVER]: 65 };
+    useDatabaseStore.setState(({ leagues }) => ({
+      leagues: Object.fromEntries(
+        Object.entries(leagues).map(([uuid, league]) => [
+          uuid,
+          {
+            ...league,
+            teams: league.teams.map((team) => ({
+              ...team,
+              ovr: fixedOvrs[team.blueprintUuid],
+            })),
+          },
+        ])
+      ),
+    }));
     pressCtrlS();
     await statusIs('Saved.');
 

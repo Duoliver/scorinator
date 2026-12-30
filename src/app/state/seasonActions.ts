@@ -41,7 +41,7 @@ function checkSeasonName(input: SeasonNameInput, exceptUuid?: string): SeasonNam
 
 /** Puts a changed Season in the store, stamped with the local installation
  * (Task 210 choice 7). */
-function storeChangedSeason(
+export function storeChangedSeason(
   season: SeasonWrapper,
   change: Partial<SeasonWrapper['content']>,
   teams: TeamInstance[] = season.teams

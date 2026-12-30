@@ -1,6 +1,6 @@
 # Task 244: rename and delete a league in the store
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -27,6 +27,8 @@ From US-16.2 and US-16.3. The screens are Task 246.
 - **2026-12-30:** Claude made three choices for the review. (1) The same name again changes nothing, so the league stays saved. (2) An unknown league gives an error, for the rename and for the delete. (3) The rename opens the league file or the Season file first, as `renameSeason` does.
 - **2026-12-30:** The file of a deleted league stays on the disk until the next save. A rename of that league could read the file and bring the league back. A test showed it, and the rename checks the row first now.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. One gap, fixed: `deleteLeague` repeated `storeChangedSeason`.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -34,4 +36,4 @@ From US-16.2 and US-16.3. The screens are Task 246.
 - **Test approach:** 14 tests on an in-memory database folder. 12 of the first 13 failed before the code. The other one checks that the same name changes nothing, so it passed with an empty function. The real file removal has its adapter test (Task 210).
 - **Decisions made:** the three choices in the notes, agreed at the review.
 - **What is left, what is next:** no screen uses the two actions yet. Task 246 adds them, after the demo (Task 242).
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** the delete of a Season league uses `storeChangedSeason`, in place of its own copy of that code.

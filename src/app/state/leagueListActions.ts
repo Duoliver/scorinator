@@ -11,7 +11,7 @@ import {
   type SeasonLeagueRef,
 } from './databaseStore';
 import { storeLeague } from './leagueWrapperActions';
-import { openSeason } from './seasonActions';
+import { openSeason, storeChangedSeason } from './seasonActions';
 
 /** Throws for a standalone league with no row. The file of a deleted league
  * stays until the next save, so an open could bring the league back. */
@@ -89,26 +89,12 @@ function deleteStandaloneLeague(uuid: string): void {
 }
 
 function deleteSeasonLeague(ref: SeasonLeagueRef): void {
-  const state = useDatabaseStore.getState();
-  const { installationUuid } = requireOpenDatabase(state);
-  const season = requireRunningOpenSeason(state, ref.seasonUuid);
+  const season = requireRunningOpenSeason(useDatabaseStore.getState(), ref.seasonUuid);
   const leagues = season.content.leagues.filter(
     (league) => league.uuid !== ref.leagueUuid
   );
   if (leagues.length === season.content.leagues.length) {
     throw getUnknownLeagueError(ref);
   }
-  useDatabaseStore.setState((now) => ({
-    seasons: {
-      ...now.seasons,
-      [season.uuid]: {
-        ...season,
-        content: {
-          ...season.content,
-          lastModifiedByInstallation: installationUuid,
-          leagues,
-        },
-      },
-    },
-  }));
+  storeChangedSeason(season, { leagues });
 }

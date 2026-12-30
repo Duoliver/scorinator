@@ -1,6 +1,6 @@
 # Task 277: the "Export" dropdown of the Season view
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -24,6 +24,8 @@ From US-13.12 and US-13.13. The user agreed the place, the question, and no demo
 - **2026-12-30:** Started. Claude made three choices for the review. (1) The dropdown is the last control of the header, as in League Detail. (2) The question is "Replace 4 files?", with a red "Replace" button, because it replaces data. (3) The status line says "Saved 4 files to <folder>".
 - **2026-12-30:** A browser check at 800 px, with a temporary page and a simulated Tauri, now removed. The order was: the folder dialog, the check of the four files, the question, then the four writes. The app wrote no file before the answer.
 - **2026-12-30:** The user agreed the review. The user did not say that they ran the check in the app, so its criterion stays open for the M5 smoke check (Task 248). Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. One gap, fixed: the three `catch` blocks of `exportActions.ts` repeated one line.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -31,4 +33,4 @@ From US-13.12 and US-13.13. The user agreed the place, the question, and no demo
 - **Test approach:** eight Testing Library tests through the Season view: the items, the disabled items, a finished Season, the question with both answers, the cancel of the folder dialog, and the errors. The tests simulate the data layer, which has its own tests (Tasks 275 and 276). The real folder dialog of Tauri has no test.
 - **Decisions made:** the three choices in the notes, agreed at the review.
 - **What is left, what is next:** the check in the app. Tasks 243, 244, and 245 can start now. Task 242 waits for M4 (Task 241), and Tasks 246 and 247 wait for Task 242.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** `reportExportError` replaces three equal lines in `exportActions.ts`. No change to the behavior.

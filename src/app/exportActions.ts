@@ -31,6 +31,10 @@ export function reportExportCanceled(): void {
   setStatusLine({ tone: 'info', message: 'Export canceled.' });
 }
 
+function reportExportError(error: unknown): void {
+  setStatusLine({ tone: 'error', message: getErrorMessage(error) });
+}
+
 /** Runs one export with a save dialog, and reports the path, the cancel,
  * or the error. */
 async function reportExport(write: () => Promise<string | null>): Promise<void> {
@@ -39,7 +43,7 @@ async function reportExport(write: () => Promise<string | null>): Promise<void> 
     if (path === null) reportExportCanceled();
     else setStatusLine({ tone: 'info', message: `Saved to ${path}` });
   } catch (error) {
-    setStatusLine({ tone: 'error', message: getErrorMessage(error) });
+    reportExportError(error);
   }
 }
 
@@ -100,7 +104,7 @@ export async function planSeasonSlugListExport(
     if (plan === null) reportExportCanceled();
     return plan;
   } catch (error) {
-    setStatusLine({ tone: 'error', message: getErrorMessage(error) });
+    reportExportError(error);
     return null;
   }
 }
@@ -117,6 +121,6 @@ export async function applySeasonSlugListExport(
       message: `Saved ${count} ${count === 1 ? 'file' : 'files'} to ${plan.folder}`,
     });
   } catch (error) {
-    setStatusLine({ tone: 'error', message: getErrorMessage(error) });
+    reportExportError(error);
   }
 }

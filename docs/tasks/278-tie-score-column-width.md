@@ -1,6 +1,6 @@
 # Task 278: the same width for each score column of a tie card
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -23,6 +23,8 @@ Agreed with the user on 2026-12-30.
 - **2026-12-30:** The user agreed Claude's pick: each score column is 2rem, with no gap between the score cells.
 - **2026-12-30:** Measured in a browser, with a temporary page, now removed. Before: "L1" 40 px, "L2" 40 px, "Rep" 32 px. After: 32 px for each column, in the header row and in the team rows. "10*" fits.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. The diff is one CSS rule and meets the checklist, with no change.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -30,4 +32,4 @@ Agreed with the user on 2026-12-30.
 - **Test approach:** the browser measure in the notes. No automated test can see this change, because jsdom has no layout. The full suite passes.
 - **Decisions made:** 2rem for each column, agreed on 2026-12-30.
 - **What is left, what is next:** the check in the app. Task 279 changes the rows of the same card.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** no change.

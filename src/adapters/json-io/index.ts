@@ -15,6 +15,8 @@ export {
 export type { DetectedFileKind } from './exportFiles';
 export { packDatabaseZip, unpackDatabaseZip } from './databaseZip';
 export { parseSeasonFile, serializeSeasonFile } from './season';
+export { parseSeasonZip, serializeSeasonZip } from './seasonZip';
+export type { SeasonBundle } from './seasonZip';
 export type { DatabaseBundle } from './databaseZip';
 export { isMvp1File } from './mvp1';
 export { DATABASE_FORMAT_VERSION } from './types';

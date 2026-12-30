@@ -1,6 +1,7 @@
-import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate';
+import { strFromU8, strToU8, zipSync, type Zippable } from 'fflate';
 import type { WrapperText } from '@/persistence/types';
 import { parseManifest } from './database';
+import { checkKnownFiles, readZipFiles } from './zipFiles';
 
 /**
  * The `.zip` of "Export entire database" (US-10.4, Task 146): the
@@ -39,15 +40,7 @@ export function packDatabaseZip(bundle: DatabaseBundle): Uint8Array {
  * database:".
  */
 export function unpackDatabaseZip(bytes: Uint8Array): DatabaseBundle {
-  let entries: Record<string, Uint8Array>;
-  try {
-    entries = unzipSync(bytes);
-  } catch {
-    return fail('the file is not a zip file.');
-  }
-  const files = new Map(
-    Object.entries(entries).filter(([name]) => !name.endsWith('/'))
-  );
+  const files = readZipFiles(bytes, fail);
 
   const manifestBytes = files.get(MANIFEST);
   if (manifestBytes === undefined) fail(`it has no ${MANIFEST}.`);
@@ -68,13 +61,8 @@ export function unpackDatabaseZip(bytes: Uint8Array): DatabaseBundle {
   const wrappers = rows.map((row) => readFile(row, 'league'));
   const seasons = seasonRows.map((row) => readFile(row, 'Season'));
 
-  const known = new Set([
-    MANIFEST,
-    ...[...rows, ...seasonRows].map((row) => wrapperName(row.uuid)),
-  ]);
-  const other = [...files.keys()].find((name) => !known.has(name));
-  if (other !== undefined)
-    fail(`it has a file that a database does not have: "${other}".`);
+  const known = [...rows, ...seasonRows].map((row) => wrapperName(row.uuid));
+  checkKnownFiles(files, new Set([MANIFEST, ...known]), 'a database', fail);
 
   return { manifest, wrappers, seasons };
 }

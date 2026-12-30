@@ -76,6 +76,13 @@
   font-weight: 700;
 }
 
+/* The row gap would make each column but the last one look wider: the gap
+ * comes after the border of its cell (Task 278). */
+.score + .score,
+.head + .head {
+  margin-left: calc(-1 * var(--space-2));
+}
+
 .head {
   font-size: var(--font-size-xs);
   color: var(--color-fg-muted);

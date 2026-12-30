@@ -21,7 +21,7 @@ import { Legs, PhaseFormat } from '@/engine/phases';
 import {
   center,
   pad,
-  playedTieText,
+  buildPlayedTieText,
   tieBlockLines,
   tieColumns,
   type Align,
@@ -277,7 +277,7 @@ function tieText(
   if (!result || top.kind !== TieSideKind.TEAM || bottom.kind !== TieSideKind.TEAM) {
     return { top: sideName(top), middle: 'vs', bottom: sideName(bottom), detail: '' };
   }
-  return playedTieText(result, top.teamId, bottom.teamId, nameOf);
+  return buildPlayedTieText(result, top.teamId, bottom.teamId, nameOf);
 }
 
 function bracketLines(phase: BracketInput, nameOf: NameOf): string[] {

@@ -1,6 +1,6 @@
 # Task 275: the playoffs results text
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -23,6 +23,8 @@ Draft from Claude, from US-13.13. The user agreed them at the review on 2026-12-
 - **2026-12-30:** The tie layout moved from `resultsTxt.ts` to `tieLines.ts`, so the two files share it. The third user of the `.txt` dialog filter gave `app/data/txtFilters.ts`.
 - **2026-12-30:** The rules labels are a copy of the screen labels, because an adapter cannot import a screen. The tests pin the texts.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. Two gaps, both fixed. Three new functions had no verb in the name. One comment in the Playoffs tab helpers named `resultsTxt.ts` for the layout rules, which are now in `tieLines.ts`.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -30,4 +32,4 @@ Draft from Claude, from US-13.13. The user agreed them at the review on 2026-12-
 - **Test approach:** five unit tests of the text: the layout, AET, penalties, a replay with a coin toss, and an unknown team. Three tests of the export: the content, the file name, and Cancel. The old tests of the bracket export pass with no change.
 - **Decisions made:** the four choices in the notes, agreed at the review.
 - **What is left, what is next:** no screen calls the export yet. Task 277 adds the "Export" dropdown and disables the item with no playoffs.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** three renames (`buildPlayedTieText`, `buildPlayoffText`, `formatRules`) and one comment. No change to markup or CSS. The functions that moved to `tieLines.ts` keep their names.

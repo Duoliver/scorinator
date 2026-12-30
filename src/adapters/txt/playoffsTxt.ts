@@ -5,7 +5,7 @@ import {
   type TieRules,
 } from '@/engine/tiebreak';
 import {
-  playedTieText,
+  buildPlayedTieText,
   tieBlockLines,
   tieColumns,
   type NameOf,
@@ -42,7 +42,7 @@ const METHOD_LABELS: Record<TiebreakMethod, string> = {
   [TiebreakMethod.REPLAY_COIN_TOSS]: 'Replay → Coin toss',
 };
 
-function rulesLine(rules: TieRules): string {
+function formatRules(rules: TieRules): string {
   return [
     FORMAT_LABELS[rules.format],
     ...(rules.format === TieFormat.TWO_LEGGED && rules.awayGoals
@@ -54,9 +54,9 @@ function rulesLine(rules: TieRules): string {
   ].join(' · ');
 }
 
-function playoffText(playoff: PlayoffInput, nameOf: NameOf): TieText {
+function buildPlayoffText(playoff: PlayoffInput, nameOf: NameOf): TieText {
   const { team1Id, team2Id, result } = playoff;
-  if (result) return playedTieText(result, team1Id, team2Id, nameOf);
+  if (result) return buildPlayedTieText(result, team1Id, team2Id, nameOf);
   return { top: nameOf(team1Id), middle: 'vs', bottom: nameOf(team2Id), detail: '' };
 }
 
@@ -81,11 +81,11 @@ export function serializePlayoffsTxt(input: PlayoffsTxtInput): string {
     return name;
   };
 
-  const texts = playoffs.map((playoff) => playoffText(playoff, nameOf));
+  const texts = playoffs.map((playoff) => buildPlayoffText(playoff, nameOf));
   const columns = tieColumns(texts);
   const lines = [`${season.name} ${season.year}`];
   playoffs.forEach(({ name, rules, result }, index) => {
-    lines.push('', name.toUpperCase(), rulesLine(rules));
+    lines.push('', name.toUpperCase(), formatRules(rules));
     lines.push(...tieBlockLines([texts[index]], columns));
     if (result) lines.push(`Winner: ${nameOf(result.winnerId)}`);
   });

@@ -1,6 +1,6 @@
 # Task 274: the folder pick
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -20,6 +20,8 @@ Draft from Claude, from US-13.12. The user agreed them at the review on 2026-12-
 - **2026-12-30:** Started. The user asked to continue with M5.
 - **2026-12-30:** The board row says a new method of the dialog interface. Claude put it in a separate contract, `FolderDialog extends SaveFileDialog`, as `FolderFileSystem` extends `FileSystem`. The test mocks of the other exports then need no folder method.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. The diff meets the checklist.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -27,4 +29,4 @@ Draft from Claude, from US-13.12. The user agreed them at the review on 2026-12-
 - **Test approach:** two unit tests of the adapter, with the Tauri plugin mocked: the options and Cancel. The real system dialog has no test and no check yet, because no screen calls it before Task 277.
 - **Decisions made:** the separate contract, agreed at the review.
 - **What is left, what is next:** Task 276 uses it. The user chose one question for all the files, and no file at all after a "no".
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** no change.

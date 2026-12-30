@@ -58,7 +58,7 @@ function decisionTags(
 }
 
 /** The text of a played tie, from the view of the top team. */
-export function playedTieText(
+export function buildPlayedTieText(
   result: TieResult<string>,
   top: string,
   bottom: string,

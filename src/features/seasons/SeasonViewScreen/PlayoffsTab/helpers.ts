@@ -47,7 +47,7 @@ function findDecisionTag(
 
 /**
  * The score of a played playoff, with the rules of the bracket .txt export
- * (`adapters/txt/resultsTxt.ts`), Team 1 first. The screen cannot import an
+ * (`adapters/txt/tieLines.ts`), Team 1 first. The screen cannot import an
  * adapter, so the rules are here too (Task 220 choice 3).
  */
 export function getPlayoffScore(

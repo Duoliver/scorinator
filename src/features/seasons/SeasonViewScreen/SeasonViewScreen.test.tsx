@@ -73,6 +73,10 @@ const rosterRows = (): HTMLElement[] =>
     .getAllByRole('row')
     .slice(1);
 
+/** Opens a tab of the Season view. The view starts on "Leagues". */
+const openTab = (name: string): Promise<void> =>
+  userEvent.click(screen.getByRole('tab', { name }));
+
 beforeEach(() => {
   useStatusLineStore.setState({ status: null });
 });
@@ -111,28 +115,35 @@ describe('SeasonViewScreen: the open (US-13.3, choice 4)', () => {
     );
   });
 
-  it('shows a new Season from memory, with no leagues yet (choice 3)', () => {
+  it('shows a new Season from memory, with no leagues yet (choice 3)', async () => {
     openWithSeason();
     const season = createSeason({ name: 'Copa', year: '1' });
     render(<SeasonViewScreen uuid={season.uuid} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Copa' })).toBeInTheDocument();
     expect(screen.getByText('Unsaved')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Leagues' })).toBeInTheDocument();
     expect(screen.getByText('No leagues yet.')).toBeInTheDocument();
+    await openTab('Teams');
+    expect(screen.queryByText('No leagues yet.')).toBeNull();
     expect(
       screen.getByText('No teams yet. Add teams from the Teams module.')
     ).toBeInTheDocument();
   });
 
-  it('shows the Teams, Playoffs, and Resume tabs (Tasks 213, 220, 221)', async () => {
+  it('shows four tabs, and opens on Leagues (US-13.3, Task 281)', async () => {
     openWithSeason();
     render(<SeasonViewScreen uuid={SEASON} />);
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+      'Leagues',
       'Teams',
       'Playoffs',
       'Resume',
     ]);
+    expect(screen.getByRole('tab', { name: 'Leagues' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    expect(screen.queryByRole('table', { name: 'Season roster' })).toBeNull();
   });
 });
 
@@ -141,6 +152,7 @@ describe('SeasonViewScreen: the roster (US-13.4, demo point 7, Task 249)', () =>
     openWithSeason();
     render(<SeasonViewScreen uuid={SEASON} />);
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await openTab('Teams');
 
     const [salt, harbor] = rosterRows();
     expect(salt).toHaveTextContent('Salt Marsh United');
@@ -157,6 +169,7 @@ describe('SeasonViewScreen: the roster (US-13.4, demo point 7, Task 249)', () =>
     openWithSeason({ season });
     render(<SeasonViewScreen uuid={SEASON} />);
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await openTab('Teams');
     expect(rosterRows()[1]).toHaveTextContent('Rests: in no league');
     expect(rosterRows()[0]).toHaveTextContent('Rests: in no league');
   });
@@ -167,6 +180,7 @@ describe('SeasonViewScreen: the team modal of the roster (US-14.2, Task 230)', (
     openWithSeason();
     render(<SeasonViewScreen uuid={SEASON} />);
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await openTab('Teams');
 
     await userEvent.click(
       within(rosterRows()[0]).getByRole('button', { name: 'Salt Marsh United' })
@@ -190,6 +204,7 @@ describe('SeasonViewScreen: + Add teams (US-13.4, choice 5)', () => {
     openWithSeason();
     render(<SeasonViewScreen uuid={SEASON} />);
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await openTab('Teams');
     await userEvent.click(screen.getByRole('button', { name: '+ Add teams' }));
     return screen.getByRole('dialog', { name: 'Add teams' });
   }
@@ -228,6 +243,7 @@ describe('SeasonViewScreen: the edit drawer (US-13.4, demo point 10)', () => {
     openWithSeason();
     render(<SeasonViewScreen uuid={SEASON} />);
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await openTab('Teams');
     await userEvent.click(
       screen.getByRole('button', { name: 'Edit Salt Marsh United' })
     );
@@ -314,6 +330,7 @@ describe('SeasonViewScreen: finish and reopen (US-13.9, demo points 5 and 6)', (
         'This Season is finished. It is read only. Reopen it to change it.'
       )
     ).toBeInTheDocument();
+    await openTab('Teams');
     expect(screen.getByRole('button', { name: '+ Add teams' })).toBeDisabled();
     expect(
       screen.getByRole('button', { name: 'Edit Salt Marsh United' })
@@ -332,6 +349,7 @@ describe('SeasonViewScreen: finish and reopen (US-13.9, demo points 5 and 6)', (
     await userEvent.click(screen.getByRole('button', { name: 'Reopen Season' }));
 
     expect(screen.getByText('Running')).toBeInTheDocument();
+    await openTab('Teams');
     expect(screen.getByRole('button', { name: '+ Add teams' })).toBeEnabled();
     expect(statusLine()).toBe('Reopened Liga Norte 2026-27.');
   });
@@ -362,7 +380,7 @@ describe('SeasonViewScreen: the league cards (US-13.3, Task 219 choices 6 and 7)
     openWithSeason();
     render(<SeasonViewScreen uuid={SEASON} />);
 
-    const section = await screen.findByRole('region', { name: 'Leagues' });
+    const section = await screen.findByRole('tabpanel');
     expect(
       within(section).getByRole('heading', { name: 'Coastal Premier' })
     ).toBeInTheDocument();
@@ -370,6 +388,20 @@ describe('SeasonViewScreen: the league cards (US-13.3, Task 219 choices 6 and 7)
       within(section).getByRole('link', { name: 'Open standings' })
     ).toHaveAttribute('href', `/seasons/${SEASON}/leagues/${LEAGUE}`);
     expect(within(section).queryByText('No leagues yet.')).toBeNull();
+  });
+
+  it('shows the cards and "+ New league" in the Leagues tab only (Task 281)', async () => {
+    openWithSeason();
+    render(<SeasonViewScreen uuid={SEASON} />);
+    await screen.findByRole('link', { name: '+ New league' });
+
+    for (const tab of ['Teams', 'Playoffs', 'Resume']) {
+      await openTab(tab);
+      expect(screen.queryByRole('link', { name: '+ New league' })).toBeNull();
+      expect(screen.queryByRole('link', { name: 'Open standings' })).toBeNull();
+    }
+    await openTab('Leagues');
+    expect(screen.getByRole('link', { name: 'Open standings' })).toBeInTheDocument();
   });
 });
 

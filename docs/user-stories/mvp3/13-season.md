@@ -63,13 +63,13 @@ As a user, I want one view for a Season, so that I can see and use its leagues, 
 **Acceptance criteria:**
 
 - [ ] A Season opens from the Seasons list.
-- [ ] The view has a "Teams" tab (US-13.4), a "Playoffs" tab (US-13.7), and a "Resume" tab (US-13.8).
-- [ ] The view lists the leagues of the Season in the same way as the leagues dashboard: one card for each league (US-08.8, Task 76 d). A league opens in the MVP2 League Detail. Its breadcrumbs start at the Season, so the user can go back to the Season view.
+- [ ] The view has a "Leagues" tab, a "Teams" tab (US-13.4), a "Playoffs" tab (US-13.7), and a "Resume" tab (US-13.8). It opens on "Leagues".
+- [ ] The "Leagues" tab lists the leagues of the Season in the same way as the leagues dashboard: one card for each league (US-08.8, Task 76 d). A league opens in the MVP2 League Detail. Its breadcrumbs start at the Season, so the user can go back to the Season view.
 - [ ] The leagues of a Season show only inside the Season. The leagues dashboard does not list them.
 
 **Out of scope:** a "Statistics" tab for the Season and for one league (`scorinator-future-features.md` §27, MVP4). A new view for the leagues of a Season (§32).
 
-**Notes:** round 8 settled the league list: the dashboard cards.
+**Notes:** round 8 settled the league list: the dashboard cards. The user moved the leagues to a tab on 2026-12-30 (Task 281).
 
 ---
 
@@ -262,7 +262,7 @@ As a user, I want to export the slug lists of all the leagues of a Season at onc
 
 **Acceptance criteria:**
 
-- [ ] The Season view has an "Export" dropdown at the left side of "+ New league", with the look of the League Detail export menu (US-10.1).
+- [ ] The Season view has an "Export" dropdown in the Season header, so it shows with every tab, with the look of the League Detail export menu (US-10.1).
 - [ ] One item of the dropdown exports the slug lists of every league of the Season, also a league with no result and a league that is not complete.
 - [ ] The user picks one folder. The export writes one file for each league in that folder.
 - [ ] Each file has the content and the name of "Export slug list (.txt)" (US-10.5, US-14.4): `<league slug>-ranking.txt`.
@@ -273,7 +273,7 @@ As a user, I want to export the slug lists of all the leagues of a Season at onc
 
 **Out of scope:** one file with all the lists. The league `.json` export of a Season league (`scorinator-future-features.md` §29).
 
-**Notes:** answers of Task 273, rounds 1 to 3. The user agreed the story on 2026-12-01. The user chose the form of the ask on 2026-12-30. The app writes each file with a temp file and a rename, so a failed write keeps the old file.
+**Notes:** answers of Task 273, rounds 1 to 3. The user agreed the story on 2026-12-01. The user chose the form of the ask on 2026-12-30, and moved the dropdown from "+ New league" to the Season header (Task 281). The app writes each file with a temp file and a rename, so a failed write keeps the old file.
 
 ---
 

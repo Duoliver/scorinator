@@ -41,7 +41,7 @@ export interface OpenSeasonView {
 }
 
 /** The tabs of the Season view. */
-export type SeasonTab = 'teams' | 'playoffs' | 'resume';
+export type SeasonTab = 'leagues' | 'teams' | 'playoffs' | 'resume';
 
 /** What `useSeasonView` gives the screen: the Season, or why it does not
  * show (as League Detail does). */

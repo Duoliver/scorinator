@@ -19,13 +19,14 @@ import { ResumeTab } from './ResumeTab';
 import { TeamsTab } from './TeamsTab';
 import type SeasonViewScreenProps from './types';
 import type { SeasonTab } from './types';
+import { getTabAction } from './helpers';
 import { useSeasonView } from './useSeasonView';
 import styles from './SeasonViewScreen.module.css';
 
 export type { SeasonViewScreenProps };
 
-/** The view of one Season (US-13.3): its header, its leagues, and its Teams
- * tab. Task 220 adds the Playoffs tab, and Task 221 the Resume tab. */
+/** The view of one Season (US-13.3): its header, and one tab each for
+ * its leagues, its teams, its playoffs, and its resume. */
 export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
   const state = useSeasonView(uuid);
   const backLink = (
@@ -74,30 +75,18 @@ export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
 
       {view.isFinished && <Notice>{FINISHED_SEASON_NOTICE}</Notice>}
 
-      <section class={styles.section} aria-labelledby="season-leagues">
-        <div class={styles.sectionHead}>
-          <h2 id="season-leagues">Leagues</h2>
-          {/* A finished Season is read only (US-13.9): a link cannot be
-              disabled, so it is a disabled button. */}
-          {view.isFinished ? (
-            <Button size="sm" disabled>
-              + New league
-            </Button>
-          ) : (
-            <Button href={view.newLeaguePath} size="sm">
-              + New league
-            </Button>
-          )}
-        </div>
-        {view.leagueCards.length > 0 ? (
-          <LeagueList leagues={view.leagueCards} />
-        ) : (
-          <p class={styles.note}>No leagues yet.</p>
-        )}
-      </section>
-
       <Tabs
         tabs={[
+          {
+            id: 'leagues',
+            label: 'Leagues',
+            content:
+              view.leagueCards.length > 0 ? (
+                <LeagueList leagues={view.leagueCards} />
+              ) : (
+                <p class={styles.note}>No leagues yet.</p>
+              ),
+          },
           {
             id: 'teams',
             label: 'Teams',
@@ -128,27 +117,7 @@ export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
         ]}
         defaultTab={view.activeTab}
         onChange={(id) => view.setActiveTab(id as SeasonTab)}
-        actions={
-          view.activeTab === 'teams' ? (
-            <Button
-              size="sm"
-              variant="secondary"
-              disabled={view.isFinished}
-              onClick={view.openPicker}
-            >
-              + Add teams
-            </Button>
-          ) : view.activeTab === 'playoffs' ? (
-            <Button
-              size="sm"
-              variant="secondary"
-              disabled={view.isFinished}
-              onClick={view.openPlayoffDialog}
-            >
-              + New playoff
-            </Button>
-          ) : undefined
-        }
+        actions={getTabAction(view)}
       />
 
       {view.finishConfirm && <ConfirmDialog {...view.finishConfirm} />}

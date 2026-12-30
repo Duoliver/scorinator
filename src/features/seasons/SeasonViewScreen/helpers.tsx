@@ -1,7 +1,9 @@
-import { Badge, type PickerItem } from '@/design-system';
+import type { JSX } from 'preact';
+import { Badge, Button, type PickerItem } from '@/design-system';
 import type { TeamBlueprint } from '@/domain';
 import { pickJoinNames } from '@/engine/identity';
 import { TeamLabel, TeamSwatch } from '@/features/components';
+import type { OpenSeasonView } from './types';
 import styles from './SeasonViewScreen.module.css';
 
 export const ADD_TEAMS_TEXT =
@@ -47,4 +49,46 @@ export function formatJoinHints(
       blueprint.location.trim() === '' ? '' : ` from ${blueprint.location.trim()}`;
     return [`"${blueprint.name}"${from} joins as "${name}".`];
   });
+}
+
+/** The action of the open tab, on the tab row (Task 220 choice 1). A
+ * finished Season is read only (US-13.9), so its actions are disabled. */
+export function getTabAction(view: OpenSeasonView): JSX.Element | undefined {
+  switch (view.activeTab) {
+    case 'leagues':
+      // A link cannot be disabled, so a finished Season has a button.
+      return view.isFinished ? (
+        <Button size="sm" disabled>
+          + New league
+        </Button>
+      ) : (
+        <Button href={view.newLeaguePath} size="sm">
+          + New league
+        </Button>
+      );
+    case 'teams':
+      return (
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={view.isFinished}
+          onClick={view.openPicker}
+        >
+          + Add teams
+        </Button>
+      );
+    case 'playoffs':
+      return (
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={view.isFinished}
+          onClick={view.openPlayoffDialog}
+        >
+          + New playoff
+        </Button>
+      );
+    default:
+      return undefined;
+  }
 }

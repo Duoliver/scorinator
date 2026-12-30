@@ -885,6 +885,7 @@ describe('smoke: MVP3 M1 Season core (Task 214)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Liga Norte' })
     ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
     await user.click(screen.getByRole('button', { name: '+ Add teams' }));
     const picker = screen.getByRole('dialog', { name: 'Add teams' });
     await user.click(
@@ -930,6 +931,7 @@ describe('smoke: MVP3 M1 Season core (Task 214)', () => {
     expect(useDatabaseStore.getState().seasons[seasonBefore.uuid]).toEqual(
       seasonBefore
     );
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
     expect(screen.getByLabelText('Tier A, OVR 88')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '+ Add teams' })).toBeDisabled();
 
@@ -964,9 +966,7 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
   const FINISHED_NOTICE =
     'This Season is finished. It is read only. Reopen it to change it.';
   const openStandings = (index: number): HTMLElement =>
-    within(screen.getByRole('region', { name: 'Leagues' })).getAllByRole('link', {
-      name: 'Open standings',
-    })[index];
+    screen.getAllByRole('link', { name: 'Open standings' })[index];
 
   /** Makes a league in the open Season with the wizard: each team from its
    * group of the "Add teams" dialog (Task 218). */
@@ -1027,6 +1027,7 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Liga Norte' })
     ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
     await user.click(screen.getByRole('button', { name: '+ Add teams' }));
     const picker = screen.getByRole('dialog', { name: 'Add teams' });
     for (const team of ['Salt Marsh United', 'Harborview SC', 'Riverside FC']) {
@@ -1036,6 +1037,7 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
 
     // 2. Two leagues with the wizard. Salt Marsh United plays in both, and
     // Dragões do Sul joins the Season at the create (US-13.5, US-13.6).
+    await user.click(screen.getByRole('tab', { name: 'Leagues' }));
     await createSeasonLeague(user, 'Primeira Divisão', [
       ['Season teams', 'Salt Marsh United'],
       ['Season teams', 'Harborview SC'],
@@ -1045,6 +1047,7 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
       ['Season teams', 'Salt Marsh United'],
       ['Season teams', 'Riverside FC'],
     ]);
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
     expect(rosterRows()).toEqual([
       expect.stringContaining('Salt Marsh United'),
       expect.stringContaining('Harborview SC'),
@@ -1054,6 +1057,7 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
 
     // 3. Scorinate one matchday of the first league, from its card. The
     // other league stays unplayed (US-13.6).
+    await user.click(screen.getByRole('tab', { name: 'Leagues' }));
     await user.click(openStandings(0));
     const crumbs = await screen.findByRole('navigation', { name: 'Breadcrumbs' });
     expect(within(crumbs).getByText('Primeira Divisão')).toHaveAttribute(
@@ -1136,6 +1140,7 @@ describe('smoke: MVP3 M2 Season leagues and playoffs (Task 222)', () => {
     );
     await user.click(screen.getByRole('tab', { name: 'Playoffs' }));
     expect(screen.getByRole('button', { name: '+ New playoff' })).toBeDisabled();
+    await user.click(screen.getByRole('tab', { name: 'Leagues' }));
     await user.click(openStandings(1));
     expect(await screen.findByText(FINISHED_NOTICE)).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: 'Fixtures' }));
@@ -1340,6 +1345,7 @@ describe('smoke: MVP3 M3 team condition (Task 232)', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Create Season' }));
     await user.click(screen.getByRole('link', { name: 'Open Season' }));
     await screen.findByRole('heading', { level: 1, name: 'Liga Norte' });
+    await user.click(screen.getByRole('tab', { name: 'Teams' }));
     await user.click(screen.getByRole('button', { name: '+ Add teams' }));
     const picker = screen.getByRole('dialog', { name: 'Add teams' });
     for (const team of ['Salt Marsh United', 'Harborview SC']) {

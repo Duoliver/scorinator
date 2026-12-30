@@ -38,7 +38,7 @@ export function useSeasonView(uuid: string): SeasonViewState {
   // of the last one.
   const [openError, setOpenError] = useState<{ uuid: string; message: string }>();
   const [confirmingFinish, setConfirmingFinish] = useState(false);
-  const [activeTab, setActiveTab] = useState<SeasonTab>('teams');
+  const [activeTab, setActiveTab] = useState<SeasonTab>('leagues');
   const playoffs = usePlayoffs(season);
   const resumeCards = useResume(season);
 

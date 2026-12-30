@@ -1,6 +1,6 @@
 # Task 243: the unique league name
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -23,6 +23,8 @@ From US-16.1. US-13.10 (a standalone league into a Season) is a Should item, so 
 - **2026-12-30:** Claude made two choices for the review. (1) The texts are "Another standalone league has this name." and "Another league of this Season has this name.", as the playoff and team texts are. (2) A league that gets "(2)" at an import keeps the provenance of the file, as a Blueprint with a new slug does (Task 144).
 - **2026-12-30:** One effect to know: a league that got "(2)" is not equal to its file. A second import of the same file then shows it as a conflict, where Skip is the start value.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. The diff meets the checklist, with no change.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -30,4 +32,4 @@ From US-16.1. US-13.10 (a standalone league into a Season) is a Should item, so 
 - **Test approach:** nine tests are new or have the new rule: the store check, the two create actions, the import, and the wizard in both containers. With the rule turned off, all nine failed. Three tests of the Task 160 rule changed. Six tests made two leagues with one name in their setup, so their setup has a second name now.
 - **Decisions made:** the two choices in the notes, agreed at the review.
 - **What is left, what is next:** Task 244 (rename and delete) needs the check with an exception for the league itself. US-13.10 can use `getNumberedName` when it is approved.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** no change. `createLeague` and `createSeasonLeague` repeat one name guard. Task 244 needs that guard with an exception, so Task 244 makes the shared `requireFreeLeagueName`.

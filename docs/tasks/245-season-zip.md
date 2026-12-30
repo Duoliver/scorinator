@@ -1,6 +1,6 @@
 # Task 245: the Season file
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -24,6 +24,8 @@ From US-13.11. The File screen, the conflict choices, and the "(2)" name are Tas
 - **2026-12-30:** Claude made three choices for the review. (1) The files in the zip are `season.json` and `blueprints.json`. The first is the wrapper file of the database folder, and the second is a normal Blueprint export file, so "Import teams" can read it alone. (2) When the user deleted every Blueprint of the roster, the zip has no `blueprints.json`, because a Blueprint file needs one Blueprint. (3) A zip with an extra file gives an error, as the database zip does.
 - **2026-12-30:** For Task 247: a database zip in the Season import gives "it has no season.json.", and a Season zip in the database import gives "it has no manifest.json.". The File screen can name the right import button, as it does for the JSON files.
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass. The diff meets the checklist, with no change.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -31,4 +33,4 @@ From US-13.11. The File screen, the conflict choices, and the "(2)" name are Tas
 - **Test approach:** eight tests on real zip bytes: the round trip, the two files alone, no Blueprint, and five bad or unusual zips. All eight failed before the code. The tests of the database zip pass with no change.
 - **Decisions made:** the three choices in the notes, agreed at the review.
 - **What is left, what is next:** no screen uses the zip yet. Task 247 adds the export and the import, after the demo (Task 242).
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** no change.

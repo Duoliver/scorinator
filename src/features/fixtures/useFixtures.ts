@@ -80,17 +80,19 @@ export function useFixtures(props: FixturesViewProps): Fixtures {
 
   return {
     hasFixtures: phase.fixtures.length > 0,
-    nav,
+    nav: {
+      ...nav,
+      goToCurrent: (): void => {
+        nav.goToCurrent();
+        focus.focusScorinate();
+      },
+    },
     rows,
     byes,
     matchdayFullyPlayed: isPhaseMatchdayPlayed(phase.fixtures, phase.results, matchday),
     scorinateMatchday: (): void => {
       scorinateMatchday(ref, matchday);
       focus.focusCurrent();
-    },
-    goToCurrent: (): void => {
-      nav.goToCurrent();
-      focus.focusScorinate();
     },
     focus,
     locked,

@@ -86,6 +86,7 @@ export interface ByeRow {
 /** What `useFixtures` gives `FixturesView`. */
 export interface Fixtures {
   hasFixtures: boolean;
+  /** Its `goToCurrent` moves the focus to "Scorinate matchday" too. */
   nav: MatchdayNav;
   rows: FixtureRow[];
   /** The byes of the visible matchday, in group order. */
@@ -93,9 +94,6 @@ export interface Fixtures {
   matchdayFullyPlayed: boolean;
   /** Plays the matchday, then moves the focus to "Current matchday". */
   scorinateMatchday: () => void;
-  /** Shows the current matchday, then moves the focus to "Scorinate
-   * matchday". */
-  goToCurrent: () => void;
   focus: Pick<MatchdayFocus, 'currentButton' | 'scorinateButton' | 'stopHeldEnter'>;
   /** True for a phase before the latest started one (US-07.3): every
    * Scorinate button is off. */

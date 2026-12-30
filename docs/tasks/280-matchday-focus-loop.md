@@ -1,6 +1,6 @@
 # Task 280: play the matchdays with the Enter key
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -30,6 +30,8 @@ Agreed with the user on 2026-12-30.
 - **2026-12-30:** Checked in a browser, with a temporary page, now removed: a league of 4 teams with 6 matchdays. Eleven presses of Enter played it. A held key gave one step. After the last matchday, one more press did nothing.
 - **2026-12-30:** One full run had one failure, in a smoke test of Task 232 that fails by chance. This task did not cause it: see [Task 284](/docs/tasks/284-random-ovr-smoke-test.md).
 - **2026-12-30:** The user agreed the review. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass: `useFixtures` gave two `goToCurrent` handlers, and only one moved the focus. Now `nav.goToCurrent` is the only one.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -37,4 +39,4 @@ Agreed with the user on 2026-12-30.
 - **Test approach:** eight new tests: the focus in both directions, a whole round robin, a whole Groups phase, a Season league, the held key, the "Scorinate" button of one match, and the ref of `Button`.
 - **Decisions made:** a mouse click moves the focus too, as the criteria say.
 - **What is left, what is next:** nothing for this task.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** one `goToCurrent` handler in place of two.

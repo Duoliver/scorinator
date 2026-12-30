@@ -19,7 +19,6 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
     byes,
     matchdayFullyPlayed,
     scorinateMatchday,
-    goToCurrent,
     focus,
     locked,
     lockHint,
@@ -109,7 +108,7 @@ export function FixturesView(props: FixturesViewProps): JSX.Element {
               size="sm"
               aria-label="Current matchday"
               disabled={nav.atCurrentMatchday}
-              onClick={goToCurrent}
+              onClick={nav.goToCurrent}
             >
               <span>
                 Current<span class={styles.wideOnly}> matchday</span>

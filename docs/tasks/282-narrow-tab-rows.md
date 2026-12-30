@@ -19,7 +19,8 @@ Draft from Claude. The user did not agree them yet.
 ## Notes
 
 - **2026-12-30:** Task created by User, from the Task 281 review. The four Season tabs are about 398 px wide. With the page padding, they need a window of about 494 px. The app window opens at 800 px.
-- **2026-12-30:** Open question for the user: the form. Options: the row scrolls to the side, the tabs wrap to a second line, or the tabs get less padding in a narrow window.
+- **2026-12-30:** The form had three options: the row scrolls to the side, the tabs wrap to a second line, or the tabs get less padding in a narrow window.
+- **2026-12-30:** The user chose the side scroll.
 
 ## Report
 

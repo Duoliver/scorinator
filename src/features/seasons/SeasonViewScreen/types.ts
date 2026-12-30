@@ -1,4 +1,8 @@
-import type { ConfirmDialogProps, MultiPickerProps } from '@/design-system';
+import type {
+  ConfirmDialogProps,
+  DropdownMenuItem,
+  MultiPickerProps,
+} from '@/design-system';
 import type { RosterRow } from './TeamsTab';
 import type { PlayoffDialogProps } from './PlayoffDialog';
 import type { PlayoffRow } from './PlayoffsTab';
@@ -24,6 +28,9 @@ export interface OpenSeasonView {
   rosterRows: readonly RosterRow[];
   toggleFinished: () => void;
   finishConfirm: ConfirmDialogProps | null;
+  exportItems: DropdownMenuItem[];
+  /** The question before the slug lists replace files (US-13.12). */
+  replaceConfirm: ConfirmDialogProps | null;
   openPicker: () => void;
   picker: MultiPickerProps | null;
   openDrawer: (blueprintUuid: string) => void;

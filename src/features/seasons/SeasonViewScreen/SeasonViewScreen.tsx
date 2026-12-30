@@ -3,6 +3,7 @@ import {
   Badge,
   Button,
   ConfirmDialog,
+  DropdownMenu,
   Notice,
   PickerDialog,
   Tabs,
@@ -69,6 +70,7 @@ export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
             <Button variant="secondary" size="sm" onClick={view.toggleFinished}>
               {view.isFinished ? 'Reopen Season' : 'Finish Season'}
             </Button>
+            <DropdownMenu label="Export" align="end" items={view.exportItems} />
           </div>
         </div>
       </div>
@@ -121,6 +123,7 @@ export function SeasonViewScreen({ uuid }: SeasonViewScreenProps): JSX.Element {
       />
 
       {view.finishConfirm && <ConfirmDialog {...view.finishConfirm} />}
+      {view.replaceConfirm && <ConfirmDialog {...view.replaceConfirm} />}
       {view.picker && <PickerDialog {...view.picker} />}
       {view.drawer && <SeasonTeamDrawer {...view.drawer} />}
       {view.playoffDialog && <PlayoffDialog {...view.playoffDialog} />}

@@ -92,3 +92,16 @@ export function findTabAction(view: OpenSeasonView): JSX.Element | undefined {
       return undefined;
   }
 }
+
+/** The question before the slug lists replace files (US-13.12): one for all
+ * the files, with their names. */
+export function formatReplaceQuestion(names: readonly string[]): {
+  title: string;
+  message: string;
+} {
+  const isOne = names.length === 1;
+  return {
+    title: `Replace ${names.length} ${isOne ? 'file' : 'files'}?`,
+    message: `The folder has ${isOne ? 'this file' : 'these files'} already: ${names.join(', ')}. If you cancel, the export writes no file.`,
+  };
+}

@@ -20,6 +20,7 @@ import { formatSeasonMeta } from '@/features/seasons/seasonText';
 import { useAddTeams } from './useAddTeams';
 import { usePlayoffs } from './usePlayoffs';
 import { useResume } from './useResume';
+import { useSeasonExport } from './useSeasonExport';
 import type { SeasonTab, SeasonViewState } from './types';
 
 /** The Season view (Task 213). The screen opens the Season from its file,
@@ -41,6 +42,7 @@ export function useSeasonView(uuid: string): SeasonViewState {
   const [activeTab, setActiveTab] = useState<SeasonTab>('leagues');
   const playoffs = usePlayoffs(season);
   const resumeCards = useResume(season);
+  const { exportItems, replaceConfirm } = useSeasonExport(season);
 
   const needsOpen = season === undefined && isKnown;
   useEffect(() => {
@@ -106,6 +108,8 @@ export function useSeasonView(uuid: string): SeasonViewState {
             },
             onCancel: (): void => setConfirmingFinish(false),
           },
+      exportItems,
+      replaceConfirm,
       openPicker,
       picker,
       openDrawer,

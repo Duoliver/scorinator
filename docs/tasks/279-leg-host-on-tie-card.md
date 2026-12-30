@@ -1,6 +1,6 @@
 # Task 279: show the home team of each leg on a two-legged tie
 
-**Status:** Refactor
+**Status:** Done
 
 ## Goal
 
@@ -40,6 +40,8 @@ Agreed with the user on 2026-12-30.
 - **2026-12-30:** Claude made two choices for the review. (1) The header line says "The bottom team plays L2 at home". (2) A re-scorinate of an old result uses the new rule, so the two rows of that one tie can change places.
 - **2026-12-30:** Effect on a bracket that the user started before this task: the rows of an unplayed first-round tie change places when the bracket is two-legged and comes after another phase.
 - **2026-12-30:** The user agreed the review and the two choices. Commit 1, then the refactor pass.
+- **2026-12-30:** Refactor pass: the line breaks of three comments in `engine/bracket/play.ts`, `engine/bracket/types.ts`, and `app/state/bracket.ts`. The code did not change.
+- **2026-12-30:** The user agreed the refactor review: Done.
 
 ## Report
 
@@ -47,4 +49,4 @@ Agreed with the user on 2026-12-30.
 - **Test approach:** nine new tests: the host in round 1 and in later rounds, a first-phase bracket, a bracket after a round robin, single matches, byes, TBD ties, and an old saved result in the view order and in the `.txt` file. Four export tests held results of the old rule, so their matches changed and their texts stayed.
 - **Decisions made:** the rule of 2026-12-30, and the two choices in the notes. US-04.1, the MVP2 spec, and `scorinator-future-features.md` §6 have the new rule.
 - **What is left, what is next:** for M6, the tree drag (Tasks 262 and 266) must read the seed of a slot, not the row order.
-- **Refactor:** not started. It comes after the review.
+- **Refactor:** the line breaks of three comments.

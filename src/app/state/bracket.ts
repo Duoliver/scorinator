@@ -37,9 +37,9 @@ export function bracketRulesFor(
  * and the third-place setting (Task 139 choice 1). A flagged bracket after
  * Groups has no same-group first-round tie (Task 185). In a two-legged
  * bracket after another phase, the higher seed of a first-round tie is at the
- * bottom (Task 279). With too few bye teams,
- * it has the counts and no rounds (US-04.10). Throws a `RangeError` for a
- * phase that is not a started bracket. */
+ * bottom (Task 279). With too few bye teams, it has the counts and no rounds
+ * (US-04.10). Throws a `RangeError` for a phase that is not a started
+ * bracket. */
 export function bracketTreeOf(
   wrapper: LeagueWrapper,
   phaseIndex: number

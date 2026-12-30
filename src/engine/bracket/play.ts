@@ -200,9 +200,10 @@ export function giveHigherSeedsLeg2<TeamId>(
 /**
  * Plays one tie with `playTie` (US-04.5), and gives the new results list.
  * In a two-legged tie, the top team of the tree plays the first leg at home,
- * and the bottom team the second one (Task 279). For a re-scorinate, the dependent ties lose their whole result first (US-04.7),
- * then the new result replaces the old one. The other results stay. The
- * input list does not change.
+ * and the bottom team the second one (Task 279). For a re-scorinate, the
+ * dependent ties lose their whole result first (US-04.7), then the new
+ * result replaces the old one. The other results stay. The input list does
+ * not change.
  *
  * Throws a `RangeError` for a bye tie, a tie with a TBD team, or a tie id
  * that is not in the tree.
